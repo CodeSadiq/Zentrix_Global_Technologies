@@ -91,10 +91,10 @@ export function ServiceTree() {
           setActiveIndex(idx);
         }}
         onBlur={() => setHoveredIndex(null)}
-        className={`group relative flex w-full cursor-pointer items-center justify-between gap-3.5 rounded-2xl border px-5 py-4 text-left transition-all duration-200 ${
+        className={`group relative flex w-full cursor-pointer items-center justify-between gap-3.5 rounded-2xl border px-5 py-4 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-[1.03] ${
           active
-            ? "glass-service-card-active"
-            : "glass-service-card hover:-translate-y-0.5"
+            ? "glass-service-card-active z-10 -translate-y-0.5 scale-[1.03]"
+            : "glass-service-card"
         }`}
       >
         {/* Connection Dot on inner edge */}
@@ -180,9 +180,9 @@ export function ServiceTree() {
                 aria-expanded={isSelected}
                 aria-controls="service-detail-panel"
                 onClick={() => setActiveIndex(idx)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all ${
+                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ease-out hover:scale-[1.02] ${
                   isSelected
-                    ? "glass-service-card-active"
+                    ? "glass-service-card-active scale-[1.02]"
                     : "glass-service-card"
                 }`}
               >
@@ -275,7 +275,7 @@ export function ServiceTree() {
           </svg>
 
           {/* Center Circular Brand Node */}
-          <div className="absolute flex h-[196px] w-[196px] items-center justify-center rounded-full border border-dashed border-[var(--blue)]/45 p-3">
+          <div className="absolute flex h-[206px] w-[206px] items-center justify-center rounded-full border border-dashed border-[var(--blue)]/45 p-3">
             {/* Dark-mode subtle ambient radial shine behind hub */}
             <span
               aria-hidden="true"
@@ -295,11 +295,11 @@ export function ServiceTree() {
                     "radial-gradient(circle, rgba(0,200,255,0.55), transparent 70%)",
                 }}
               />
-              <BrandMark size={48} />
-              <span className="mt-1.5 text-[1.02rem] font-bold tracking-[0.06em] text-[var(--text)]">
+              <BrandMark size={46} />
+              <span className="mt-1.5 text-[1rem] font-bold tracking-[0.06em] text-[var(--text)]">
                 ZENTRIX
               </span>
-              <span className="text-[0.52rem] font-medium tracking-[0.22em] text-[var(--mute)]">
+              <span className="text-[0.5rem] font-medium tracking-[0.18em] text-[var(--mute)]">
                 GLOBAL TECHNOLOGIES
               </span>
             </div>
@@ -349,39 +349,38 @@ export function ServiceTree() {
       <div
         id="service-detail-panel"
         aria-live="polite"
-        className="glass-service-panel mt-5 grid grid-cols-1 items-center gap-6 rounded-2xl border p-5 sm:p-8 lg:mt-0 lg:grid-cols-[1.05fr_1fr] lg:gap-10"
+        className="glass-service-panel mt-5 grid grid-cols-1 items-center gap-5 rounded-2xl border p-5 sm:p-6 lg:mt-0 lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 lg:px-8 lg:py-6"
       >
         <div>
-          <div className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
+          <div className="mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[var(--cyan)]">
             Selected Division
           </div>
-          <div className="flex items-center gap-2.5">
-            <span className="text-[var(--cyan)]">
+          <div className="flex items-center gap-2">
+            <span className="scale-90 text-[var(--cyan)]">
               {ICON_MAP[selected.iconName]}
             </span>
-            <h3 className="text-[1.18rem] font-semibold tracking-[-0.01em] text-[var(--text)] sm:text-[1.25rem]">
+            <h3 className="text-[1.04rem] font-semibold tracking-[-0.01em] text-[var(--text)] sm:text-[1.08rem]">
               {selected.name}
             </h3>
           </div>
-          <p className="mt-2 max-w-lg text-[0.98rem] font-normal leading-relaxed text-[var(--text)]/85 sm:text-[1.02rem]">
+          <p className="mt-1.5 max-w-xs text-[0.84rem] font-normal leading-snug text-[var(--mute)] sm:text-[0.86rem]">
             {selected.shortDesc}
           </p>
         </div>
 
-        <div className="lg:border-l lg:border-[var(--line)] lg:pl-10">
-          <div className="mb-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--cyan)]">
+        <div className="lg:border-l lg:border-[var(--line)] lg:pl-8">
+          <div className="mb-3 text-[0.78rem] font-bold uppercase tracking-[0.18em] text-[var(--cyan)]">
             What&apos;s Included
           </div>
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5">
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3">
             {selected.subServices.map((sub) => (
               <li
                 key={sub}
-                className="glass-service-chip flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[0.88rem] font-medium text-[var(--text)] sm:text-[0.9rem]"
+                className="glass-service-chip flex items-center gap-3 rounded-xl border px-4 py-3 text-[0.95rem] font-semibold text-[var(--text)] sm:px-4.5 sm:py-3.5 sm:text-[1rem]"
               >
-                <Check
-                  className="h-4 w-4 shrink-0 text-[var(--cyan)]"
-                  strokeWidth={2.5}
-                />
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--blue)]/15 text-[var(--cyan)]">
+                  <Check className="h-3.5 w-3.5" strokeWidth={2.75} />
+                </span>
                 <span>{sub}</span>
               </li>
             ))}

@@ -2,11 +2,8 @@ import React from "react";
 import Link from "next/link";
 import {
   CalendarCheck,
-  Headphones,
   Layers,
-  Lightbulb,
   PlayCircle,
-  ShieldCheck,
   Star,
   Users,
 } from "lucide-react";
@@ -21,13 +18,6 @@ import { WHY_CHOOSE_GENTRIX } from "@/lib/data";
 import { getProjects, getReviews, getSettings } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
-
-const WHY_ICONS = {
-  Lightbulb: <Lightbulb className="h-5 w-5" strokeWidth={2} />,
-  ShieldCheck: <ShieldCheck className="h-5 w-5" strokeWidth={2} />,
-  Layers: <Layers className="h-5 w-5" strokeWidth={2} />,
-  Headphones: <Headphones className="h-5 w-5" strokeWidth={2} />,
-};
 
 export default async function HomePage() {
   const [projects, reviews, settings] = await Promise.all([
@@ -95,7 +85,7 @@ export default async function HomePage() {
                   </Link>
                   <Link
                     href="#about"
-                    className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--card)]/75 px-6 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
+                    className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
                   >
                     <PlayCircle className="h-[18px] w-[18px] text-[var(--blue)]" strokeWidth={2} />
                     Watch Our Story
@@ -243,20 +233,21 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {WHY_CHOOSE_GENTRIX.map((item) => (
-              <div key={item.title} className="flex items-start gap-3.5 text-left">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--blue)]/14 text-[var(--blue)]">
-                  {WHY_ICONS[item.iconName]}
+          <div className="mt-10 grid grid-cols-1 gap-7 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {WHY_CHOOSE_GENTRIX.map((item, idx) => (
+              <div
+                key={item.title}
+                className="border-t border-[var(--line)] pt-5 text-left"
+              >
+                <span className="block text-[0.82rem] font-bold tracking-[0.08em] tabular-nums text-[var(--blue)]">
+                  0{idx + 1}
                 </span>
-                <div className="min-w-0">
-                  <h3 className="text-[1.06rem] font-semibold leading-snug text-[var(--text)]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-[0.88rem] font-normal leading-relaxed text-[var(--text)]/82">
-                    {item.description}
-                  </p>
-                </div>
+                <h3 className="mt-2 text-[1.08rem] font-semibold leading-snug text-[var(--text)]">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-[0.9rem] font-normal leading-relaxed text-[var(--text)]/82">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>

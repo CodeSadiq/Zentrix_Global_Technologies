@@ -71,10 +71,16 @@ export function BrandMark({
   );
 }
 
-export function BrandLogo({ size = 40 }: { size?: number }) {
+export function BrandLogo({
+  size = 40,
+  lightVariant = "sage",
+}: {
+  size?: number;
+  lightVariant?: "sage" | "cream";
+}) {
   return (
     <span className="inline-flex items-center gap-2 sm:gap-2.5">
-      <BrandMark size={size} />
+      <BrandMark size={size} lightVariant={lightVariant} />
       <span className="flex flex-col leading-none">
         <span className="text-[1.08rem] font-bold tracking-[0.04em] text-[var(--text)] sm:text-[1.25rem]">
           ZENTRIX

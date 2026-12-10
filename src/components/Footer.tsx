@@ -49,12 +49,12 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
   const phone = settings?.company.phone || "+1 (000) 000-0000";
 
   return (
-    <footer className="bg-[var(--bg2)] pb-7 pt-10 sm:pt-12">
+    <footer className="site-footer pb-7 pt-10 sm:pt-12">
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div>
             <Link href="/" aria-label="Zentrix Global Technologies home">
-              <BrandLogo size={34} />
+              <BrandLogo size={34} lightVariant="cream" />
             </Link>
             <p className="mt-3 max-w-xs text-[0.92rem] font-normal text-[var(--mute)]">
               Innovating Beyond Boundaries.

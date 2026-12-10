@@ -15,7 +15,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
 
   if (reviews.length === 0) {
     return (
-      <div className="mt-14 rounded-[18px] border border-dashed border-[var(--line)] bg-[var(--card)] px-6 py-10 text-center">
+      <div className="glass-surface mt-14 rounded-[18px] border border-dashed px-6 py-10 text-center">
         <div className="mb-2 flex justify-center gap-1 text-[#F59E0B]">
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="h-4 w-4 fill-current" />
@@ -48,7 +48,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
             type="button"
             onClick={() => scroll("left")}
             aria-label="Previous review"
-            className="grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--blue)]"
+            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-xl border text-[var(--text)] transition-all"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -56,7 +56,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
             type="button"
             onClick={() => scroll("right")}
             aria-label="Next review"
-            className="grid h-10 w-10 cursor-pointer place-items-center rounded-xl border border-[var(--line)] bg-[var(--card)] text-[var(--text)] hover:border-[var(--blue)]"
+            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-xl border text-[var(--text)] transition-all"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -70,7 +70,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
         {reviews.map((review) => (
           <article
             key={review.id}
-            className="min-w-[260px] flex-1 snap-start rounded-[18px] border border-[var(--line)] bg-[var(--card)] p-5 sm:min-w-[340px] sm:p-6"
+            className="glass-surface min-w-[260px] flex-1 snap-start rounded-[18px] border p-5 sm:min-w-[340px] sm:p-6"
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex gap-1 text-[#F59E0B]">

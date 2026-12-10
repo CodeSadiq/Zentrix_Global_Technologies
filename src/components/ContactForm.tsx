@@ -53,7 +53,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-[20px] border border-[var(--line)] bg-[var(--card)] p-6 sm:p-8"
+      className="glass-surface space-y-4 rounded-[20px] border p-6 sm:p-8"
     >
       {/* Honeypot for spam protection */}
       <input

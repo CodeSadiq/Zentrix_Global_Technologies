@@ -120,7 +120,7 @@ export function AboutSection() {
               </Link>
               <Link
                 href="/about"
-                className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--card)]/75 px-6 py-3 text-[0.95rem] font-semibold sm:w-auto"
+                className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold sm:w-auto"
               >
                 <PlayCircle
                   className="h-[18px] w-[18px] text-[var(--blue)]"
@@ -138,7 +138,7 @@ export function AboutSection() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {ABOUT_PILLARS.map((pillar) => (
             <div key={pillar.title} className="flex items-start gap-3.5 text-left">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[var(--blue)]/14 text-[var(--blue)]">
+              <span className="hero-stat-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl">
                 {pillar.icon}
               </span>
               <div className="min-w-0">

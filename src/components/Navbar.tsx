@@ -119,7 +119,7 @@ export function Navbar() {
                     )}
                   </Link>
 
-                  <ul className="invisible absolute left-0 top-full mt-2.5 min-w-[215px] translate-y-1.5 rounded-xl border border-[var(--line)] bg-[var(--card)] p-1.5 opacity-0 shadow-lg transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <ul className="glass-surface invisible absolute left-0 top-full mt-2.5 min-w-[215px] translate-y-1.5 rounded-xl border p-1.5 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     {subItems.map((sub) => (
                       <li key={sub.href}>
                         <Link
@@ -143,7 +143,7 @@ export function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle light or dark theme"
-            className={`grid shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--text)] transition-all duration-500 ease-out hover:border-[var(--blue)] ${
+            className={`glass-surface glass-surface-hover grid shrink-0 cursor-pointer place-items-center rounded-full border text-[var(--text)] transition-all duration-500 ease-out ${
               scrolled ? "h-8 w-8 sm:h-9 sm:w-9" : "h-9 w-9 sm:h-10 sm:w-10"
             }`}
           >
@@ -170,7 +170,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className={`grid shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line)] bg-[var(--card)] text-[var(--text)] transition-all duration-500 ease-out lg:hidden ${
+            className={`glass-surface glass-surface-hover grid shrink-0 cursor-pointer place-items-center rounded-full border text-[var(--text)] transition-all duration-500 ease-out lg:hidden ${
               scrolled ? "h-8 w-8" : "h-9 w-9"
             }`}
           >
@@ -181,7 +181,7 @@ export function Navbar() {
 
       {/* Mobile Floating Drawer */}
       {mobileOpen && (
-        <div className="mx-auto mt-2.5 max-h-[80vh] w-full max-w-[1380px] overflow-y-auto rounded-2xl border border-[var(--line)] bg-[var(--card)] px-5 pb-5 pt-2 shadow-2xl lg:hidden">
+        <div className="glass-surface mx-auto mt-2.5 max-h-[80vh] w-full max-w-[1380px] overflow-y-auto rounded-2xl border px-5 pb-5 pt-2 lg:hidden">
           <ul className="divide-y divide-[var(--line)]">
             {NAV_LINKS.map((item) => {
               if (!item.dropdown) {
