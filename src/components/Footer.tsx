@@ -56,7 +56,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
             <Link href="/" aria-label="Zentrix Global Technologies home">
               <BrandLogo size={34} />
             </Link>
-            <p className="mt-3 max-w-xs text-[0.9rem] font-medium text-[var(--mute)]">
+            <p className="mt-3 max-w-xs text-[0.92rem] font-normal text-[var(--mute)]">
               Innovating Beyond Boundaries.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3.5">
@@ -76,10 +76,10 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
 
           <div className="flex flex-wrap gap-12 sm:gap-16">
             <div>
-              <h4 className="mb-3 text-[0.76rem] font-extrabold uppercase tracking-[0.14em] text-[var(--text)]">
+              <h4 className="mb-3 text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-[var(--text)]">
                 Explore
               </h4>
-              <ul className="grid gap-2 text-[0.9rem] font-medium text-[var(--text)]/80">
+              <ul className="grid gap-2 text-[0.92rem] font-normal text-[var(--mute)]">
                 {[
                   { label: "About", href: "/about" },
                   { label: "Services", href: "/services" },
@@ -99,10 +99,10 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
             </div>
 
             <div>
-              <h4 className="mb-3 text-[0.76rem] font-extrabold uppercase tracking-[0.14em] text-[var(--text)]">
+              <h4 className="mb-3 text-[0.76rem] font-semibold uppercase tracking-[0.14em] text-[var(--text)]">
                 Contact
               </h4>
-              <ul className="grid gap-2 text-[0.9rem] font-medium text-[var(--text)]/80">
+              <ul className="grid gap-2 text-[0.92rem] font-normal text-[var(--mute)]">
                 <li>{email}</li>
                 <li>{phone}</li>
                 <li className="pt-1">
@@ -118,7 +118,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[var(--line)] pt-5 text-center text-[0.82rem] font-medium text-[var(--text)]/75 sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[var(--line)] pt-5 text-center text-[0.84rem] font-normal text-[var(--mute)] sm:flex-row sm:text-left">
           <span>
             © {new Date().getFullYear()} Zentrix Global Technologies.
           </span>

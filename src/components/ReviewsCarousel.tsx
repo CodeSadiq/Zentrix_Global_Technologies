@@ -35,10 +35,10 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
     <div className="mt-14">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-[1.2rem] font-bold text-[var(--text)] sm:text-[1.25rem]">
+          <h3 className="text-[1.2rem] font-semibold text-[var(--text)] sm:text-[1.25rem]">
             Customer Reviews
           </h3>
-          <p className="text-[0.86rem] text-[var(--mute)] sm:text-[0.88rem]">
+          <p className="text-[0.88rem] font-normal text-[var(--mute)] sm:text-[0.92rem]">
             Verified client feedback linked to completed projects.
           </p>
         </div>
@@ -93,7 +93,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
               </span>
             </div>
 
-            <p className="text-[0.94rem] leading-relaxed text-[var(--text)]">
+            <p className="text-[0.95rem] font-normal leading-relaxed text-[var(--text)]">
               &ldquo;{review.reviewText}&rdquo;
             </p>
 
@@ -107,7 +107,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
                 />
               )}
               <div className="min-w-0">
-                <div className="truncate text-[0.92rem] font-bold text-[var(--text)]">
+                <div className="truncate text-[0.92rem] font-semibold text-[var(--text)]">
                   {review.customerName}
                 </div>
                 <div className="truncate text-[0.8rem] font-medium text-[var(--cyan)]">

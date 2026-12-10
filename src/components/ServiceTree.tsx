@@ -102,7 +102,7 @@ export function ServiceTree() {
           aria-hidden="true"
           className={`absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full transition-transform ${
             active
-              ? "scale-125 bg-[var(--violet)] shadow-[0_0_8px_var(--violet)]"
+              ? "service-node-dot-active scale-125"
               : "bg-[var(--blue)]"
           } ${side === "left" ? "-right-[5px]" : "-left-[5px]"}`}
         />
@@ -111,8 +111,8 @@ export function ServiceTree() {
           <span
             className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition-colors ${
               active
-                ? "border-[var(--blue)]/50 bg-[rgba(23,107,255,0.22)] text-[var(--cyan)]"
-                : `${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
+                ? "service-icon-active"
+                : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
             }`}
           >
             {ICON_MAP[service.iconName]}
@@ -121,7 +121,7 @@ export function ServiceTree() {
             <span className="block text-[0.95rem] font-semibold leading-snug text-[var(--text)]">
               {service.name}
             </span>
-            <span className="mt-0.5 block truncate text-[0.76rem] text-[var(--mute)]">
+            <span className="mt-0.5 block truncate text-[0.8rem] text-[var(--text)]/78">
               {CARD_SUMMARIES[service.slug]}
             </span>
           </div>
@@ -130,7 +130,7 @@ export function ServiceTree() {
         <span
           className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-all ${
             active
-              ? "border-[var(--blue)] bg-[var(--blue)] text-white"
+              ? "border-[var(--blue)] bg-[var(--blue)] text-[#F7F9F6]"
               : "border-[var(--line)] bg-[var(--bg2)] text-[var(--mute)] group-hover:border-[var(--blue)] group-hover:text-[var(--text)]"
           }`}
         >
@@ -153,10 +153,10 @@ export function ServiceTree() {
         >
           <BrandMark size={28} />
           <div className="leading-none">
-            <span className="block text-[0.92rem] font-extrabold tracking-[0.06em] text-[var(--text)]">
+            <span className="block text-[0.92rem] font-bold tracking-[0.06em] text-[var(--text)]">
               ZENTRIX
             </span>
-            <span className="block text-[0.48rem] font-semibold tracking-[0.2em] text-[var(--mute)]">
+            <span className="block text-[0.48rem] font-medium tracking-[0.2em] text-[var(--mute)]">
               GLOBAL TECHNOLOGIES
             </span>
           </div>
@@ -190,17 +190,17 @@ export function ServiceTree() {
                   <span
                     className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${
                       isSelected
-                        ? "border-[var(--blue)]/50 bg-[rgba(23,107,255,0.22)] text-[var(--cyan)]"
-                        : `${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
+                        ? "service-icon-active"
+                        : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
                     }`}
                   >
                     {ICON_MAP[service.iconName]}
                   </span>
                   <div className="min-w-0">
-                    <span className="block truncate text-[0.92rem] font-bold text-[var(--text)]">
+                    <span className="block truncate text-[0.92rem] font-semibold text-[var(--text)]">
                       {service.name}
                     </span>
-                    <span className="block truncate text-[0.74rem] text-[var(--mute)]">
+                    <span className="block truncate text-[0.78rem] text-[var(--text)]/78">
                       {CARD_SUMMARIES[service.slug]}
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export function ServiceTree() {
                 <span
                   className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border ${
                     isSelected
-                      ? "border-[var(--blue)] bg-[var(--blue)] text-white"
+                      ? "border-[var(--blue)] bg-[var(--blue)] text-[#F7F9F6]"
                       : "border-[var(--line)] bg-[var(--bg2)] text-[var(--mute)]"
                   }`}
                 >
@@ -296,10 +296,10 @@ export function ServiceTree() {
                 }}
               />
               <BrandMark size={48} />
-              <span className="mt-1.5 text-[1.02rem] font-extrabold tracking-[0.06em] text-[var(--text)]">
+              <span className="mt-1.5 text-[1.02rem] font-bold tracking-[0.06em] text-[var(--text)]">
                 ZENTRIX
               </span>
-              <span className="text-[0.52rem] font-semibold tracking-[0.22em] text-[var(--mute)]">
+              <span className="text-[0.52rem] font-medium tracking-[0.22em] text-[var(--mute)]">
                 GLOBAL TECHNOLOGIES
               </span>
             </div>
@@ -338,12 +338,9 @@ export function ServiceTree() {
             strokeWidth={hoveredIndex !== null ? 2.4 : 1.8}
             strokeLinecap="round"
             strokeLinejoin="round"
-            style={
-              hoveredIndex !== null
-                ? { filter: "drop-shadow(0 0 4px var(--violet))" }
-                : undefined
-            }
-            className="transition-colors"
+            className={`transition-colors ${
+              hoveredIndex !== null ? "service-arrow-active" : ""
+            }`}
           />
         </svg>
       </div>
@@ -355,31 +352,31 @@ export function ServiceTree() {
         className="glass-service-panel mt-5 grid grid-cols-1 items-center gap-6 rounded-2xl border p-5 sm:p-8 lg:mt-0 lg:grid-cols-[1.05fr_1fr] lg:gap-10"
       >
         <div>
-          <div className="mb-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-[var(--cyan)]">
+          <div className="mb-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--cyan)]">
             Selected Division
           </div>
           <div className="flex items-center gap-2.5">
             <span className="text-[var(--cyan)]">
               {ICON_MAP[selected.iconName]}
             </span>
-            <h3 className="text-[1.18rem] font-extrabold tracking-[-0.01em] text-[var(--text)] sm:text-[1.25rem]">
+            <h3 className="text-[1.18rem] font-semibold tracking-[-0.01em] text-[var(--text)] sm:text-[1.25rem]">
               {selected.name}
             </h3>
           </div>
-          <p className="mt-2 max-w-lg text-[0.9rem] font-medium leading-relaxed text-[var(--mute)] sm:text-[0.94rem]">
+          <p className="mt-2 max-w-lg text-[0.98rem] font-normal leading-relaxed text-[var(--text)]/85 sm:text-[1.02rem]">
             {selected.shortDesc}
           </p>
         </div>
 
         <div className="lg:border-l lg:border-[var(--line)] lg:pl-10">
-          <div className="mb-2.5 text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-[var(--cyan)]">
+          <div className="mb-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--cyan)]">
             What&apos;s Included
           </div>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-2.5">
             {selected.subServices.map((sub) => (
               <li
                 key={sub}
-                className="glass-service-chip flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[0.86rem] font-semibold text-[var(--text)] sm:text-[0.88rem]"
+                className="glass-service-chip flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[0.88rem] font-medium text-[var(--text)] sm:text-[0.9rem]"
               >
                 <Check
                   className="h-4 w-4 shrink-0 text-[var(--cyan)]"
@@ -393,7 +390,7 @@ export function ServiceTree() {
           {/* Touch-device detail link so mobile users can both preview and navigate */}
           <Link
             href={`/services/${selected.slug}`}
-            className="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-[var(--cyan)] hover:underline lg:hidden"
+            className="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[var(--cyan)] hover:underline lg:hidden"
           >
             View {selected.name} Details →
           </Link>

@@ -60,7 +60,7 @@ export function IndustriesSlideshow() {
           <Link
             key={`${industry.slug}-${idx}`}
             href={`/industries#${industry.slug}`}
-            className="flex w-[160px] shrink-0 flex-col items-center gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-5 text-[0.88rem] font-bold text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--blue)] sm:w-[215px] sm:gap-3 sm:px-4 sm:py-6 sm:text-[0.95rem]"
+            className="flex w-[160px] shrink-0 flex-col items-center gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--card)] px-3.5 py-5 text-[0.88rem] font-semibold text-[var(--text)] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--blue)] sm:w-[215px] sm:gap-3 sm:px-4 sm:py-6 sm:text-[0.95rem]"
           >
             {INDUSTRY_ICONS[industry.iconName]}
             <span>{industry.name}</span>

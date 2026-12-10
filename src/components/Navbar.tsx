@@ -41,12 +41,11 @@ export function Navbar() {
       }`}
     >
       <div
-        className={`mx-auto flex w-full max-w-[1380px] items-center justify-between gap-2 rounded-2xl border border-[var(--line)] px-3.5 backdrop-blur-md transition-all duration-500 ease-out sm:gap-3 sm:rounded-3xl sm:px-7 ${
+        className={`nav-pill mx-auto flex w-full max-w-[1380px] items-center justify-between gap-2 rounded-2xl border border-[var(--line)] px-3.5 transition-all duration-500 ease-out sm:gap-3 sm:rounded-3xl sm:px-7 ${
           scrolled
             ? "h-[56px] shadow-[0_8px_24px_rgba(0,0,0,0.10)] sm:h-[62px]"
             : "h-[62px] shadow-[0_4px_14px_rgba(0,0,0,0.06)] sm:h-[74px]"
         }`}
-        style={{ backgroundColor: "var(--hdr)" }}
       >
         <Link
           href="/"
@@ -69,10 +68,10 @@ export function Navbar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`relative block whitespace-nowrap px-2.5 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                      className={`relative block whitespace-nowrap px-2.5 py-2 text-[0.76rem] font-medium uppercase tracking-[0.07em] transition-colors ${
                         active
-                          ? "text-[var(--text)]"
-                          : "text-[var(--mute)] hover:text-[var(--text)]"
+                          ? "text-[var(--text)] font-semibold"
+                          : "text-[var(--text)]/80 hover:text-[var(--text)]"
                       }`}
                     >
                       {item.label}
@@ -103,10 +102,10 @@ export function Navbar() {
                 <li key={item.href} className="group relative">
                   <Link
                     href={item.href}
-                    className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[0.74rem] font-semibold uppercase tracking-[0.07em] transition-colors ${
+                    className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[0.76rem] font-medium uppercase tracking-[0.07em] transition-colors ${
                       active
-                        ? "text-[var(--text)]"
-                        : "text-[var(--mute)] hover:text-[var(--text)]"
+                        ? "text-[var(--text)] font-semibold"
+                        : "text-[var(--text)]/80 hover:text-[var(--text)]"
                     }`}
                   >
                     {item.label}
@@ -125,7 +124,7 @@ export function Navbar() {
                       <li key={sub.href}>
                         <Link
                           href={sub.href}
-                          className="block rounded-lg px-3 py-2 text-[0.84rem] font-medium text-[var(--mute)] transition-colors hover:bg-[var(--bg2)] hover:text-[var(--text)]"
+                          className="block rounded-lg px-3 py-2 text-[0.84rem] font-medium text-[var(--text)]/85 transition-colors hover:bg-[var(--bg2)] hover:text-[var(--text)]"
                         >
                           {sub.label}
                         </Link>
@@ -157,10 +156,10 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className={`btn-primary hidden items-center gap-1.5 whitespace-nowrap rounded-full font-bold uppercase tracking-[0.06em] transition-all duration-500 ease-out lg:inline-flex ${
+            className={`btn-primary hidden items-center gap-1.5 whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.06em] transition-all duration-500 ease-out lg:inline-flex ${
               scrolled
-                ? "px-3.5 py-1.5 text-[0.68rem]"
-                : "px-4 py-2 text-[0.72rem]"
+                ? "px-3.5 py-1.5 text-[0.7rem]"
+                : "px-4 py-2 text-[0.74rem]"
             }`}
           >
             Book a Consultation <span aria-hidden="true">→</span>
