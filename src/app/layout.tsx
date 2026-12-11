@@ -46,12 +46,13 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       className={`${montserrat.variable} ${plusJakarta.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col antialiased">
         <Script id="gentrix-theme-init" strategy="beforeInteractive">
-          {`(function(){try{var t=localStorage.getItem("gentrix-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.dataset.theme="light";}else{document.documentElement.dataset.theme="dark";}}catch(e){}})();`}
+          {`(function(){try{var t=localStorage.getItem("gentrix-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`}
         </Script>
         <ThemeProvider>
           <Navbar />

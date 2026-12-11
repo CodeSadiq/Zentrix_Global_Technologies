@@ -10,21 +10,16 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const saved = localStorage.getItem("gentrix-theme") as Theme | null;
-    const resolved: Theme =
-      saved === "light" || saved === "dark"
-        ? saved
-        : window.matchMedia("(prefers-color-scheme: light)").matches
-        ? "light"
-        : "dark";
+    const saved = localStorage.getItem("gentrix-theme");
+    const resolved: Theme = saved === "dark" ? "dark" : "light";
 
     document.documentElement.dataset.theme = resolved;
     const raf = requestAnimationFrame(() => setTheme(resolved));
