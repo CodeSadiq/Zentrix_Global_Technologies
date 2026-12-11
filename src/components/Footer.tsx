@@ -56,7 +56,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
             <Link href="/" aria-label="Zentrix Global Technologies home">
               <BrandLogo size={34} lightVariant="cream" />
             </Link>
-            <p className="mt-3 max-w-xs text-[0.92rem] font-normal text-[var(--mute)]">
+            <p className="mt-3 max-w-xs text-[0.94rem] font-medium text-[var(--mute)]">
               Innovating Beyond Boundaries.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3.5">

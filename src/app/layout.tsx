@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { DM_Sans } from "next/font/google";
+import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { getSettings } from "@/lib/store";
 
-const dmSans = DM_Sans({
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -37,14 +44,18 @@ export default async function RootLayout({
   const settings = await getSettings();
 
   return (
-    <html lang="en" className={`${dmSans.variable} h-full`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${plusJakarta.variable} h-full`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col antialiased">
         <Script id="gentrix-theme-init" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem("gentrix-theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}else if(window.matchMedia("(prefers-color-scheme: light)").matches){document.documentElement.dataset.theme="light";}else{document.documentElement.dataset.theme="dark";}}catch(e){}})();`}
         </Script>
         <ThemeProvider>
           <Navbar />
-          <main className="flex-1 pt-[70px] sm:pt-[78px]">{children}</main>
+          <main className="flex-1 pt-[80px] sm:pt-[90px]">{children}</main>
           <Footer settings={settings} />
         </ThemeProvider>
       </body>

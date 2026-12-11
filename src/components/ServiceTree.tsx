@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BarChart3,
   Check,
+  ChevronDown,
   Cloud,
   Cpu,
   Home,
@@ -64,6 +65,7 @@ const CARD_ACCENTS: Record<ServiceItem["slug"], { icon: string; bg: string }> = 
 export function ServiceTree() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [mobileExpanded, setMobileExpanded] = useState<number | null>(0);
   const selected = SERVICES[activeIndex];
 
   const leftServices = SERVICES.slice(0, 3);
@@ -169,53 +171,93 @@ export function ServiceTree() {
           style={{ background: "var(--grad)" }}
         />
 
-        {/* Touch-friendly 6-card selector grid (1 col mobile, 2 col tablet) */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {/* Expandable 6-service accordion (mobile & tablet only) */}
+        <div className="flex flex-col gap-3">
           {SERVICES.map((service, idx) => {
-            const isSelected = idx === activeIndex;
+            const isOpen = idx === mobileExpanded;
+            const panelId = `mobile-service-panel-${service.slug}`;
             return (
-              <button
-                key={service.slug}
-                type="button"
-                aria-expanded={isSelected}
-                aria-controls="service-detail-panel"
-                onClick={() => setActiveIndex(idx)}
-                className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ease-out hover:scale-[1.02] ${
-                  isSelected
-                    ? "glass-service-card-active scale-[1.02]"
-                    : "glass-service-card"
-                }`}
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <span
-                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${
-                      isSelected
-                        ? "service-icon-active"
-                        : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
-                    }`}
-                  >
-                    {ICON_MAP[service.iconName]}
-                  </span>
-                  <div className="min-w-0">
-                    <span className="block truncate text-[0.92rem] font-semibold text-[var(--text)]">
-                      {service.name}
-                    </span>
-                    <span className="block truncate text-[0.78rem] text-[var(--text)]/78">
-                      {CARD_SUMMARIES[service.slug]}
-                    </span>
-                  </div>
-                </div>
-
-                <span
-                  className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border ${
-                    isSelected
-                      ? "border-[var(--blue)] bg-[var(--blue)] text-[#F7F9F6]"
-                      : "border-[var(--line)] bg-[var(--bg2)] text-[var(--mute)]"
+              <div key={service.slug} className="overflow-hidden rounded-2xl">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => {
+                    setMobileExpanded(isOpen ? null : idx);
+                    setActiveIndex(idx);
+                  }}
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 border px-4 py-3.5 text-left transition-all duration-200 ${
+                    isOpen
+                      ? "glass-service-card-active rounded-t-2xl border-b-0"
+                      : "glass-service-card rounded-2xl"
                   }`}
                 >
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </button>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${
+                        isOpen
+                          ? "service-icon-active"
+                          : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
+                      }`}
+                    >
+                      {ICON_MAP[service.iconName]}
+                    </span>
+                    <div className="min-w-0">
+                      <span className="block truncate text-[0.94rem] font-semibold text-[var(--text)]">
+                        {service.name}
+                      </span>
+                      <span className="block truncate text-[0.78rem] text-[var(--text)]/78">
+                        {CARD_SUMMARIES[service.slug]}
+                      </span>
+                    </div>
+                  </div>
+
+                  <span
+                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-transform duration-200 ${
+                      isOpen
+                        ? "rotate-180 border-[var(--blue)] bg-[var(--blue)] text-[#F7F9F6]"
+                        : "border-[var(--line)] bg-[var(--bg2)] text-[var(--mute)]"
+                    }`}
+                  >
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    className="glass-service-panel rounded-b-2xl border border-t-0 px-4 pb-5 pt-4"
+                  >
+                    <p className="text-[0.88rem] font-medium leading-relaxed text-[var(--mute)]">
+                      {service.shortDesc}
+                    </p>
+
+                    <div className="mb-2 mt-3.5 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--cyan)]">
+                      What&apos;s Included
+                    </div>
+                    <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {service.subServices.map((sub) => (
+                        <li
+                          key={sub}
+                          className="glass-service-chip group/chip flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[0.88rem] font-semibold text-[var(--text)]"
+                        >
+                          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--blue)]/15 text-[var(--cyan)] transition-transform duration-200 group-hover/chip:scale-110">
+                            <Check className="h-3 w-3" strokeWidth={2.75} />
+                          </span>
+                          <span>{sub}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-[var(--cyan)] hover:underline"
+                    >
+                      View {service.name} Details →
+                    </Link>
+                  </div>
+                )}
+              </div>
             );
           })}
         </div>
@@ -275,7 +317,7 @@ export function ServiceTree() {
           </svg>
 
           {/* Center Circular Brand Node */}
-          <div className="absolute flex h-[206px] w-[206px] items-center justify-center rounded-full border border-dashed border-[var(--blue)]/45 p-3">
+          <div className="center-hub-outer-ring absolute flex h-[206px] w-[206px] items-center justify-center rounded-full border border-dashed p-3">
             {/* Dark-mode subtle ambient radial shine behind hub */}
             <span
               aria-hidden="true"
@@ -345,11 +387,11 @@ export function ServiceTree() {
         </svg>
       </div>
 
-      {/* Distinct Active Service Summary Bar */}
+      {/* Distinct Active Service Summary Bar (Desktop lg+) */}
       <div
         id="service-detail-panel"
         aria-live="polite"
-        className="glass-service-panel mt-5 grid grid-cols-1 items-center gap-5 rounded-2xl border p-5 sm:p-6 lg:mt-0 lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 lg:px-8 lg:py-6"
+        className="glass-service-panel glass-service-panel-hover hidden items-center gap-8 rounded-2xl border px-8 py-6 lg:grid lg:grid-cols-[0.72fr_1.28fr]"
       >
         <div>
           <div className="mb-1 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[var(--cyan)]">
@@ -363,7 +405,7 @@ export function ServiceTree() {
               {selected.name}
             </h3>
           </div>
-          <p className="mt-1.5 max-w-xs text-[0.84rem] font-normal leading-snug text-[var(--mute)] sm:text-[0.86rem]">
+          <p className="mt-1.5 max-w-xs text-[0.86rem] font-medium leading-snug text-[var(--mute)] sm:text-[0.88rem]">
             {selected.shortDesc}
           </p>
         </div>
@@ -376,9 +418,9 @@ export function ServiceTree() {
             {selected.subServices.map((sub) => (
               <li
                 key={sub}
-                className="glass-service-chip flex items-center gap-3 rounded-xl border px-4 py-3 text-[0.95rem] font-semibold text-[var(--text)] sm:px-4.5 sm:py-3.5 sm:text-[1rem]"
+                className="glass-service-chip group/chip flex items-center gap-3 rounded-xl border px-4 py-3 text-[0.95rem] font-semibold text-[var(--text)] sm:px-4.5 sm:py-3.5 sm:text-[1rem]"
               >
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--blue)]/15 text-[var(--cyan)]">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--blue)]/15 text-[var(--cyan)] transition-transform duration-200 group-hover/chip:scale-110">
                   <Check className="h-3.5 w-3.5" strokeWidth={2.75} />
                 </span>
                 <span>{sub}</span>

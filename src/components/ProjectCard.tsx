@@ -93,7 +93,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           {project.title}
         </h3>
 
-        <p className="text-[0.9rem] font-normal opacity-80">
+        <p className="text-[0.92rem] font-medium opacity-85">
           {project.shortDescription}
         </p>
 

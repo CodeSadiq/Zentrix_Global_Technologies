@@ -15,7 +15,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
 
   if (reviews.length === 0) {
     return (
-      <div className="glass-surface mt-14 rounded-[18px] border border-dashed px-6 py-10 text-center">
+      <div className="glass-surface mt-14 rounded-none border border-dashed px-6 py-10 text-center">
         <div className="mb-2 flex justify-center gap-1 text-[#F59E0B]">
           {[...Array(5)].map((_, i) => (
             <Star key={i} className="h-4 w-4 fill-current" />
@@ -38,7 +38,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
           <h3 className="text-[1.2rem] font-semibold text-[var(--text)] sm:text-[1.25rem]">
             Customer Reviews
           </h3>
-          <p className="text-[0.88rem] font-normal text-[var(--mute)] sm:text-[0.92rem]">
+          <p className="text-[0.9rem] font-medium text-[var(--mute)] sm:text-[0.95rem]">
             Verified client feedback linked to completed projects.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
             type="button"
             onClick={() => scroll("left")}
             aria-label="Previous review"
-            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-xl border text-[var(--text)] transition-all"
+            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-none border text-[var(--text)] transition-all"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -56,7 +56,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
             type="button"
             onClick={() => scroll("right")}
             aria-label="Next review"
-            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-xl border text-[var(--text)] transition-all"
+            className="glass-surface glass-surface-hover grid h-10 w-10 cursor-pointer place-items-center rounded-none border text-[var(--text)] transition-all"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -70,7 +70,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
         {reviews.map((review) => (
           <article
             key={review.id}
-            className="glass-surface min-w-[260px] flex-1 snap-start rounded-[18px] border p-5 sm:min-w-[340px] sm:p-6"
+            className="glass-surface min-w-[260px] flex-1 snap-start rounded-none border p-5 sm:min-w-[340px] sm:p-6"
           >
             <div className="mb-3 flex items-center justify-between">
               <div className="flex gap-1 text-[#F59E0B]">
@@ -93,7 +93,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
               </span>
             </div>
 
-            <p className="text-[0.95rem] font-normal leading-relaxed text-[var(--text)]">
+            <p className="text-[0.96rem] font-medium leading-relaxed text-[var(--text)]">
               &ldquo;{review.reviewText}&rdquo;
             </p>
 
@@ -103,7 +103,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
                 <img
                   src={review.projectThumbnail}
                   alt={review.projectName}
-                  className="h-10 w-14 shrink-0 rounded-lg border border-[var(--line)] object-cover"
+                  className="h-10 w-14 shrink-0 rounded-none border border-[var(--line)] object-cover"
                 />
               )}
               <div className="min-w-0">

@@ -22,6 +22,7 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"services" | "industries" | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -34,10 +35,22 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const handleHomeClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+    if (pathname === "/") {
+      event.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <header
       className={`fixed inset-x-0 z-50 px-3 transition-all duration-500 ease-out sm:px-6 ${
-        scrolled ? "top-2 sm:top-2.5" : "top-2.5 sm:top-3"
+        scrolled ? "top-2.5 sm:top-3" : "top-4 sm:top-5"
       }`}
     >
       <div
@@ -49,8 +62,9 @@ export function Navbar() {
       >
         <Link
           href="/"
+          scroll
           aria-label="Zentrix Global Technologies home"
-          onClick={() => setMobileOpen(false)}
+          onClick={handleHomeClick}
           className={`shrink-0 transition-transform duration-500 ease-out ${
             scrolled ? "origin-left scale-95" : ""
           }`}
@@ -68,7 +82,9 @@ export function Navbar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`relative block whitespace-nowrap px-2.5 py-2 text-[0.76rem] font-medium uppercase tracking-[0.07em] transition-colors ${
+                      scroll
+                      onClick={item.href === "/" ? handleHomeClick : undefined}
+                      className={`relative block whitespace-nowrap px-2.5 py-2 text-[0.84rem] font-medium uppercase tracking-[0.06em] transition-colors xl:px-3 xl:text-[0.9rem] ${
                         active
                           ? "text-[var(--text)] font-semibold"
                           : "text-[var(--text)]/80 hover:text-[var(--text)]"
@@ -98,18 +114,42 @@ export function Navbar() {
                       href: `/industries#${ind.slug}`,
                     }));
 
+              const isDropdownOpen = openDropdown === item.dropdown;
+
               return (
-                <li key={item.href} className="group relative">
+                <li
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown(item.dropdown)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                  onFocus={() => setOpenDropdown(item.dropdown)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setOpenDropdown(null);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      setOpenDropdown(null);
+                    }
+                  }}
+                >
                   <Link
                     href={item.href}
-                    className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[0.76rem] font-medium uppercase tracking-[0.07em] transition-colors ${
+                    aria-expanded={isDropdownOpen}
+                    onClick={() => setOpenDropdown(null)}
+                    className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[0.84rem] font-medium uppercase tracking-[0.06em] transition-colors xl:px-3 xl:text-[0.9rem] ${
                       active
                         ? "text-[var(--text)] font-semibold"
                         : "text-[var(--text)]/80 hover:text-[var(--text)]"
                     }`}
                   >
                     {item.label}
-                    <ChevronDown className="h-3 w-3 opacity-70 transition-transform group-hover:rotate-180" />
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 opacity-75 transition-transform ${
+                        isDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
                     {active && (
                       <span
                         aria-hidden="true"
@@ -119,18 +159,30 @@ export function Navbar() {
                     )}
                   </Link>
 
-                  <ul className="glass-surface invisible absolute left-0 top-full mt-2.5 min-w-[215px] translate-y-1.5 rounded-xl border p-1.5 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                    {subItems.map((sub) => (
-                      <li key={sub.href}>
-                        <Link
-                          href={sub.href}
-                          className="block rounded-lg px-3 py-2 text-[0.84rem] font-medium text-[var(--text)]/85 transition-colors hover:bg-[var(--bg2)] hover:text-[var(--text)]"
-                        >
-                          {sub.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <div
+                    className={`absolute left-0 top-full pt-2.5 transition-all duration-150 ${
+                      isDropdownOpen
+                        ? "pointer-events-auto visible translate-y-0 opacity-100"
+                        : "pointer-events-none invisible translate-y-1.5 opacity-0"
+                    }`}
+                  >
+                    <ul className="glass-surface min-w-[215px] rounded-xl border p-1.5">
+                      {subItems.map((sub) => (
+                        <li key={sub.href}>
+                          <Link
+                            href={sub.href}
+                            onClick={(event) => {
+                              setOpenDropdown(null);
+                              event.currentTarget.blur();
+                            }}
+                            className="block rounded-lg px-3 py-2 text-[0.9rem] font-medium text-[var(--text)]/85 transition-colors hover:bg-[var(--bg2)] hover:text-[var(--text)]"
+                          >
+                            {sub.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </li>
               );
             })}
@@ -158,8 +210,8 @@ export function Navbar() {
             href="/contact"
             className={`btn-primary hidden items-center gap-1.5 whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.06em] transition-all duration-500 ease-out lg:inline-flex ${
               scrolled
-                ? "px-3.5 py-1.5 text-[0.7rem]"
-                : "px-4 py-2 text-[0.74rem]"
+                ? "px-4 py-2 text-[0.76rem]"
+                : "px-5 py-2.5 text-[0.82rem]"
             }`}
           >
             Book a Consultation <span aria-hidden="true">→</span>
@@ -189,8 +241,13 @@ export function Navbar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`block py-3.5 text-[0.86rem] font-semibold uppercase tracking-[0.06em] ${
+                      scroll
+                      onClick={
+                        item.href === "/"
+                          ? handleHomeClick
+                          : () => setMobileOpen(false)
+                      }
+                      className={`block py-3.5 text-[0.94rem] font-semibold uppercase tracking-[0.06em] ${
                         isActive(item.href)
                           ? "text-[var(--cyan)]"
                           : "text-[var(--text)]"
@@ -221,7 +278,7 @@ export function Navbar() {
                     onClick={() =>
                       setMobileSub(isOpen ? null : item.dropdown ?? null)
                     }
-                    className="flex w-full items-center justify-between py-3.5 text-left text-[0.86rem] font-semibold uppercase tracking-[0.06em] text-[var(--text)]"
+                    className="flex w-full items-center justify-between py-3.5 text-left text-[0.94rem] font-semibold uppercase tracking-[0.06em] text-[var(--text)]"
                   >
                     <span>{item.label}</span>
                     <ChevronDown

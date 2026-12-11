@@ -52,10 +52,10 @@ export default async function HomePage() {
   return (
     <>
       {/* SECTION 01 — HERO */}
-      <section className="relative -mt-[70px] overflow-hidden bg-[var(--bg)] sm:-mt-[78px] lg:flex lg:min-h-[100svh] lg:flex-col">
+      <section className="relative -mt-[80px] overflow-hidden bg-[var(--bg)] sm:-mt-[90px] lg:flex lg:min-h-[100svh] lg:flex-col">
         <HeroBackground />
 
-        <div className="relative z-10 flex flex-1 items-center pb-6 pt-[88px] sm:pb-8 sm:pt-[98px] lg:pb-6 lg:pt-[96px]">
+        <div className="relative z-10 flex flex-1 items-center pb-6 pt-[98px] sm:pb-8 sm:pt-[110px] lg:pb-6 lg:pt-[108px]">
           <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
             <div className="grid grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-[1.06fr_0.98fr]">
               <div className="text-center lg:text-left">
@@ -68,20 +68,25 @@ export default async function HomePage() {
                 <h1 className="mt-3 text-[clamp(2.3125rem,4.5vw,4.125rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text)] sm:mt-4">
                   Building Smart
                   <br />
-                  Digital{" "}
                   <span className="gradient-text">Technology.</span>
                 </h1>
 
-                <p className="mx-auto mt-3.5 max-w-[460px] text-[1.0625rem] font-normal leading-[1.6] text-[var(--text)]/90 sm:mt-4 lg:mx-0">
+                <p className="mx-auto mt-3.5 max-w-[460px] text-[1.0625rem] font-medium leading-[1.6] text-[var(--text)]/90 sm:mt-4 lg:mx-0">
                   Software, AI, cloud, and automation built to scale.
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:mt-6 lg:justify-start">
                   <Link
                     href="#services"
-                    className="btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
+                    className="btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
                   >
-                    Explore Services <span aria-hidden="true">→</span>
+                    Explore Services{" "}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
+                    >
+                      →
+                    </span>
                   </Link>
                   <Link
                     href="#about"
@@ -110,7 +115,7 @@ export default async function HomePage() {
           }}
         >
           <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
-            <div className="hero-stats-dock relative grid grid-cols-2 gap-x-4 gap-y-5 overflow-hidden rounded-2xl border px-5 py-5 sm:px-8 sm:py-6 lg:flex lg:items-center lg:justify-between lg:gap-8">
+            <div className="hero-stats-dock relative grid grid-cols-2 gap-x-4 gap-y-5 overflow-hidden rounded-2xl px-5 py-5 sm:px-8 sm:py-6 lg:flex lg:items-center lg:justify-between lg:gap-8">
               {/* Top specular glass shine edge (Dark Mode only) */}
               <span
                 aria-hidden="true"
@@ -123,7 +128,7 @@ export default async function HomePage() {
               {statItems.map((item) => (
                 <div
                   key={item.label}
-                  className="relative flex items-center justify-start gap-3 sm:gap-3.5"
+                  className="hero-stat-item relative flex cursor-default items-center justify-start gap-3 sm:gap-3.5"
                 >
                   <span className="hero-stat-icon grid h-11 w-11 shrink-0 place-items-center rounded-full">
                     {item.icon}
@@ -160,13 +165,25 @@ export default async function HomePage() {
         />
         <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6">
           <div className="text-center">
-            <div className="eyebrow justify-center">Our Services</div>
-            <h2 className="mt-3 text-[clamp(1.85rem,3.6vw,2.7rem)] font-bold tracking-[-0.02em] text-[var(--text)]">
-              Complete <span className="gradient-text">Technology</span> Ecosystem
+            <div className="eyebrow hidden justify-center sm:inline-flex">
+              Our Services
+            </div>
+            <h2 className="text-[clamp(1.75rem,3.6vw,2.7rem)] font-bold tracking-[-0.02em] text-[var(--text)] sm:mt-3">
+              <span className="sm:hidden">
+                Our <span className="gradient-text">Services</span>
+              </span>
+              <span className="hidden sm:inline">
+                Complete <span className="gradient-text">Technology</span> Ecosystem
+              </span>
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-[1.0625rem] font-normal text-[var(--text)]/85">
-              End-to-end digital solutions to build, automate and grow your
-              business.
+            <p className="mx-auto mt-2 max-w-2xl text-[0.98rem] font-medium text-[var(--text)]/88 sm:mt-3 sm:text-[1.0625rem]">
+              <span className="sm:hidden">
+                Build, automate and grow your business.
+              </span>
+              <span className="hidden sm:inline">
+                End-to-end digital solutions to build, automate and grow your
+                business.
+              </span>
             </p>
           </div>
 
@@ -223,31 +240,31 @@ export default async function HomePage() {
       <section className="border-b border-[var(--line)] bg-[var(--bg2)] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="eyebrow justify-center">Why Choose Us</div>
-            <h2 className="mt-3 text-[clamp(1.75rem,3.6vw,2.7rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text)]">
-              Why Businesses Choose{" "}
-              <span className="gradient-text">Zentrix.</span>
+            <h2 className="text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text)]">
+              Why Choose <span className="gradient-text">Zentrix.</span>
             </h2>
-            <p className="mt-3 text-[1.0625rem] font-normal text-[var(--text)]/85">
-              Simple, reliable technology built around your goals.
+            <p className="mt-3 text-[1.0625rem] font-medium text-[var(--text)]/88 sm:text-[1.1rem]">
+              Reliable technology built around your goals.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-7 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <div className="mx-auto mt-10 grid max-w-[1080px] grid-cols-1 gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2 lg:gap-x-14 lg:gap-y-10">
             {WHY_CHOOSE_GENTRIX.map((item, idx) => (
               <div
                 key={item.title}
-                className="border-t border-[var(--line)] pt-5 text-left"
+                className="flex items-start gap-5 border-t border-[var(--line)] pt-6 text-left"
               >
-                <span className="block text-[0.82rem] font-bold tracking-[0.08em] tabular-nums text-[var(--blue)]">
+                <span className="shrink-0 text-[1.75rem] font-extrabold leading-none tracking-tight tabular-nums text-[var(--blue)] sm:text-[2rem]">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-2 text-[1.08rem] font-semibold leading-snug text-[var(--text)]">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-[0.9rem] font-normal leading-relaxed text-[var(--text)]/82">
-                  {item.description}
-                </p>
+                <div className="min-w-0">
+                  <h3 className="text-[1.22rem] font-bold leading-snug text-[var(--text)] sm:text-[1.32rem]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[1rem] font-medium leading-relaxed text-[var(--text)]/88 sm:text-[1.0625rem]">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -255,29 +272,34 @@ export default async function HomePage() {
       </section>
 
       {/* SECTION 09 — CONTACT CTA */}
-      <section className="border-b border-[var(--line)] bg-[var(--bg)] py-12 sm:py-16 lg:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--bg)] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
-          <div
-            className="cta-banner-shell flex flex-wrap items-center justify-between gap-6 rounded-[22px] p-6 text-center text-[#F7F9F6] sm:rounded-[24px] sm:p-12 sm:text-left"
-          >
-            <div className="mx-auto max-w-xl sm:mx-0">
-              <div className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#F7F9F6]/85 sm:text-[0.74rem]">
-                Ready to Start?
-              </div>
-              <h2 className="mt-2 text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold tracking-[-0.02em]">
-                Let&apos;s Build Something Great.
-              </h2>
-              <p className="mt-2 text-[1rem] font-normal text-[#F7F9F6]/90 sm:text-[1.0625rem]">
-                Tell us what you want to build and our team will map out the
-                right solution.
-              </p>
+          <div className="glass-surface mx-auto max-w-[1080px] rounded-[24px] border px-6 py-10 text-center sm:px-12 sm:py-14">
+            <div className="text-[0.8rem] font-bold uppercase tracking-[0.22em] text-[var(--blue)]">
+              Ready to Start?
             </div>
-            <Link
-              href="/contact"
-              className="cta-button-contrast inline-flex w-full items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-[0.95rem] font-semibold transition-all duration-200 hover:-translate-y-0.5 sm:w-auto"
-            >
-              Start a Project <span aria-hidden="true">→</span>
-            </Link>
+            <h2 className="mt-3 text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--text)]">
+              Let&apos;s Build{" "}
+              <span className="gradient-text">Something Great.</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] font-medium leading-relaxed text-[var(--text)]/88 sm:text-[1.14rem]">
+              Tell us what you want to build and our team will map out the
+              right solution.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:mt-8">
+              <Link
+                href="/contact"
+                className="btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[1rem] font-bold sm:w-auto"
+              >
+                Start a Project <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                href="/services"
+                className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-[1rem] font-semibold sm:w-auto"
+              >
+                View Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>

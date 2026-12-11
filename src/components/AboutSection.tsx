@@ -106,7 +106,7 @@ export function AboutSection() {
               for the <span className="gradient-text">Digital Era.</span>
             </h2>
 
-            <p className="mt-4 max-w-[440px] text-[1.0625rem] font-normal leading-relaxed text-[var(--text)]/88">
+            <p className="mt-4 max-w-[440px] text-[1.0625rem] font-medium leading-relaxed text-[var(--text)]/90">
               Building smart, scalable and reliable digital solutions for
               businesses and organizations.
             </p>
@@ -145,7 +145,7 @@ export function AboutSection() {
                 <h3 className="text-[1.06rem] font-semibold leading-snug text-[var(--text)]">
                   {pillar.title}
                 </h3>
-                <p className="mt-1 text-[0.88rem] font-normal leading-relaxed text-[var(--text)]/82">
+                <p className="mt-1 text-[0.92rem] font-medium leading-relaxed text-[var(--text)]/85">
                   {pillar.description}
                 </p>
               </div>
