@@ -65,7 +65,7 @@ const CARD_ACCENTS: Record<ServiceItem["slug"], { icon: string; bg: string }> = 
 export function ServiceTree() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [mobileExpanded, setMobileExpanded] = useState<number | null>(0);
+  const [mobileExpanded, setMobileExpanded] = useState<number | null>(null);
   const selected = SERVICES[activeIndex];
 
   const leftServices = SERVICES.slice(0, 3);
