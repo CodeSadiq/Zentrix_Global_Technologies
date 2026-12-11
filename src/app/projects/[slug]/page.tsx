@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
-import { getProjectBySlug, getReviews } from "@/lib/store";
-import { ProjectCard } from "@/components/ProjectCard";
-import { PageHeader } from "@/components/PageHeader";
+import { getProjectBySlug, getReviews } from "@/backend/services/store";
+import { ProjectCard } from "@/frontend/components/ProjectCard";
+import { PageHeader } from "@/frontend/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 

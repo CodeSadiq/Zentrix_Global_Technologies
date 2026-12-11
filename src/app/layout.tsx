@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { getSettings } from "@/lib/store";
+import { ThemeProvider } from "@/frontend/components/ThemeProvider";
+import { Navbar } from "@/frontend/components/Navbar";
+import { Footer } from "@/frontend/components/Footer";
+import { getSettings } from "@/backend/services/store";
 
 const montserrat = Montserrat({
   subsets: ["latin"],

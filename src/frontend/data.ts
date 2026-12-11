@@ -1,4 +1,4 @@
-import { IndustryItem, ServiceItem } from "./types";
+import { IndustryItem, ServiceItem } from "@/types";
 
 export const SERVICES: ServiceItem[] = [
   {

@@ -3,26 +3,24 @@ import Link from "next/link";
 import {
   CalendarCheck,
   Layers,
-  PlayCircle,
   Star,
   Users,
 } from "lucide-react";
-import { HeroGlobe } from "@/components/HeroGlobe";
-import { HeroBackground } from "@/components/HeroBackground";
-import { ServiceTree } from "@/components/ServiceTree";
-import { IndustriesSlideshow } from "@/components/IndustriesSlideshow";
-import { ProjectCard } from "@/components/ProjectCard";
-import { ReviewsCarousel } from "@/components/ReviewsCarousel";
-import { AboutSection } from "@/components/AboutSection";
-import { WHY_CHOOSE_GENTRIX } from "@/lib/data";
-import { getProjects, getReviews, getSettings } from "@/lib/store";
+import { HeroGlobe } from "@/frontend/components/HeroGlobe";
+import { HeroBackground } from "@/frontend/components/HeroBackground";
+import { ServiceTree } from "@/frontend/components/ServiceTree";
+import { IndustriesSlideshow } from "@/frontend/components/IndustriesSlideshow";
+import { ProjectCard } from "@/frontend/components/ProjectCard";
+import { AboutSection } from "@/frontend/components/AboutSection";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
+import { WHY_CHOOSE_GENTRIX } from "@/frontend/data";
+import { getProjects, getSettings } from "@/backend/services/store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [projects, reviews, settings] = await Promise.all([
+  const [projects, settings] = await Promise.all([
     getProjects(true),
-    getReviews(true),
     getSettings(),
   ]);
 
@@ -80,20 +78,7 @@ export default async function HomePage() {
                     href="#services"
                     className="btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
                   >
-                    Explore Services{" "}
-                    <span
-                      aria-hidden="true"
-                      className="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1.5"
-                    >
-                      →
-                    </span>
-                  </Link>
-                  <Link
-                    href="#about"
-                    className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
-                  >
-                    <PlayCircle className="h-[18px] w-[18px] text-[var(--blue)]" strokeWidth={2} />
-                    Watch Our Story
+                    Explore Services <HoverArrow />
                   </Link>
                 </div>
               </div>
@@ -191,7 +176,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 03 — FEATURED PROJECTS & CUSTOMER REVIEWS */}
+      {/* SECTION 03 — FEATURED PROJECTS */}
       <section id="projects" className="border-b border-[var(--line)] bg-[var(--bg)] py-14 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
@@ -203,9 +188,9 @@ export default async function HomePage() {
             </div>
             <Link
               href="/projects"
-              className="btn-outline rounded-full px-5 py-2.5 text-[0.88rem] font-semibold"
+              className="btn-outline group inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[0.88rem] font-semibold"
             >
-              View All Projects →
+              View All Projects <HoverArrow />
             </Link>
           </div>
 
@@ -214,8 +199,6 @@ export default async function HomePage() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
-
-          <ReviewsCarousel reviews={reviews} />
         </div>
       </section>
 
@@ -289,9 +272,9 @@ export default async function HomePage() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:mt-8">
               <Link
                 href="/contact"
-                className="btn-primary inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[1rem] font-bold sm:w-auto"
+                className="btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[1rem] font-bold sm:w-auto"
               >
-                Start a Project <span aria-hidden="true">→</span>
+                Start a Project <HoverArrow />
               </Link>
               <Link
                 href="/services"

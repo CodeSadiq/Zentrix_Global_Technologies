@@ -2,7 +2,7 @@
 
 import React, { useRef } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
-import { ReviewItem } from "@/lib/types";
+import { ReviewItem } from "@/types";
 
 export function ReviewsCarousel({ reviews }: { reviews: ReviewItem[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);

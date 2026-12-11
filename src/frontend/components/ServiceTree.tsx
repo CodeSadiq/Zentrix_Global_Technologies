@@ -13,9 +13,10 @@ import {
   MonitorCog,
   ShieldCheck,
 } from "lucide-react";
-import { SERVICES } from "@/lib/data";
-import { ServiceItem } from "@/lib/types";
+import { SERVICES } from "@/frontend/data";
+import { ServiceItem } from "@/types";
 import { BrandMark } from "./BrandLogo";
+import { HoverArrow } from "./HoverArrow";
 
 const ICON_MAP: Record<ServiceItem["iconName"], React.ReactNode> = {
   MonitorCode: <MonitorCog className="h-6 w-6" strokeWidth={1.7} />,
@@ -251,9 +252,9 @@ export function ServiceTree() {
 
                     <Link
                       href={`/services/${service.slug}`}
-                      className="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-[var(--cyan)] hover:underline"
+                      className="group mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-[var(--cyan)] hover:underline"
                     >
-                      View {service.name} Details →
+                      View {service.name} Details <HoverArrow />
                     </Link>
                   </div>
                 )}
@@ -431,9 +432,9 @@ export function ServiceTree() {
           {/* Touch-device detail link so mobile users can both preview and navigate */}
           <Link
             href={`/services/${selected.slug}`}
-            className="mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[var(--cyan)] hover:underline lg:hidden"
+            className="group mt-4 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[var(--cyan)] hover:underline lg:hidden"
           >
-            View {selected.name} Details →
+            View {selected.name} Details <HoverArrow />
           </Link>
         </div>
       </div>

@@ -1,18 +1,13 @@
-import { promises as fs } from "fs";
-import path from "path";
-import { EnquiryItem, ProjectItem, ReviewItem, SiteSettings } from "./types";
+import { EnquiryItem, ProjectItem, ReviewItem, SiteSettings } from "@/types";
 
-interface DatabaseSchema {
+export interface DatabaseSchema {
   projects: ProjectItem[];
   reviews: ReviewItem[];
   enquiries: EnquiryItem[];
   settings: SiteSettings;
 }
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DATA_DIR, "db.json");
-
-function createInitialData(): DatabaseSchema {
+export function createInitialData(): DatabaseSchema {
   const now = Date.now();
   const day = 86_400_000;
   const hour = 3_600_000;
@@ -138,101 +133,4 @@ function createInitialData(): DatabaseSchema {
       },
     },
   };
-}
-
-async function ensureDb(): Promise<DatabaseSchema> {
-  try {
-    const raw = await fs.readFile(DB_PATH, "utf-8");
-    return JSON.parse(raw) as DatabaseSchema;
-  } catch {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const initial = createInitialData();
-    await fs.writeFile(DB_PATH, JSON.stringify(initial, null, 2), "utf-8");
-    return initial;
-  }
-}
-
-async function writeDb(data: DatabaseSchema): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(DB_PATH, JSON.stringify(data, null, 2), "utf-8");
-}
-
-export async function getProjects(onlyPublished = false): Promise<ProjectItem[]> {
-  const db = await ensureDb();
-  return onlyPublished ? db.projects.filter((p) => p.published) : db.projects;
-}
-
-export async function getProjectBySlug(slug: string): Promise<ProjectItem | null> {
-  const db = await ensureDb();
-  return db.projects.find((p) => p.slug === slug) ?? null;
-}
-
-export async function saveProject(project: ProjectItem): Promise<ProjectItem> {
-  const db = await ensureDb();
-  const idx = db.projects.findIndex((p) => p.id === project.id);
-  if (idx >= 0) {
-    db.projects[idx] = project;
-  } else {
-    db.projects.unshift(project);
-  }
-  await writeDb(db);
-  return project;
-}
-
-export async function deleteProject(id: string): Promise<void> {
-  const db = await ensureDb();
-  db.projects = db.projects.filter((p) => p.id !== id);
-  await writeDb(db);
-}
-
-export async function getReviews(onlyApproved = false): Promise<ReviewItem[]> {
-  const db = await ensureDb();
-  return onlyApproved ? db.reviews.filter((r) => r.status === "approved") : db.reviews;
-}
-
-export async function saveReview(review: ReviewItem): Promise<ReviewItem> {
-  const db = await ensureDb();
-  const idx = db.reviews.findIndex((r) => r.id === review.id);
-  if (idx >= 0) {
-    db.reviews[idx] = review;
-  } else {
-    db.reviews.unshift(review);
-  }
-  await writeDb(db);
-  return review;
-}
-
-export async function deleteReview(id: string): Promise<void> {
-  const db = await ensureDb();
-  db.reviews = db.reviews.filter((r) => r.id !== id);
-  await writeDb(db);
-}
-
-export async function getEnquiries(): Promise<EnquiryItem[]> {
-  const db = await ensureDb();
-  return db.enquiries;
-}
-
-export async function saveEnquiry(enquiry: EnquiryItem): Promise<EnquiryItem> {
-  const db = await ensureDb();
-  const idx = db.enquiries.findIndex((e) => e.id === enquiry.id);
-  if (idx >= 0) {
-    db.enquiries[idx] = enquiry;
-  } else {
-    db.enquiries.unshift(enquiry);
-  }
-  await writeDb(db);
-  return enquiry;
-}
-
-export async function getSettings(): Promise<SiteSettings> {
-  const db = await ensureDb();
-  return db.settings;
-}
-
-export async function updateSettings(settings: SiteSettings): Promise<SiteSettings> {
-  const db = await ensureDb();
-  db.settings = settings;
-  await writeDb(db);
-  return settings;
 }

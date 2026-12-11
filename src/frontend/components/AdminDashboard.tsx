@@ -7,7 +7,7 @@ import {
   ProjectStatus,
   ReviewItem,
   SiteSettings,
-} from "@/lib/types";
+} from "@/types";
 
 const STATUS_OPTIONS: ProjectStatus[] = [
   "Upcoming",

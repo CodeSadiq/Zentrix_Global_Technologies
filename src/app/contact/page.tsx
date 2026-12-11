@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/ContactForm";
-import { PageHeader } from "@/components/PageHeader";
-import { getSettings } from "@/lib/store";
+import { ContactForm } from "@/frontend/components/ContactForm";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { getSettings } from "@/backend/services/store";
 
 export const dynamic = "force-dynamic";
 

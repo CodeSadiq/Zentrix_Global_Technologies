@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { deleteProject, getProjects, saveProject } from "@/lib/store";
-import { ProjectItem } from "@/lib/types";
+import { isAdminAuthenticated } from "@/backend/lib/auth";
+import { deleteProject, getProjects, saveProject } from "@/backend/services/store";
+import { ProjectItem } from "@/types";
 
 export async function GET() {
   const authed = await isAdminAuthenticated();

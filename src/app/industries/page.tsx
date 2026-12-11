@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { INDUSTRIES } from "@/lib/data";
-import { PageHeader } from "@/components/PageHeader";
+import { INDUSTRIES } from "@/frontend/data";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
 
 export const metadata: Metadata = {
   title: "Industries",
@@ -43,9 +44,9 @@ export default function IndustriesPage() {
             </ul>
             <Link
               href="/contact"
-              className="mt-5 inline-flex items-center gap-1.5 self-start text-[0.9rem] font-bold text-[var(--cyan)] hover:underline"
+              className="group mt-5 inline-flex items-center gap-1.5 self-start text-[0.9rem] font-bold text-[var(--cyan)] hover:underline"
             >
-              Discuss {ind.name} Solutions →
+              Discuss {ind.name} Solutions <HoverArrow />
             </Link>
           </article>
         ))}

@@ -10,8 +10,8 @@ import {
   HeartPulse,
   ShoppingBag,
 } from "lucide-react";
-import { INDUSTRIES } from "@/lib/data";
-import { IndustryItem } from "@/lib/types";
+import { INDUSTRIES } from "@/frontend/data";
+import { IndustryItem } from "@/types";
 
 const INDUSTRY_ICONS: Record<IndustryItem["iconName"], React.ReactNode> = {
   GraduationCap: (

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ProjectItem } from "@/lib/types";
+import { ProjectItem } from "@/types";
 
 interface TimeParts {
   days: number;

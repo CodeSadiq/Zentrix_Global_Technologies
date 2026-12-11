@@ -4,7 +4,7 @@ import {
   createSessionToken,
   isAdminAuthenticated,
   verifyAdminPassword,
-} from "@/lib/auth";
+} from "@/backend/lib/auth";
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { SERVICES } from "@/lib/data";
-import { PageHeader } from "@/components/PageHeader";
+import { SERVICES } from "@/frontend/data";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -79,9 +80,9 @@ export default async function ServiceDetailPage({
           </ul>
           <Link
             href="/contact"
-            className="btn-primary mt-8 inline-flex rounded-full px-7 py-3.5 text-[0.94rem] font-bold"
+            className="btn-primary group mt-8 inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-[0.94rem] font-bold"
           >
-            Request a Consultation →
+            Request a Consultation <HoverArrow />
           </Link>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
 
 export const metadata: Metadata = {
   title: "AI Solutions",
@@ -59,9 +60,9 @@ export default function AiSolutionsPage() {
       <div className="mt-10">
         <Link
           href="/contact"
-          className="btn-primary inline-flex rounded-full px-7 py-3.5 text-[0.95rem] font-bold"
+          className="btn-primary group inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-[0.95rem] font-bold"
         >
-          Discuss AI Automation →
+          Discuss AI Automation <HoverArrow />
         </Link>
       </div>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { SERVICES } from "@/lib/data";
+import { SERVICES } from "@/frontend/data";
+import { HoverArrow } from "./HoverArrow";
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -176,9 +177,15 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn-primary w-full cursor-pointer rounded-xl py-3.5 text-[0.95rem] font-semibold disabled:opacity-60"
+        className="btn-primary group inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl py-3.5 text-[0.95rem] font-semibold disabled:opacity-60"
       >
-        {status === "submitting" ? "Submitting..." : "Send Enquiry →"}
+        {status === "submitting" ? (
+          "Submitting..."
+        ) : (
+          <>
+            Send Enquiry <HoverArrow />
+          </>
+        )}
       </button>
     </form>
   );

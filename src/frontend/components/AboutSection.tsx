@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
-import { Eye, Layers, PlayCircle, Target, Users } from "lucide-react";
+import { Eye, Layers, Target, Users } from "lucide-react";
+import { HoverArrow } from "./HoverArrow";
 
 const ABOUT_PILLARS = [
   {
@@ -114,19 +115,9 @@ export function AboutSection() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/about"
-                className="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-[0.95rem] font-semibold sm:w-auto"
+                className="btn-primary group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-[0.95rem] font-semibold sm:w-auto"
               >
-                Know More <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/about"
-                className="btn-outline inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold sm:w-auto"
-              >
-                <PlayCircle
-                  className="h-[18px] w-[18px] text-[var(--blue)]"
-                  strokeWidth={2}
-                />
-                Company Overview
+                Know More <HoverArrow />
               </Link>
             </div>
           </div>

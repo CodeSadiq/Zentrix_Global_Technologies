@@ -5,8 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { HoverArrow } from "./HoverArrow";
 import { useTheme } from "./ThemeProvider";
-import { INDUSTRIES, SERVICES } from "@/lib/data";
+import { INDUSTRIES, SERVICES } from "@/frontend/data";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -208,13 +209,13 @@ export function Navbar() {
 
           <Link
             href="/contact"
-            className={`btn-primary hidden items-center gap-1.5 whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.06em] transition-all duration-500 ease-out lg:inline-flex ${
+            className={`btn-primary group hidden items-center gap-1.5 whitespace-nowrap rounded-full font-semibold uppercase tracking-[0.06em] transition-all duration-500 ease-out lg:inline-flex ${
               scrolled
                 ? "px-4 py-2 text-[0.76rem]"
                 : "px-5 py-2.5 text-[0.82rem]"
             }`}
           >
-            Book a Consultation <span aria-hidden="true">→</span>
+            Book a Consultation <HoverArrow />
           </Link>
 
           <button
@@ -318,9 +319,9 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="btn-primary mt-4 flex w-full justify-center rounded-full py-3 text-[0.84rem] font-bold uppercase tracking-[0.06em]"
+            className="btn-primary group mt-4 flex w-full items-center justify-center gap-1.5 rounded-full py-3 text-[0.84rem] font-bold uppercase tracking-[0.06em]"
           >
-            Book a Consultation →
+            Book a Consultation <HoverArrow />
           </Link>
         </div>
       )}

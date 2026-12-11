@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHeader } from "@/frontend/components/PageHeader";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",

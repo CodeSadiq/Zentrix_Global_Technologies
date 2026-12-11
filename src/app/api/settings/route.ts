@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { getSettings, updateSettings } from "@/lib/store";
+import { isAdminAuthenticated } from "@/backend/lib/auth";
+import { getSettings, updateSettings } from "@/backend/services/store";
 
 export async function GET() {
   const settings = await getSettings();

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings } from "@/lib/store";
-import { WHY_CHOOSE_GENTRIX } from "@/lib/data";
-import { PageHeader } from "@/components/PageHeader";
+import { getSettings } from "@/backend/services/store";
+import { WHY_CHOOSE_GENTRIX } from "@/frontend/data";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
 
 export const dynamic = "force-dynamic";
 
@@ -14,10 +15,18 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const settings = await getSettings();
+  const mission =
+    settings.company.mission && !settings.company.mission.startsWith("[Editable")
+      ? settings.company.mission
+      : "Deliver practical, reliable software, AI, cloud, and automation solutions tailored to real business goals.";
+  const vision =
+    settings.company.vision && !settings.company.vision.startsWith("[Editable")
+      ? settings.company.vision
+      : "Be a trusted global technology partner helping businesses build smarter digital systems.";
 
   return (
-    <div className="mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
-      <div className="max-w-3xl">
+    <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-6 lg:py-16">
+      <div className="max-w-2xl">
         <PageHeader
           eyebrow="About Zentrix"
           title={
@@ -26,63 +35,63 @@ export default async function AboutPage() {
               <span className="gradient-text">Digital Era.</span>
             </>
           }
-          description="Zentrix Global Technologies is a multidisciplinary technology partner delivering software engineering, AI automation, smart home & IoT, cloud infrastructure, digital marketing, and IT services under one roof."
+          description="We build scalable software, AI automation, cloud platforms, and smart systems for modern businesses."
         />
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 md:grid-cols-2 lg:gap-16">
+      {/* Mission & Vision */}
+      <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-8 md:grid-cols-2 lg:gap-14">
         <div>
-          <h2 className="text-[1.25rem] font-extrabold text-[var(--text)]">
+          <h2 className="text-[1.2rem] font-bold text-[var(--text)]">
             Our Mission
           </h2>
-          <p className="mt-3 font-medium leading-relaxed text-[var(--mute)]">
-            {settings.company.mission}
+          <p className="mt-2.5 text-[1rem] font-medium leading-relaxed text-[var(--text)]/85">
+            {mission}
           </p>
         </div>
         <div>
-          <h2 className="text-[1.25rem] font-extrabold text-[var(--text)]">
+          <h2 className="text-[1.2rem] font-bold text-[var(--text)]">
             Our Vision
           </h2>
-          <p className="mt-3 font-medium leading-relaxed text-[var(--mute)]">
-            {settings.company.vision}
+          <p className="mt-2.5 text-[1rem] font-medium leading-relaxed text-[var(--text)]/85">
+            {vision}
           </p>
         </div>
       </div>
 
-      <div className="mt-14 border-t border-[var(--line)] pt-12">
-        <h2 className="text-[1.5rem] font-extrabold text-[var(--text)]">
+      {/* Core Values */}
+      <div className="mt-12 border-t border-[var(--line)] pt-10">
+        <h2 className="text-[1.35rem] font-bold text-[var(--text)]">
           Our Core Values
         </h2>
-        <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--line)]">
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {WHY_CHOOSE_GENTRIX.map((val, idx) => (
             <div
               key={val.title}
-              className={`${idx === 0 ? "lg:pr-6" : idx === 3 ? "lg:pl-6" : "lg:px-6"}`}
+              className="flex items-start gap-4 border-t border-[var(--line)] pt-5"
             >
-              <h3 className="text-[1.1rem] font-extrabold text-[var(--text)]">
-                {val.title}
-              </h3>
-              <p className="mt-2 text-[0.92rem] font-medium leading-relaxed text-[var(--mute)]">
-                {val.description}
-              </p>
+              <span className="shrink-0 text-[1.35rem] font-extrabold leading-none tabular-nums text-[var(--blue)]">
+                0{idx + 1}
+              </span>
+              <div>
+                <h3 className="text-[1.08rem] font-bold text-[var(--text)]">
+                  {val.title}
+                </h3>
+                <p className="mt-1.5 text-[0.95rem] font-medium leading-relaxed text-[var(--text)]/85">
+                  {val.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-14 border-t border-[var(--line)] pt-10">
-        <h2 className="text-[1.25rem] font-extrabold text-[var(--text)]">
-          Leadership &amp; Engineering Team
-        </h2>
-        <p className="mt-2 max-w-2xl font-medium text-[var(--mute)]">
-          Verified team profiles and credentials will be published here once
-          provided by Zentrix Global Technologies.
-        </p>
+      <div className="mt-10 border-t border-[var(--line)] pt-8">
         <Link
           href="/contact"
-          className="btn-primary mt-6 inline-flex rounded-full px-7 py-3.5 text-[0.92rem] font-bold"
+          className="btn-primary group inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-[0.95rem] font-bold"
         >
-          Partner With Us →
+          Partner With Us <HoverArrow />
         </Link>
       </div>
     </div>

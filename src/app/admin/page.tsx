@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { isAdminAuthenticated } from "@/lib/auth";
-import { AdminDashboard } from "@/components/AdminDashboard";
+import { isAdminAuthenticated } from "@/backend/lib/auth";
+import { AdminDashboard } from "@/frontend/components/AdminDashboard";
 
 export const dynamic = "force-dynamic";
 

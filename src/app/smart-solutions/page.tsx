@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHeader } from "@/components/PageHeader";
+import { PageHeader } from "@/frontend/components/PageHeader";
+import { HoverArrow } from "@/frontend/components/HoverArrow";
 
 export const metadata: Metadata = {
   title: "Smart Solutions",
@@ -59,9 +60,9 @@ export default function SmartSolutionsPage() {
       <div className="mt-10">
         <Link
           href="/contact"
-          className="btn-primary inline-flex rounded-full px-7 py-3.5 text-[0.95rem] font-bold"
+          className="btn-primary group inline-flex items-center gap-1.5 rounded-full px-7 py-3.5 text-[0.95rem] font-bold"
         >
-          Plan Your Smart Installation →
+          Plan Your Smart Installation <HoverArrow />
         </Link>
       </div>
     </div>

@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
-import { SiteSettings } from "@/lib/types";
+import { HoverArrow } from "./HoverArrow";
+import { SiteSettings } from "@/types";
 
 const SOCIAL_LINKS = [
   {
@@ -108,9 +109,9 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
                 <li className="pt-1">
                   <Link
                     href="/admin"
-                    className="text-[0.84rem] font-semibold text-[var(--cyan)] underline-offset-4 hover:underline"
+                    className="group inline-flex items-center gap-1 text-[0.84rem] font-semibold text-[var(--cyan)] underline-offset-4 hover:underline"
                   >
-                    Admin Portal →
+                    Admin Portal <HoverArrow />
                   </Link>
                 </li>
               </ul>

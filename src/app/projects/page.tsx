@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { getProjects } from "@/lib/store";
-import { ProjectCard } from "@/components/ProjectCard";
-import { PageHeader } from "@/components/PageHeader";
+import { getProjects } from "@/backend/services/store";
+import { ProjectCard } from "@/frontend/components/ProjectCard";
+import { PageHeader } from "@/frontend/components/PageHeader";
 
 export const dynamic = "force-dynamic";
 
