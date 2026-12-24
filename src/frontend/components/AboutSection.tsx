@@ -90,10 +90,10 @@ export function AboutSection() {
       </div>
 
       {/* Upper Feature Banner */}
-      <div className="relative z-10 pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12">
+      <div className="relative z-10 pb-5 pt-10 sm:pb-10 sm:pt-20 lg:pb-12 lg:pt-24">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
-          <div className="max-w-[520px]">
-            <div className="inline-flex items-center gap-3 text-[0.78rem] font-bold uppercase tracking-[0.22em] text-[var(--blue)]">
+          <div className="max-w-[520px] text-center sm:text-left">
+            <div className="inline-flex items-center gap-3 text-[0.74rem] font-bold uppercase tracking-[0.22em] text-[var(--blue)] sm:text-[0.78rem]">
               <span
                 aria-hidden="true"
                 className="h-3.5 w-[2px] rounded-full bg-[var(--blue)]"
@@ -101,21 +101,21 @@ export function AboutSection() {
               ABOUT ZENTRIX
             </div>
 
-            <h2 className="mt-3.5 text-[clamp(1.9rem,3.6vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--text)]">
+            <h2 className="mt-3 text-[clamp(1.65rem,3.6vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--text)] sm:mt-3.5">
               A Technology Company
               <br />
               for the <span className="gradient-text">Digital Era.</span>
             </h2>
 
-            <p className="mt-4 max-w-[440px] text-[1.0625rem] font-medium leading-relaxed text-[var(--text)]/90">
+            <p className="mx-auto mt-3 max-w-[440px] text-[0.95rem] font-medium leading-relaxed text-[var(--text)]/90 sm:mx-0 sm:mt-4 sm:text-[1.0625rem]">
               Building smart, scalable and reliable digital solutions for
               businesses and organizations.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:mt-7 sm:justify-start">
               <Link
                 href="/about"
-                className="btn-primary group inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-[0.95rem] font-semibold sm:w-auto"
+                className="btn-primary group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-[0.92rem] font-semibold sm:w-auto sm:text-[0.95rem]"
               >
                 Know More <HoverArrow />
               </Link>
@@ -125,18 +125,21 @@ export function AboutSection() {
       </div>
 
       {/* Bottom 4-Pillar Strip */}
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-12 pt-6 sm:px-6 sm:pb-14 lg:pb-16 lg:pt-8">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 pb-10 pt-3 sm:px-6 sm:pb-14 sm:pt-6 lg:pb-16 lg:pt-8">
+        <div className="grid grid-cols-1 divide-y divide-[var(--line)] sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:grid-cols-4 lg:gap-8">
           {ABOUT_PILLARS.map((pillar) => (
-            <div key={pillar.title} className="flex items-start gap-3.5 text-left">
-              <span className="hero-stat-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl">
+            <div
+              key={pillar.title}
+              className="flex items-start gap-3 py-3.5 text-left sm:gap-3.5 sm:py-0"
+            >
+              <span className="hero-stat-icon grid h-9 w-9 shrink-0 place-items-center rounded-xl sm:h-11 sm:w-11">
                 {pillar.icon}
               </span>
               <div className="min-w-0">
-                <h3 className="text-[1.06rem] font-semibold leading-snug text-[var(--text)]">
+                <h3 className="text-[0.98rem] font-semibold leading-snug text-[var(--text)] sm:text-[1.06rem]">
                   {pillar.title}
                 </h3>
-                <p className="mt-1 text-[0.92rem] font-medium leading-relaxed text-[var(--text)]/85">
+                <p className="mt-0.5 text-[0.84rem] font-medium leading-relaxed text-[var(--text)]/85 sm:mt-1 sm:text-[0.92rem]">
                   {pillar.description}
                 </p>
               </div>

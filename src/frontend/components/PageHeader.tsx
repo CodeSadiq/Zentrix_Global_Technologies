@@ -21,7 +21,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center gap-3">
         <Link
           href={backHref}
           className="group inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-[var(--mute)] transition-colors hover:text-[var(--cyan)]"
@@ -29,20 +29,15 @@ export function PageHeader({
           <ArrowLeft className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-x-1" />
           <span>{backLabel}</span>
         </Link>
-        {!centered && (
-          <span className="text-[0.74rem] font-bold uppercase tracking-[0.2em] text-[var(--cyan)]">
-            {eyebrow}
-          </span>
-        )}
+        <span aria-hidden="true" className="text-[var(--line)]">
+          /
+        </span>
+        <span className="text-[0.74rem] font-bold uppercase tracking-[0.2em] text-[var(--cyan)]">
+          {eyebrow}
+        </span>
       </div>
 
       <div className={centered ? "text-center" : ""}>
-        {centered && (
-          <div className="mb-2.5 text-[0.76rem] font-bold uppercase tracking-[0.2em] text-[var(--cyan)]">
-            {eyebrow}
-          </div>
-        )}
-
         <h1 className="text-[clamp(2rem,4vw,3.1rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text)]">
           {title}
         </h1>

@@ -36,7 +36,12 @@ const CARD_SUMMARIES: Record<ServiceItem["slug"], string> = {
   "it-infrastructure": "Networks & Cybersecurity",
 };
 
-const CARD_ACCENTS: Record<ServiceItem["slug"], { icon: string; bg: string }> = {
+const DEFAULT_ACCENT = {
+  icon: "text-[#00C8FF]",
+  bg: "bg-[#00C8FF]/10 border-[#00C8FF]/25",
+};
+
+const CARD_ACCENTS: Record<string, { icon: string; bg: string }> = {
   "software-development": {
     icon: "text-[#00C8FF]",
     bg: "bg-[#00C8FF]/10 border-[#00C8FF]/25",
@@ -63,14 +68,16 @@ const CARD_ACCENTS: Record<ServiceItem["slug"], { icon: string; bg: string }> = 
   },
 };
 
-export function ServiceTree() {
+export function ServiceTree({ services = SERVICES }: { services?: ServiceItem[] }) {
+  const items = services.length > 0 ? services : SERVICES;
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [mobileExpanded, setMobileExpanded] = useState<number | null>(null);
-  const selected = SERVICES[activeIndex];
+  const selected = items[activeIndex] ?? items[0];
 
-  const leftServices = SERVICES.slice(0, 3);
-  const rightServices = SERVICES.slice(3, 6);
+  const splitAt = Math.ceil(items.length / 2);
+  const leftServices = items.slice(0, splitAt);
+  const rightServices = items.slice(splitAt);
 
   const renderDesktopCard = (
     service: ServiceItem,
@@ -115,17 +122,17 @@ export function ServiceTree() {
             className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition-colors ${
               active
                 ? "service-icon-active"
-                : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
+                : `service-icon-idle ${(CARD_ACCENTS[service.slug] ?? DEFAULT_ACCENT).bg} ${(CARD_ACCENTS[service.slug] ?? DEFAULT_ACCENT).icon}`
             }`}
           >
-            {ICON_MAP[service.iconName]}
+            {ICON_MAP[service.iconName] ?? ICON_MAP.MonitorCode}
           </span>
           <div className="min-w-0">
             <span className="block text-[0.95rem] font-semibold leading-snug text-[var(--text)]">
               {service.name}
             </span>
             <span className="mt-0.5 block truncate text-[0.8rem] text-[var(--text)]/78">
-              {CARD_SUMMARIES[service.slug]}
+              {CARD_SUMMARIES[service.slug] ?? service.shortDesc}
             </span>
           </div>
         </div>
@@ -143,8 +150,18 @@ export function ServiceTree() {
     );
   };
 
-  // Exact vertical centers of the 3 stacked cards (78px height + 20px gap = 274px total)
-  const rowYs = [39, 137, 235];
+  const getCurveYs = (count: number) => {
+    if (count <= 1) return [137];
+    if (count === 2) return [68, 206];
+    if (count === 3) return [39, 137, 235];
+    const start = 28;
+    const end = 246;
+    return Array.from({ length: count }, (_, idx) =>
+      Math.round(start + ((end - start) * idx) / (count - 1))
+    );
+  };
+  const leftYs = getCurveYs(leftServices.length);
+  const rightYs = getCurveYs(rightServices.length);
 
   return (
     <div className="mt-8 sm:mt-12">
@@ -172,9 +189,9 @@ export function ServiceTree() {
           style={{ background: "var(--grad)" }}
         />
 
-        {/* Expandable 6-service accordion (mobile & tablet only) */}
+        {/* Expandable service accordion (mobile & tablet only) */}
         <div className="flex flex-col gap-3">
-          {SERVICES.map((service, idx) => {
+          {items.map((service, idx) => {
             const isOpen = idx === mobileExpanded;
             const panelId = `mobile-service-panel-${service.slug}`;
             return (
@@ -198,17 +215,17 @@ export function ServiceTree() {
                       className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${
                         isOpen
                           ? "service-icon-active"
-                          : `service-icon-idle ${CARD_ACCENTS[service.slug].bg} ${CARD_ACCENTS[service.slug].icon}`
+                          : `service-icon-idle ${(CARD_ACCENTS[service.slug] ?? DEFAULT_ACCENT).bg} ${(CARD_ACCENTS[service.slug] ?? DEFAULT_ACCENT).icon}`
                       }`}
                     >
-                      {ICON_MAP[service.iconName]}
+                      {ICON_MAP[service.iconName] ?? ICON_MAP.MonitorCode}
                     </span>
                     <div className="min-w-0">
                       <span className="block truncate text-[0.94rem] font-semibold text-[var(--text)]">
                         {service.name}
                       </span>
                       <span className="block truncate text-[0.78rem] text-[var(--text)]/78">
-                        {CARD_SUMMARIES[service.slug]}
+                        {CARD_SUMMARIES[service.slug] ?? service.shortDesc}
                       </span>
                     </div>
                   </div>
@@ -279,11 +296,11 @@ export function ServiceTree() {
             fill="none"
             aria-hidden="true"
           >
-            {/* Left 3 curves: from (0, y) to center circle edge (74, 137) */}
-            {rowYs.map((y, idx) => {
+            {/* Left curves: from (0, y) to center circle edge (74, 137) */}
+            {leftYs.map((y, idx) => {
               const active = idx === hoveredIndex;
               const d =
-                idx === 1
+                y === 137
                   ? "M 0 137 L 74 137"
                   : `M 0 ${y} C 42 ${y}, 34 137, 74 137`;
               return (
@@ -297,12 +314,12 @@ export function ServiceTree() {
               );
             })}
 
-            {/* Right 3 curves: from center circle edge (266, 137) to (340, y) */}
-            {rowYs.map((y, idx) => {
-              const serviceIdx = idx + 3;
+            {/* Right curves: from center circle edge (266, 137) to (340, y) */}
+            {rightYs.map((y, idx) => {
+              const serviceIdx = idx + splitAt;
               const active = serviceIdx === hoveredIndex;
               const d =
-                idx === 1
+                y === 137
                   ? "M 266 137 L 340 137"
                   : `M 266 137 C 306 137, 298 ${y}, 340 ${y}`;
               return (
@@ -349,9 +366,9 @@ export function ServiceTree() {
           </div>
         </div>
 
-        {/* Right 3 Services */}
+        {/* Right Services */}
         <div className="relative z-10 flex flex-col gap-5">
-          {rightServices.map((s, i) => renderDesktopCard(s, i + 3, "right"))}
+          {rightServices.map((s, i) => renderDesktopCard(s, i + splitAt, "right"))}
         </div>
       </div>
 

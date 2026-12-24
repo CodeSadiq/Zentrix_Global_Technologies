@@ -1,144 +1,37 @@
 {
   "projects": [
     {
-      "id": "proj-1",
-      "slug": "sample-enterprise-portal",
-      "title": "Sample Project A — Enterprise Portal",
-      "shortDescription": "Placeholder entry for an active web application and cloud deployment.",
-      "overview": "This is an editable placeholder project managed from the Gentrix Admin Dashboard. Replace with verified client project details, scope, and deliverables.",
+      "id": "proj-1797012197962",
+      "slug": "ai-chatbot",
+      "title": "Ai ChatBot",
+      "shortDescription": "Changes sync immediately to the public website and live countdowns.",
+      "overview": "Changes sync immediately to the public website and live countdowns.",
       "servicesUsed": [
-        "Software Development",
-        "Cloud Solutions"
+        "Software Development"
       ],
-      "thumbnailUrl": "/images/project-1.jpg",
+      "thumbnailUrl": "/uploads/1797012194862-screenshot-2026-10-02-013802.png",
       "images": [],
       "status": "In Progress",
-      "expectedCompletionDate": "2026-12-22T01:54:31.301Z",
-      "timeline": [
-        {
-          "phase": "Phase 01",
-          "label": "Architecture & UI Design",
-          "status": "Completed"
-        },
-        {
-          "phase": "Phase 02",
-          "label": "Core Platform Engineering",
-          "status": "In Progress"
-        },
-        {
-          "phase": "Phase 03",
-          "label": "Cloud Deployment & QA",
-          "status": "Upcoming"
-        }
-      ],
+      "expectedCompletionDate": "2026-12-21T12:32:00.000Z",
+      "timeline": [],
       "published": true,
-      "createdAt": "2026-11-29T17:54:31.301Z"
-    },
-    {
-      "id": "proj-2",
-      "slug": "sample-ai-workflow-suite",
-      "title": "Sample Project B — AI Workflow Suite",
-      "shortDescription": "Placeholder entry for an automated assistant and business workflow integration.",
-      "overview": "Editable placeholder for an AI & Automation engagement. Update timelines, status, and imagery directly from the admin panel.",
-      "servicesUsed": [
-        "AI & Automation",
-        "IT Infrastructure"
-      ],
-      "thumbnailUrl": "/images/project-2.jpg",
-      "images": [],
-      "status": "In Progress",
-      "expectedCompletionDate": "2026-12-16T07:54:31.301Z",
-      "timeline": [
-        {
-          "phase": "Phase 01",
-          "label": "Workflow Mapping",
-          "status": "Completed"
-        },
-        {
-          "phase": "Phase 02",
-          "label": "Assistant Integration",
-          "status": "In Progress"
-        },
-        {
-          "phase": "Phase 03",
-          "label": "Validation & Handover",
-          "status": "Upcoming"
-        }
-      ],
-      "published": true,
-      "createdAt": "2026-12-03T17:54:31.301Z"
-    },
-    {
-      "id": "proj-3",
-      "slug": "sample-smart-home-ecosystem",
-      "title": "Sample Project C — Smart Home Ecosystem",
-      "shortDescription": "Placeholder entry demonstrating a completed smart automation deployment.",
-      "overview": "Editable placeholder representing a completed Smart Home & IoT installation. Marked as Completed in the database.",
-      "servicesUsed": [
-        "Smart Home & IoT",
-        "IT Infrastructure"
-      ],
-      "thumbnailUrl": "/images/project-3.jpg",
-      "images": [],
-      "status": "Completed",
-      "expectedCompletionDate": "2026-12-06T17:54:31.301Z",
-      "timeline": [
-        {
-          "phase": "Phase 01",
-          "label": "Site Assessment & Wiring",
-          "status": "Completed"
-        },
-        {
-          "phase": "Phase 02",
-          "label": "Hub & Device Integration",
-          "status": "Completed"
-        },
-        {
-          "phase": "Phase 03",
-          "label": "Security Testing & Handover",
-          "status": "Completed"
-        }
-      ],
-      "published": true,
-      "createdAt": "2026-11-09T17:54:31.301Z"
+      "createdAt": "2026-12-11T18:03:17.962Z"
     }
   ],
-  "reviews": [
+  "reviews": [],
+  "enquiries": [
     {
-      "id": "rev-1",
-      "projectId": "proj-1",
-      "projectName": "Sample Project A — Enterprise Portal",
-      "customerName": "Aarav Mehta — Operations Lead",
-      "rating": 5,
-      "reviewText": "Zentrix delivered a fast, reliable cloud portal that unified our internal workflows ahead of schedule.",
-      "projectThumbnail": "/images/project-1.jpg",
-      "reviewDate": "2026-12-02T10:00:00.000Z",
-      "status": "approved"
-    },
-    {
-      "id": "rev-2",
-      "projectId": "proj-2",
-      "projectName": "Sample Project B — AI Workflow Suite",
-      "customerName": "Sophia Chen — Digital Director",
-      "rating": 5,
-      "reviewText": "The automated assistant cut manual ticket triage dramatically and integrated cleanly with our tools.",
-      "projectThumbnail": "/images/project-2.jpg",
-      "reviewDate": "2026-12-04T14:30:00.000Z",
-      "status": "approved"
-    },
-    {
-      "id": "rev-3",
-      "projectId": "proj-3",
-      "projectName": "Sample Project C — Smart Home Ecosystem",
-      "customerName": "Daniel Brooks — Property Owner",
-      "rating": 5,
-      "reviewText": "Seamless smart lighting, security, and local automation control—everything works effortlessly from one hub.",
-      "projectThumbnail": "/images/project-3.jpg",
-      "reviewDate": "2026-12-07T09:15:00.000Z",
-      "status": "approved"
+      "id": "enq-1797012101453",
+      "fullName": "sadiqe",
+      "email": "dnjshjs@gmail.com",
+      "phone": "dndjkd",
+      "companyName": "dndkjd",
+      "serviceInterestedIn": "Software Development",
+      "projectDescription": "jpxzgyxghdjkddj",
+      "createdAt": "2026-12-11T18:01:41.453Z",
+      "status": "new"
     }
   ],
-  "enquiries": [],
   "settings": {
     "stats": {
       "projectsDelivered": "120+",
@@ -147,11 +40,127 @@
       "yearsOfExperience": "6+"
     },
     "company": {
-      "mission": "[Editable placeholder — set in Admin Dashboard]",
-      "vision": "[Editable placeholder — set in Admin Dashboard]",
-      "email": "[Official email placeholder]",
-      "phone": "[Phone placeholder]",
-      "address": "[Business address placeholder]"
+      "mission": "Deliver practical, reliable software, AI, cloud, and automation solutions tailored to real business goals.",
+      "vision": "",
+      "email": "amardiparyan.786@gmail.com ",
+      "phone": "+91 9892212074",
+      "address": "Mittra Sagar Chawl, Room No. B-3, Road No. 5, Singh Estate, Kandivali (E), Mumbai 400 101"
     }
-  }
+  },
+  "services": [
+    {
+      "slug": "software-development",
+      "name": "Software Development",
+      "shortDesc": "Websites, web applications, mobile apps and custom software built for your business.",
+      "fullDesc": "We engineer reliable, scalable digital products tailored to your operational workflows — from high-converting corporate websites to enterprise web and mobile platforms.",
+      "iconName": "MonitorCode",
+      "subServices": [
+        "Website Development",
+        "Web Applications",
+        "Mobile Applications",
+        "Custom Software"
+      ],
+      "deliverables": [
+        "Full-stack architecture & API engineering",
+        "Responsive cross-device user interfaces",
+        "Database design & third-party integrations",
+        "Automated testing & deployment pipelines"
+      ]
+    },
+    {
+      "slug": "ai-automation",
+      "name": "AI & Automation",
+      "shortDesc": "AI assistants, chatbots and intelligent workflows that remove manual work.",
+      "fullDesc": "Deploy practical AI systems that streamline customer engagement, automate repetitive operations, and integrate directly with your existing business tools.",
+      "iconName": "Cpu",
+      "subServices": [
+        "AI Chatbots",
+        "AI Assistants",
+        "Workflow Automation",
+        "Business Automation"
+      ],
+      "deliverables": [
+        "Custom-trained conversational assistants",
+        "Document & data processing pipelines",
+        "CRM & ERP workflow orchestration",
+        "Monitoring, guardrails & human handoff"
+      ]
+    },
+    {
+      "slug": "smart-home-iot",
+      "name": "Smart Home & IoT",
+      "shortDesc": "Connected homes and IoT devices that are secure and effortless to control.",
+      "fullDesc": "Design and integrate unified smart environments with intelligent lighting, automated climate and security controls, and reliable IoT sensor networks.",
+      "iconName": "Home",
+      "subServices": [
+        "Home Automation",
+        "Smart Security",
+        "IoT Systems",
+        "Device Integration"
+      ],
+      "deliverables": [
+        "Unified mobile & voice control hubs",
+        "Automated lighting, access & security",
+        "Edge sensor telemetry & dashboards",
+        "Local-first reliability & remote access"
+      ]
+    },
+    {
+      "slug": "cloud-solutions",
+      "name": "Cloud Solutions",
+      "shortDesc": "Reliable, scalable cloud infrastructure, deployment and server management.",
+      "fullDesc": "Modernize your hosting and infrastructure with resilient cloud architectures, automated deployments, and proactive server administration.",
+      "iconName": "Cloud",
+      "subServices": [
+        "Cloud Infrastructure",
+        "Cloud Deployment",
+        "Server Management",
+        "Cloud Integration"
+      ],
+      "deliverables": [
+        "High-availability cloud architecture",
+        "CI/CD & zero-downtime deployments",
+        "24/7 uptime monitoring & backups",
+        "Cost optimization & security hardening"
+      ]
+    },
+    {
+      "slug": "digital-marketing",
+      "name": "Digital Marketing",
+      "shortDesc": "Grow visibility, search rankings and brand presence across digital channels.",
+      "fullDesc": "Data-driven digital growth strategies combining technical SEO, targeted advertising, social media management, and cohesive brand development.",
+      "iconName": "BarChart3",
+      "subServices": [
+        "SEO",
+        "Social Media Marketing",
+        "Digital Advertising",
+        "Brand Development"
+      ],
+      "deliverables": [
+        "Technical & on-page SEO audits",
+        "Targeted campaign management",
+        "Consistent visual & brand messaging",
+        "Transparent analytics & conversion tracking"
+      ]
+    },
+    {
+      "slug": "it-infrastructure",
+      "name": "IT Infrastructure",
+      "shortDesc": "Networks, cybersecurity and ongoing IT support that keep systems running.",
+      "fullDesc": "End-to-end IT infrastructure setup, network engineering, cybersecurity protection, and responsive maintenance for growing organizations.",
+      "iconName": "ShieldCheck",
+      "subServices": [
+        "Network Setup",
+        "Cybersecurity",
+        "IT Support",
+        "System Maintenance"
+      ],
+      "deliverables": [
+        "Structured enterprise & office networking",
+        "Endpoint protection & firewall hardening",
+        "Dedicated helpdesk & remote diagnostics",
+        "Preventive hardware & software maintenance"
+      ]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/frontend/components/ContactForm";
 import { PageHeader } from "@/frontend/components/PageHeader";
-import { getSettings } from "@/backend/services/store";
+import { getServices, getSettings } from "@/backend/services/store";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const settings = await getSettings();
+  const [settings, services] = await Promise.all([getSettings(), getServices()]);
 
   return (
     <div className="mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
@@ -52,7 +52,7 @@ export default async function ContactPage() {
           </div>
         </div>
 
-        <ContactForm />
+        <ContactForm services={services} />
       </div>
     </div>
   );

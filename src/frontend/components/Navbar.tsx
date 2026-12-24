@@ -8,6 +8,7 @@ import { BrandLogo } from "./BrandLogo";
 import { HoverArrow } from "./HoverArrow";
 import { useTheme } from "./ThemeProvider";
 import { INDUSTRIES, SERVICES } from "@/frontend/data";
+import { ServiceItem } from "@/types";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -18,7 +19,8 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function Navbar() {
+export function Navbar({ services = SERVICES }: { services?: ServiceItem[] }) {
+  const serviceItems = services.length > 0 ? services : SERVICES;
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -106,7 +108,7 @@ export function Navbar() {
 
               const subItems =
                 item.dropdown === "services"
-                  ? SERVICES.map((s) => ({
+                  ? serviceItems.map((s) => ({
                       label: s.name,
                       href: `/services/${s.slug}`,
                     }))
@@ -234,7 +236,7 @@ export function Navbar() {
 
       {/* Mobile Floating Drawer */}
       {mobileOpen && (
-        <div className="glass-surface mx-auto mt-2.5 max-h-[80vh] w-full max-w-[1380px] overflow-y-auto rounded-2xl border px-5 pb-5 pt-2 lg:hidden">
+        <div className="mobile-nav-drawer mx-auto mt-2.5 max-h-[80vh] w-full max-w-[1380px] overflow-y-auto rounded-2xl border px-5 pb-5 pt-2 lg:hidden">
           <ul className="divide-y divide-[var(--line)]">
             {NAV_LINKS.map((item) => {
               if (!item.dropdown) {
@@ -263,7 +265,7 @@ export function Navbar() {
               const isOpen = mobileSub === item.dropdown;
               const subItems =
                 item.dropdown === "services"
-                  ? SERVICES.map((s) => ({
+                  ? serviceItems.map((s) => ({
                       label: s.name,
                       href: `/services/${s.slug}`,
                     }))
@@ -319,7 +321,7 @@ export function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="btn-primary group mt-4 flex w-full items-center justify-center gap-1.5 rounded-full py-3 text-[0.84rem] font-bold uppercase tracking-[0.06em]"
+            className="btn-primary mobile-drawer-cta group mt-4 flex w-full items-center justify-center gap-1.5 rounded-full py-3 text-[0.84rem] font-bold uppercase tracking-[0.06em]"
           >
             Book a Consultation <HoverArrow />
           </Link>

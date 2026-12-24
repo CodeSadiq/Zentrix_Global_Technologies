@@ -58,10 +58,10 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
     : project.status;
 
   const statusDotColor = isCompleted
-    ? "bg-[var(--blue)]"
+    ? "bg-sky-300"
     : isDelayed
-    ? "bg-amber-500"
-    : "bg-[var(--cyan)]";
+    ? "bg-amber-400"
+    : "bg-emerald-300";
 
   return (
     <Link
@@ -77,7 +77,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
         }}
       >
         {!project.thumbnailUrl && <span>Project Thumbnail</span>}
-        <span className="project-status-tag absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[0.72rem] font-semibold tracking-normal">
+        <span className="project-status-tag absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-bl-xl border-b border-l px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.12em]">
           <span
             aria-hidden="true"
             className={`h-1.5 w-1.5 rounded-full ${statusDotColor} ${
@@ -89,17 +89,17 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       </div>
 
       <div className="project-card-body flex flex-1 flex-col gap-2.5 p-5">
-        <h3 className="text-[1.08rem] font-semibold group-hover:text-[var(--cyan)]">
+        <h3 className="text-[1.08rem] font-semibold text-[var(--text)] transition-colors group-hover:text-[var(--blue)]">
           {project.title}
         </h3>
 
-        <p className="text-[0.92rem] font-medium opacity-85">
+        <p className="text-[0.92rem] font-medium opacity-85 transition-opacity group-hover:opacity-100">
           {project.shortDescription}
         </p>
 
         {/* Live Countdown Timer */}
         <div className="mt-auto pt-3">
-          <div className="mb-2 flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.12em] opacity-80">
+          <div className="mb-2 flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.12em] opacity-80 transition-opacity group-hover:opacity-100">
             <span>
               {isCompleted
                 ? "Delivery Status"

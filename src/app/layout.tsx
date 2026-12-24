@@ -5,7 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/frontend/components/ThemeProvider";
 import { Navbar } from "@/frontend/components/Navbar";
 import { Footer } from "@/frontend/components/Footer";
-import { getSettings } from "@/backend/services/store";
+import { getServices, getSettings } from "@/backend/services/store";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -41,7 +41,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getSettings();
+  const [settings, services] = await Promise.all([getSettings(), getServices()]);
 
   return (
     <html
@@ -55,7 +55,7 @@ export default async function RootLayout({
           {`(function(){try{var t=localStorage.getItem("gentrix-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}})();`}
         </Script>
         <ThemeProvider>
-          <Navbar />
+          <Navbar services={services} />
           <main className="flex-1 pt-[80px] sm:pt-[90px]">{children}</main>
           <Footer settings={settings} />
         </ThemeProvider>

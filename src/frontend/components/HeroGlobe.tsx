@@ -3,7 +3,7 @@ import { BrandMark } from "./BrandLogo";
 
 export function HeroGlobe() {
   return (
-    <div className="mx-auto w-full max-w-[280px] pt-1 animate-globe-float sm:max-w-[350px] lg:max-w-[395px] xl:max-w-[420px]">
+    <div className="mx-auto w-full max-w-[290px] pt-1 animate-globe-float sm:max-w-[360px] lg:max-w-[400px] xl:max-w-[435px]">
       <svg
         viewBox="0 -35 520 510"
         role="img"

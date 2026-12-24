@@ -47,7 +47,7 @@ const SOCIAL_LINKS = [
 
 export function Footer({ settings }: { settings?: SiteSettings }) {
   const email = settings?.company.email || "contact@zentrixglobal.com";
-  const phone = settings?.company.phone || "+1 (000) 000-0000";
+  const phone = settings?.company.phone || "+91 00000 00000";
 
   return (
     <footer className="site-footer pb-7 pt-10 sm:pt-12">

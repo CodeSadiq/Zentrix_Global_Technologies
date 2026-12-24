@@ -1,10 +1,4 @@
-export type ServiceSlug =
-  | "software-development"
-  | "ai-automation"
-  | "smart-home-iot"
-  | "cloud-solutions"
-  | "digital-marketing"
-  | "it-infrastructure";
+export type ServiceSlug = string;
 
 export interface ServiceItem {
   slug: ServiceSlug;

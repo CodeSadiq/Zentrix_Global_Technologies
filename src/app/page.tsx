@@ -14,13 +14,14 @@ import { ProjectCard } from "@/frontend/components/ProjectCard";
 import { AboutSection } from "@/frontend/components/AboutSection";
 import { HoverArrow } from "@/frontend/components/HoverArrow";
 import { WHY_CHOOSE_GENTRIX } from "@/frontend/data";
-import { getProjects, getSettings } from "@/backend/services/store";
+import { getProjects, getServices, getSettings } from "@/backend/services/store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [projects, settings] = await Promise.all([
+  const [projects, services, settings] = await Promise.all([
     getProjects(true),
+    getServices(),
     getSettings(),
   ]);
 
@@ -53,30 +54,30 @@ export default async function HomePage() {
       <section className="relative -mt-[80px] overflow-hidden bg-[var(--bg)] sm:-mt-[90px] lg:flex lg:min-h-[100svh] lg:flex-col">
         <HeroBackground />
 
-        <div className="relative z-10 flex flex-1 items-center pb-6 pt-[98px] sm:pb-8 sm:pt-[110px] lg:pb-6 lg:pt-[108px]">
+        <div className="relative z-10 flex flex-1 items-center pb-4 pt-[92px] sm:pb-5 sm:pt-[102px] lg:pb-3 lg:pt-[104px]">
           <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
             <div className="grid grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-[1.06fr_0.98fr]">
               <div className="text-center lg:text-left">
-                <div className="inline-flex items-center gap-2 text-[0.74rem] font-bold uppercase tracking-[0.18em] sm:gap-2.5 sm:text-[0.78rem] sm:tracking-[0.2em]">
+                <div className="inline-flex items-center gap-2 text-[0.7rem] font-bold uppercase tracking-[0.18em] sm:gap-2.5 sm:text-[0.74rem] sm:tracking-[0.2em]">
                   <span className="text-[var(--blue)]">Zentrix</span>
                   <span aria-hidden="true" className="text-[var(--text)]/60">/</span>
                   <span className="text-[var(--text)]/90">Digital Engineering</span>
                 </div>
 
-                <h1 className="mt-3 text-[clamp(2.3125rem,4.5vw,4.125rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text)] sm:mt-4">
+                <h1 className="mt-2.5 text-[clamp(2.45rem,4.6vw,4.3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--text)] sm:mt-3.5">
                   Building Smart
                   <br />
                   <span className="gradient-text">Technology.</span>
                 </h1>
 
-                <p className="mx-auto mt-3.5 max-w-[460px] text-[1.0625rem] font-medium leading-[1.6] text-[var(--text)]/90 sm:mt-4 lg:mx-0">
+                <p className="mx-auto mt-3 max-w-[440px] text-[0.98rem] font-medium leading-[1.6] text-[var(--text)]/90 sm:mt-3.5 sm:text-[1rem] lg:mx-0">
                   Software, AI, cloud, and automation built to scale.
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5 sm:mt-6 lg:justify-start">
                   <Link
                     href="#services"
-                    className="btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[0.95rem] font-semibold sm:w-auto"
+                    className="btn-primary group inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-[0.9rem] font-semibold sm:w-auto"
                   >
                     Explore Services <HoverArrow />
                   </Link>
@@ -93,14 +94,14 @@ export default async function HomePage() {
         {/* Seamless Bottom Fade & Formatted Highlights Dock */}
         <div
           aria-label="Company highlights"
-          className="relative z-10 pb-8 pt-4 sm:pb-10 sm:pt-5"
+          className="relative z-10 pb-5 pt-2 sm:pb-7 sm:pt-3"
           style={{
             background:
               "linear-gradient(to bottom, transparent 0%, var(--bg) 35%, var(--bg2) 100%)",
           }}
         >
           <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
-            <div className="hero-stats-dock relative grid grid-cols-2 gap-x-4 gap-y-5 overflow-hidden rounded-2xl px-5 py-5 sm:px-8 sm:py-6 lg:flex lg:items-center lg:justify-between lg:gap-8">
+            <div className="hero-stats-dock relative grid grid-cols-2 gap-x-3 gap-y-5 overflow-hidden rounded-2xl px-4 py-5 sm:gap-x-6 sm:px-10 sm:py-6 lg:flex lg:items-center lg:justify-between lg:gap-8">
               {/* Top specular glass shine edge (Dark Mode only) */}
               <span
                 aria-hidden="true"
@@ -113,16 +114,16 @@ export default async function HomePage() {
               {statItems.map((item) => (
                 <div
                   key={item.label}
-                  className="hero-stat-item relative flex cursor-default items-center justify-start gap-3 sm:gap-3.5"
+                  className="hero-stat-item relative flex cursor-default flex-col items-center justify-center gap-2 text-center sm:flex-row sm:justify-start sm:gap-3.5 sm:text-left"
                 >
-                  <span className="hero-stat-icon grid h-11 w-11 shrink-0 place-items-center rounded-full">
+                  <span className="hero-stat-icon grid h-9 w-9 shrink-0 place-items-center rounded-full sm:h-12 sm:w-12">
                     {item.icon}
                   </span>
-                  <div className="min-w-0 text-left">
-                    <b className="block text-[1.45rem] font-bold leading-none tracking-tight text-[var(--text)] sm:text-[1.7rem]">
+                  <div className="min-w-0 text-center sm:text-left">
+                    <b className="block text-[1.45rem] font-bold leading-none tracking-tight text-[var(--text)] sm:text-[1.9rem]">
                       {item.value}
                     </b>
-                    <span className="mt-1 block text-[0.82rem] font-medium text-[var(--mute)] sm:text-[0.86rem]">
+                    <span className="mt-1 block text-[0.78rem] font-medium leading-tight text-[var(--mute)] sm:text-[0.92rem]">
                       {item.label}
                     </span>
                   </div>
@@ -172,7 +173,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <ServiceTree />
+          <ServiceTree services={services} />
         </div>
       </section>
 
@@ -220,31 +221,31 @@ export default async function HomePage() {
       <AboutSection />
 
       {/* SECTION 08 — THE ZENTRIX ADVANTAGE */}
-      <section className="border-b border-[var(--line)] bg-[var(--bg2)] py-14 sm:py-16 lg:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--bg2)] py-10 sm:py-16 lg:py-20">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[clamp(1.85rem,3.6vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text)]">
+            <h2 className="text-[clamp(1.65rem,3.6vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text)]">
               Why Choose <span className="gradient-text">Zentrix.</span>
             </h2>
-            <p className="mt-3 text-[1.0625rem] font-medium text-[var(--text)]/88 sm:text-[1.1rem]">
+            <p className="mt-2 text-[0.95rem] font-medium text-[var(--text)]/88 sm:mt-3 sm:text-[1.1rem]">
               Reliable technology built around your goals.
             </p>
           </div>
 
-          <div className="mx-auto mt-10 grid max-w-[1080px] grid-cols-1 gap-8 sm:mt-12 sm:gap-10 md:grid-cols-2 lg:gap-x-14 lg:gap-y-10">
+          <div className="mx-auto mt-6 grid max-w-[1080px] grid-cols-1 gap-4 sm:mt-12 sm:gap-10 md:grid-cols-2 lg:gap-x-14 lg:gap-y-10">
             {WHY_CHOOSE_GENTRIX.map((item, idx) => (
               <div
                 key={item.title}
-                className="flex items-start gap-5 border-t border-[var(--line)] pt-6 text-left"
+                className="flex items-start gap-3.5 border-t border-[var(--line)] pt-4 text-left sm:gap-5 sm:pt-6"
               >
-                <span className="shrink-0 text-[1.75rem] font-extrabold leading-none tracking-tight tabular-nums text-[var(--blue)] sm:text-[2rem]">
+                <span className="shrink-0 text-[1.25rem] font-extrabold leading-none tracking-tight tabular-nums text-[var(--blue)] sm:text-[2rem]">
                   0{idx + 1}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="text-[1.22rem] font-bold leading-snug text-[var(--text)] sm:text-[1.32rem]">
+                  <h3 className="text-[1.05rem] font-bold leading-snug text-[var(--text)] sm:text-[1.32rem]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[1rem] font-medium leading-relaxed text-[var(--text)]/88 sm:text-[1.0625rem]">
+                  <p className="mt-1 text-[0.88rem] font-medium leading-relaxed text-[var(--text)]/88 sm:mt-2 sm:text-[1.0625rem]">
                     {item.description}
                   </p>
                 </div>

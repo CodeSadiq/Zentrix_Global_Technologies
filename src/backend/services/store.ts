@@ -1,9 +1,10 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { Db } from "mongodb";
-import { EnquiryItem, ProjectItem, ReviewItem, SiteSettings } from "@/types";
+import { EnquiryItem, ProjectItem, ReviewItem, ServiceItem, SiteSettings } from "@/types";
 import { getMongoDb, isMongoConfigured } from "@/backend/db/mongodb";
 import { createInitialData, DatabaseSchema } from "@/backend/db/seed";
+import { SERVICES } from "@/frontend/data";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "db.json");
@@ -20,7 +21,12 @@ const globalForSeed = globalThis as unknown as {
 async function ensureLocalDb(): Promise<DatabaseSchema> {
   try {
     const raw = await fs.readFile(DB_PATH, "utf-8");
-    return JSON.parse(raw) as DatabaseSchema;
+    const parsed = JSON.parse(raw) as DatabaseSchema;
+    if (!Array.isArray(parsed.services)) {
+      parsed.services = [...SERVICES];
+      await writeLocalDb(parsed);
+    }
+    return parsed;
   } catch {
     await fs.mkdir(DATA_DIR, { recursive: true });
     const initial = createInitialData();
@@ -41,21 +47,26 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
     globalForSeed.__gentrixSeedPromise = (async () => {
       const projectsCol = db.collection<ProjectItem>("projects");
       const reviewsCol = db.collection<ReviewItem>("reviews");
+      const servicesCol = db.collection<ServiceItem>("services");
       const settingsCol = db.collection<SettingsDocument>("settings");
 
-      const [projectCount, reviewCount, existingSettings] = await Promise.all([
+      const [projectCount, reviewCount, serviceCount, existingSettings] = await Promise.all([
         projectsCol.countDocuments(),
         reviewsCol.countDocuments(),
+        servicesCol.countDocuments(),
         settingsCol.findOne({ key: SETTINGS_DOC_KEY }),
       ]);
 
-      if (projectCount === 0 || reviewCount === 0 || !existingSettings) {
+      if (projectCount === 0 || reviewCount === 0 || serviceCount === 0 || !existingSettings) {
         const seed = createInitialData();
         if (projectCount === 0 && seed.projects.length > 0) {
           await projectsCol.insertMany(seed.projects);
         }
         if (reviewCount === 0 && seed.reviews.length > 0) {
           await reviewsCol.insertMany(seed.reviews);
+        }
+        if (serviceCount === 0 && !existingSettings && seed.services && seed.services.length > 0) {
+          await servicesCol.insertMany(seed.services);
         }
         if (!existingSettings) {
           await settingsCol.insertOne({ key: SETTINGS_DOC_KEY, ...seed.settings });
@@ -279,6 +290,71 @@ export async function updateSettings(settings: SiteSettings): Promise<SiteSettin
       db.settings = settings;
       await writeLocalDb(db);
       return settings;
+    }
+  );
+}
+
+
+export async function getServices(): Promise<ServiceItem[]> {
+  return withMongoOrLocal(
+    (db) =>
+      db
+        .collection<ServiceItem>("services")
+        .find({}, { projection: { _id: 0 } })
+        .toArray(),
+    async () => {
+      const db = await ensureLocalDb();
+      return db.services ?? [...SERVICES];
+    }
+  );
+}
+
+export async function getServiceBySlug(slug: string): Promise<ServiceItem | null> {
+  return withMongoOrLocal(
+    (db) =>
+      db
+        .collection<ServiceItem>("services")
+        .findOne({ slug }, { projection: { _id: 0 } }),
+    async () => {
+      const db = await ensureLocalDb();
+      return (db.services ?? SERVICES).find((s) => s.slug === slug) ?? null;
+    }
+  );
+}
+
+export async function saveService(service: ServiceItem): Promise<ServiceItem> {
+  return withMongoOrLocal(
+    async (db) => {
+      await db
+        .collection<ServiceItem>("services")
+        .updateOne({ slug: service.slug }, { $set: service }, { upsert: true });
+      return service;
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      const list = db.services ?? [...SERVICES];
+      const idx = list.findIndex((s) => s.slug === service.slug);
+      if (idx >= 0) {
+        list[idx] = service;
+      } else {
+        list.push(service);
+      }
+      db.services = list;
+      await writeLocalDb(db);
+      return service;
+    }
+  );
+}
+
+export async function deleteService(slug: string): Promise<void> {
+  return withMongoOrLocal(
+    async (db) => {
+      await db.collection<ServiceItem>("services").deleteOne({ slug });
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      db.services = (db.services ?? [...SERVICES]).filter((s) => s.slug !== slug);
+      await writeLocalDb(db);
     }
   );
 }

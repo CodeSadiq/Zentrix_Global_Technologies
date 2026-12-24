@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { getSettings } from "@/backend/services/store";
 import { WHY_CHOOSE_GENTRIX } from "@/frontend/data";
 import { PageHeader } from "@/frontend/components/PageHeader";
@@ -23,6 +24,9 @@ export default async function AboutPage() {
     settings.company.vision && !settings.company.vision.startsWith("[Editable")
       ? settings.company.vision
       : "Be a trusted global technology partner helping businesses build smarter digital systems.";
+  const address = settings.company.address?.trim();
+  const email = settings.company.email?.trim();
+  const phone = settings.company.phone?.trim();
 
   return (
     <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-6 lg:py-16">
@@ -83,6 +87,50 @@ export default async function AboutPage() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Office & Contact Details */}
+      <div className="mt-12 border-t border-[var(--line)] pt-10">
+        <h2 className="text-[1.35rem] font-bold text-[var(--text)]">
+          Office &amp; Contact
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="flex items-start gap-3.5">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+            <div>
+              <div className="text-[0.76rem] font-bold uppercase tracking-wider text-[var(--cyan)]">
+                Address
+              </div>
+              <p className="mt-1 text-[0.95rem] font-medium leading-relaxed text-[var(--text)]/85">
+                {address || "Configure address in Admin Panel"}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5">
+            <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+            <div>
+              <div className="text-[0.76rem] font-bold uppercase tracking-wider text-[var(--cyan)]">
+                Email
+              </div>
+              <p className="mt-1 text-[0.95rem] font-medium text-[var(--text)]/85">
+                {email || "Configure email in Admin Panel"}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3.5">
+            <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+            <div>
+              <div className="text-[0.76rem] font-bold uppercase tracking-wider text-[var(--cyan)]">
+                Phone
+              </div>
+              <p className="mt-1 text-[0.95rem] font-medium text-[var(--text)]/85">
+                {phone || "Configure phone in Admin Panel"}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 

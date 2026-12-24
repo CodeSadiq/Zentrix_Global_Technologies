@@ -2,15 +2,17 @@
 
 import React, { useState } from "react";
 import { SERVICES } from "@/frontend/data";
+import { ServiceItem } from "@/types";
 import { HoverArrow } from "./HoverArrow";
 
-export function ContactForm() {
+export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] }) {
+  const serviceOptions = services.length > 0 ? services : SERVICES;
   const [form, setForm] = useState({
     fullName: "",
     email: "",
     phone: "",
     companyName: "",
-    serviceInterestedIn: SERVICES[0].name,
+    serviceInterestedIn: serviceOptions[0].name,
     projectDescription: "",
     website: "", // honeypot
   });
@@ -41,7 +43,7 @@ export function ContactForm() {
         email: "",
         phone: "",
         companyName: "",
-        serviceInterestedIn: SERVICES[0].name,
+        serviceInterestedIn: serviceOptions[0].name,
         projectDescription: "",
         website: "",
       });
@@ -108,7 +110,7 @@ export function ContactForm() {
             required
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="+1 (555) 000-0000"
+            placeholder="+91 98765 43210"
             className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
           />
         </div>
@@ -138,11 +140,21 @@ export function ContactForm() {
           }
           className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
         >
-          {SERVICES.map((s) => (
-            <option key={s.slug} value={s.name}>
-              {s.name}
-            </option>
+          {serviceOptions.map((s) => (
+            <optgroup key={s.slug} label={s.name}>
+              <option value={s.name}>{s.name} (Full Suite)</option>
+              {s.subServices.map((sub) => (
+                <option key={`${s.slug}-${sub}`} value={`${s.name} — ${sub}`}>
+                  {sub}
+                </option>
+              ))}
+            </optgroup>
           ))}
+          <optgroup label="General & Custom">
+            <option value="General Consultation">General Consultation</option>
+            <option value="Multiple Services">Multiple Services</option>
+            <option value="Other / Custom Requirement">Other / Custom Requirement</option>
+          </optgroup>
         </select>
       </div>
 
