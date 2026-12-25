@@ -1,21 +1,106 @@
 {
   "projects": [
     {
-      "id": "proj-1797012197962",
-      "slug": "ai-chatbot",
-      "title": "Ai ChatBot",
-      "shortDescription": "Changes sync immediately to the public website and live countdowns.",
-      "overview": "Changes sync immediately to the public website and live countdowns.",
+      "id": "proj-1",
+      "slug": "enterprise-operations-portal",
+      "title": "Enterprise Operations Portal",
+      "shortDescription": "Unified web application and cloud portal streamlining internal team workflows and reporting.",
+      "overview": "Full-stack web platform and cloud deployment designed to unify operations, role-based approvals, and real-time analytics across departments.",
       "servicesUsed": [
-        "Software Development"
+        "Software Development",
+        "Cloud Solutions"
       ],
-      "thumbnailUrl": "/uploads/1797012194862-screenshot-2026-10-02-013802.png",
+      "thumbnailUrl": "/images/project-1.jpg",
       "images": [],
       "status": "In Progress",
-      "expectedCompletionDate": "2026-12-21T12:32:00.000Z",
-      "timeline": [],
+      "expectedCompletionDate": "2027-01-08T12:00:00.000Z",
+      "timeline": [
+        {
+          "phase": "Phase 01",
+          "label": "Architecture & UI Design",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 02",
+          "label": "Core Platform Engineering",
+          "status": "In Progress"
+        },
+        {
+          "phase": "Phase 03",
+          "label": "Cloud Deployment & QA",
+          "status": "Upcoming"
+        }
+      ],
       "published": true,
-      "createdAt": "2026-12-11T18:03:17.962Z"
+      "createdAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "proj-2",
+      "slug": "ai-workflow-automation-suite",
+      "title": "AI Workflow & Support Suite",
+      "shortDescription": "Intelligent conversational assistant and automated ticket routing integrated with business tools.",
+      "overview": "Custom AI assistant and automated workflow pipeline reducing manual enquiry triage and accelerating customer response times.",
+      "servicesUsed": [
+        "AI & Automation",
+        "IT Infrastructure"
+      ],
+      "thumbnailUrl": "/images/project-2.jpg",
+      "images": [],
+      "status": "In Progress",
+      "expectedCompletionDate": "2027-01-15T12:00:00.000Z",
+      "timeline": [
+        {
+          "phase": "Phase 01",
+          "label": "Workflow Mapping",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 02",
+          "label": "Assistant Integration",
+          "status": "In Progress"
+        },
+        {
+          "phase": "Phase 03",
+          "label": "Validation & Handover",
+          "status": "Upcoming"
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-12-15T10:00:00.000Z"
+    },
+    {
+      "id": "proj-3",
+      "slug": "smart-home-iot-ecosystem",
+      "title": "Smart Home & IoT Control Hub",
+      "shortDescription": "Connected residential automation covering lighting, climate, security, and local telemetry.",
+      "overview": "End-to-end Smart Home & IoT deployment uniting smart lighting, access security, and local-first device control from a single interface.",
+      "servicesUsed": [
+        "Smart Home & IoT",
+        "IT Infrastructure"
+      ],
+      "thumbnailUrl": "/images/project-3.jpg",
+      "images": [],
+      "status": "Completed",
+      "expectedCompletionDate": "2026-12-18T12:00:00.000Z",
+      "timeline": [
+        {
+          "phase": "Phase 01",
+          "label": "Site Assessment & Wiring",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 02",
+          "label": "Hub & Device Integration",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 03",
+          "label": "Security Testing & Handover",
+          "status": "Completed"
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-11-28T10:00:00.000Z"
     }
   ],
   "reviews": [],
