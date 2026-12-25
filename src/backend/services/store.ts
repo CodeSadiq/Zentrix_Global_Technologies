@@ -246,6 +246,9 @@ export async function saveEnquiry(enquiry: EnquiryItem): Promise<EnquiryItem> {
     },
     async () => {
       const db = await ensureLocalDb();
+      if (!Array.isArray(db.enquiries)) {
+        db.enquiries = [];
+      }
       const idx = db.enquiries.findIndex((e) => e.id === enquiry.id);
       if (idx >= 0) {
         db.enquiries[idx] = enquiry;
