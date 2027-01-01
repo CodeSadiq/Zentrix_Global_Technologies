@@ -128,18 +128,23 @@ export function Navbar() {
 
           {/* Mobile Drawer */}
           {mobileOpen && (
-            <div className="absolute left-0 right-0 top-[calc(100%+8px)] rounded-[24px] border border-[#2B2B2B] bg-[#161616] px-[22px] py-2 lg:hidden">
-              <ul className="divide-y divide-[#2B2B2B]">
+            <div className="absolute left-0 right-0 top-[calc(100%+8px)] rounded-[24px] border border-[#CFCAB9] bg-[#F2EFE6] px-[22px] py-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:hidden">
+              <ul className="divide-y divide-[#DCD7C8]">
                 {NAV_LINKS.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`block py-3.5 text-[0.92rem] font-medium ${
-                        isActive(item) ? "text-[#C8F03C]" : "text-[#9B9B96]"
+                      className={`flex items-center justify-between py-3.5 text-[0.95rem] transition-colors ${
+                        isActive(item)
+                          ? "font-bold text-[#0C0C0C]"
+                          : "font-medium text-[#5B5B55] hover:text-[#0C0C0C]"
                       }`}
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      {isActive(item) && (
+                        <span className="h-2 w-2 rounded-full bg-[#F28A2E]" />
+                      )}
                     </Link>
                   </li>
                 ))}
@@ -147,9 +152,12 @@ export function Navbar() {
               <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="btn my-3 w-full justify-center"
+                className="my-3 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#0C0C0C] py-2.5 pl-5 pr-2 text-[0.92rem] font-semibold text-white transition-colors hover:bg-[#1E1E1E]"
               >
-                Book a Consultation <i>↗</i>
+                <span>Book a Consultation</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#C8F03C] text-[0.95rem] text-[#0C0C0C]">
+                  →
+                </span>
               </Link>
             </div>
           )}

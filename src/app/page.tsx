@@ -351,7 +351,7 @@ export default async function HomePage() {
                   </div>
 
                   <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0C0C0C] text-[1rem] text-[#C8F03C] transition-transform duration-200 group-hover:-rotate-45 group-hover:bg-[#F28A2E] group-hover:text-[#0C0C0C] md:grid">
-                    ↗
+                    →
                   </span>
                 </Link>
               );
