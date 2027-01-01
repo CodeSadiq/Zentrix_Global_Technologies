@@ -261,6 +261,42 @@ export async function saveEnquiry(enquiry: EnquiryItem): Promise<EnquiryItem> {
   );
 }
 
+export async function updateEnquiryStatus(
+  id: string,
+  status: EnquiryItem["status"]
+): Promise<boolean> {
+  return withMongoOrLocal(
+    async (db) => {
+      const res = await db
+        .collection<EnquiryItem>("enquiries")
+        .updateOne({ id }, { $set: { status } });
+      return res.matchedCount > 0;
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      if (!Array.isArray(db.enquiries)) return false;
+      const target = db.enquiries.find((e) => e.id === id);
+      if (!target) return false;
+      target.status = status;
+      await writeLocalDb(db);
+      return true;
+    }
+  );
+}
+
+export async function deleteEnquiry(id: string): Promise<void> {
+  return withMongoOrLocal(
+    async (db) => {
+      await db.collection<EnquiryItem>("enquiries").deleteOne({ id });
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      db.enquiries = (db.enquiries ?? []).filter((e) => e.id !== id);
+      await writeLocalDb(db);
+    }
+  );
+}
+
 export async function getSettings(): Promise<SiteSettings> {
   return withMongoOrLocal(
     async (db) => {

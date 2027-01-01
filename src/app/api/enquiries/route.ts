@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/backend/lib/auth";
-import { getEnquiries, saveEnquiry } from "@/backend/services/store";
+import {
+  deleteEnquiry,
+  getEnquiries,
+  saveEnquiry,
+  updateEnquiryStatus,
+} from "@/backend/services/store";
 import { EnquiryItem } from "@/types";
 
 export async function GET() {
@@ -71,4 +76,46 @@ export async function POST(req: Request) {
       { status: 500 }
     );
   }
+}
+
+export async function PATCH(req: Request) {
+  const authed = await isAdminAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = await req.json();
+    const id = String(body.id || "").trim();
+    const status = String(body.status || "").trim() as EnquiryItem["status"];
+    if (!id || !["new", "reviewed", "contacted"].includes(status)) {
+      return NextResponse.json(
+        { error: "Valid enquiry id and status are required." },
+        { status: 400 }
+      );
+    }
+
+    const updated = await updateEnquiryStatus(id, status);
+    if (!updated) {
+      return NextResponse.json({ error: "Enquiry not found." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
+  }
+}
+
+export async function DELETE(req: Request) {
+  const authed = await isAdminAuthenticated();
+  if (!authed) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const { searchParams } = new URL(req.url);
+  const id = searchParams.get("id");
+  if (!id) {
+    return NextResponse.json({ error: "Enquiry id required." }, { status: 400 });
+  }
+  await deleteEnquiry(id);
+  return NextResponse.json({ ok: true });
 }

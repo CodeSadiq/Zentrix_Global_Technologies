@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AlertCircle, CheckCircle2, ExternalLink, X } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Database,
+  ExternalLink,
+  Pencil,
+  RefreshCw,
+  X,
+} from "lucide-react";
 import {
   EnquiryItem,
   ProjectItem,
@@ -47,6 +55,11 @@ export function AdminDashboard({
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [enquiries, setEnquiries] = useState<EnquiryItem[]>([]);
   const [settings, setSettings] = useState<SiteSettings | null>(null);
+  const [dbMode, setDbMode] = useState<"mongodb" | "json-fallback" | "checking">(
+    "checking"
+  );
+  const [refreshing, setRefreshing] = useState(false);
+  const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
   const [notice, setNotice] = useState<{
     type: "success" | "error";
     text: string;
@@ -80,33 +93,52 @@ export function AdminDashboard({
   }, [notice]);
 
   const loadAll = async () => {
-    const [pRes, svRes, eRes, sRes] = await Promise.all([
-      fetch("/api/projects"),
-      fetch("/api/services"),
-      fetch("/api/enquiries"),
-      fetch("/api/settings"),
-    ]);
-    if (pRes.ok) setProjects((await pRes.json()).projects || []);
-    if (svRes.ok) setServices((await svRes.json()).services || []);
-    if (eRes.ok) setEnquiries((await eRes.json()).enquiries || []);
-    if (sRes.ok) setSettings((await sRes.json()).settings || null);
+    setRefreshing(true);
+    try {
+      const [pRes, svRes, eRes, sRes, hRes] = await Promise.all([
+        fetch("/api/projects"),
+        fetch("/api/services"),
+        fetch("/api/enquiries"),
+        fetch("/api/settings"),
+        fetch("/api/health"),
+      ]);
+      if (pRes.ok) setProjects((await pRes.json()).projects || []);
+      if (svRes.ok) setServices((await svRes.json()).services || []);
+      if (eRes.ok) setEnquiries((await eRes.json()).enquiries || []);
+      if (sRes.ok) setSettings((await sRes.json()).settings || null);
+      if (hRes.ok) {
+        const h = await hRes.json();
+        setDbMode(h.connected ? "mongodb" : "json-fallback");
+      } else {
+        setDbMode("json-fallback");
+      }
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   useEffect(() => {
     if (!authed) return;
     let active = true;
     (async () => {
-      const [pRes, svRes, eRes, sRes] = await Promise.all([
+      const [pRes, svRes, eRes, sRes, hRes] = await Promise.all([
         fetch("/api/projects"),
         fetch("/api/services"),
         fetch("/api/enquiries"),
         fetch("/api/settings"),
+        fetch("/api/health"),
       ]);
       if (!active) return;
       if (pRes.ok) setProjects((await pRes.json()).projects || []);
       if (svRes.ok) setServices((await svRes.json()).services || []);
       if (eRes.ok) setEnquiries((await eRes.json()).enquiries || []);
       if (sRes.ok) setSettings((await sRes.json()).settings || null);
+      if (hRes.ok) {
+        const h = await hRes.json();
+        setDbMode(h.connected ? "mongodb" : "json-fallback");
+      } else {
+        setDbMode("json-fallback");
+      }
     })();
     return () => {
       active = false;
@@ -311,13 +343,38 @@ export function AdminDashboard({
             Feed and manage projects, services, enquiries, and site details.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="cursor-pointer rounded-full border border-[#2B2B2B] px-4 py-2 text-[0.86rem] font-semibold text-white hover:border-[#C8F03C]"
-        >
-          Sign Out
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold ${
+              dbMode === "mongodb"
+                ? "border-[#C8F03C]/40 bg-[#161616] text-[#C8F03C]"
+                : "border-[#2B2B2B] bg-[#161616] text-[#9B9B96]"
+            }`}
+          >
+            <Database className="h-3.5 w-3.5" />
+            {dbMode === "mongodb"
+              ? "MongoDB Live"
+              : dbMode === "json-fallback"
+              ? "Local JSON Store"
+              : "Checking DB..."}
+          </span>
+          <button
+            type="button"
+            onClick={loadAll}
+            disabled={refreshing}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#2B2B2B] px-3.5 py-2 text-[0.82rem] font-semibold text-white hover:border-[#C8F03C]"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="cursor-pointer rounded-full border border-[#2B2B2B] px-4 py-2 text-[0.86rem] font-semibold text-white hover:border-[#C8F03C]"
+          >
+            Sign Out
+          </button>
+        </div>
       </div>
 
       {notice && (
@@ -347,24 +404,29 @@ export function AdminDashboard({
         </div>
       )}
 
-      {/* Simple Tabs */}
+      {/* Simple Tabs with Live Counts */}
       <div className="mt-7 flex flex-wrap gap-2 border-b border-[#2B2B2B] pb-3">
-        {(["projects", "services", "enquiries", "settings"] as const).map(
-          (t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className={`cursor-pointer rounded-full px-5 py-2 text-[0.86rem] font-semibold capitalize transition-colors ${
-                tab === t
-                  ? "bg-[#C8F03C] text-[#0C0C0C]"
-                  : "border border-[#2B2B2B] bg-[#161616] text-[#9B9B96] hover:text-white"
-              }`}
-            >
-              {t}
-            </button>
-          )
-        )}
+        {(
+          [
+            { key: "projects", label: `Projects (${projects.length})` },
+            { key: "services", label: `Services (${services.length})` },
+            { key: "enquiries", label: `Enquiries (${enquiries.length})` },
+            { key: "settings", label: "Settings" },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            onClick={() => setTab(t.key)}
+            className={`cursor-pointer rounded-full px-5 py-2 text-[0.86rem] font-semibold transition-colors ${
+              tab === t.key
+                ? "bg-[#C8F03C] text-[#0C0C0C]"
+                : "border border-[#2B2B2B] bg-[#161616] text-[#9B9B96] hover:text-white"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
       {/* PROJECTS TAB */}
@@ -543,12 +605,109 @@ export function AdminDashboard({
                   </button>
                   <button
                     type="button"
+                    onClick={() =>
+                      setEditingProject(editingProject?.id === p.id ? null : { ...p })
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#2B2B2B] px-3 py-1.5 text-[0.8rem] font-semibold text-white hover:border-[#C8F03C]"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    <span>{editingProject?.id === p.id ? "Close" : "Edit"}</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => removeProject(p.id)}
                     className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-400"
                   >
                     Delete
                   </button>
                 </div>
+
+                {editingProject?.id === p.id && (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      await updateProject(editingProject);
+                      setEditingProject(null);
+                    }}
+                    className="mt-3 grid w-full grid-cols-1 gap-3 border-t border-[#2B2B2B] pt-4 md:grid-cols-2"
+                  >
+                    <input
+                      type="text"
+                      required
+                      value={editingProject.title}
+                      onChange={(e) =>
+                        setEditingProject({ ...editingProject, title: e.target.value })
+                      }
+                      placeholder="Project title"
+                      className={inputClass}
+                    />
+                    <input
+                      type="url"
+                      value={editingProject.liveUrl || ""}
+                      onChange={(e) =>
+                        setEditingProject({
+                          ...editingProject,
+                          liveUrl: e.target.value,
+                        })
+                      }
+                      placeholder="Live website URL"
+                      className={inputClass}
+                    />
+                    <input
+                      type="text"
+                      required
+                      value={editingProject.shortDescription}
+                      onChange={(e) =>
+                        setEditingProject({
+                          ...editingProject,
+                          shortDescription: e.target.value,
+                        })
+                      }
+                      placeholder="Short description"
+                      className={`${inputClass} md:col-span-2`}
+                    />
+                    <input
+                      type="text"
+                      value={editingProject.thumbnailUrl || ""}
+                      onChange={(e) =>
+                        setEditingProject({
+                          ...editingProject,
+                          thumbnailUrl: e.target.value,
+                        })
+                      }
+                      placeholder="Thumbnail URL"
+                      className={inputClass}
+                    />
+                    <input
+                      type="datetime-local"
+                      value={editingProject.expectedCompletionDate.slice(0, 16)}
+                      onChange={(e) =>
+                        setEditingProject({
+                          ...editingProject,
+                          expectedCompletionDate: new Date(
+                            e.target.value
+                          ).toISOString(),
+                        })
+                      }
+                      className={inputClass}
+                    />
+                    <div className="flex justify-end gap-2 md:col-span-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditingProject(null)}
+                        className="cursor-pointer rounded-full border border-[#2B2B2B] px-4 py-2 text-[0.82rem] font-semibold text-[#9B9B96]"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="cursor-pointer rounded-full bg-[#C8F03C] px-5 py-2 text-[0.82rem] font-semibold text-[#0C0C0C]"
+                      >
+                        Save Changes
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             ))}
           </div>
@@ -659,16 +818,60 @@ export function AdminDashboard({
                 key={enq.id}
                 className="rounded-[24px] border border-[#2B2B2B] bg-[#161616] p-5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-bold text-white">
-                    {enq.fullName}{" "}
-                    {enq.companyName ? `(${enq.companyName})` : ""}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="font-bold text-white">
+                      {enq.fullName}{" "}
+                      {enq.companyName ? `(${enq.companyName})` : ""}
+                    </div>
+                    <div className="mt-0.5 text-[0.82rem] font-semibold text-[#C8F03C]">
+                      {enq.serviceInterestedIn}
+                    </div>
                   </div>
-                  <span className="text-[0.8rem] font-semibold text-[#C8F03C]">
-                    {enq.serviceInterestedIn}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={enq.status}
+                      onChange={async (e) => {
+                        const nextStatus = e.target.value as EnquiryItem["status"];
+                        const res = await fetch("/api/enquiries", {
+                          method: "PATCH",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ id: enq.id, status: nextStatus }),
+                        });
+                        if (res.ok) {
+                          showSuccess(`Enquiry marked ${nextStatus}.`);
+                          loadAll();
+                        } else {
+                          showError("Failed to update enquiry status.");
+                        }
+                      }}
+                      className="rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-3 py-1.5 text-[0.8rem] capitalize text-white"
+                    >
+                      <option value="new">New</option>
+                      <option value="reviewed">Reviewed</option>
+                      <option value="contacted">Contacted</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await fetch(
+                          `/api/enquiries?id=${encodeURIComponent(enq.id)}`,
+                          { method: "DELETE" }
+                        );
+                        if (res.ok) {
+                          showSuccess("Enquiry deleted.");
+                          loadAll();
+                        } else {
+                          showError("Failed to delete enquiry.");
+                        }
+                      }}
+                      className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-400"
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </div>
-                <div className="mt-1 text-[0.84rem] text-[#9B9B96]">
+                <div className="mt-2 text-[0.84rem] text-[#9B9B96]">
                   {enq.email} · {enq.phone} ·{" "}
                   {new Date(enq.createdAt).toLocaleString()}
                 </div>
