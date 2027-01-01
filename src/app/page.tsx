@@ -51,7 +51,14 @@ export default async function HomePage() {
 
   const completedProjects = projects.filter((p) => p.status === "Completed");
   const activeProjects = projects.filter((p) => p.status !== "Completed");
-  const heroCards = projects.slice(0, 2);
+  const selectedHero = (settings.heroProjectIds ?? [])
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
+  const heroCards = [...selectedHero];
+  for (const p of projects) {
+    if (heroCards.length >= 2) break;
+    if (!heroCards.some((h) => h.id === p.id)) heroCards.push(p);
+  }
   const homeServices = pickRandom(services, 3);
   const homeIndustries = pickRandom(INDUSTRIES, 3);
   const workCards = pickRandom(

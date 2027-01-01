@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   Database,
   ExternalLink,
+  Eye,
+  EyeOff,
   Pencil,
   RefreshCw,
   X,
@@ -47,6 +49,7 @@ export function AdminDashboard({
 }) {
   const [authed, setAuthed] = useState(initialAuthenticated);
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
   const [tab, setTab] = useState<"projects" | "services" | "enquiries" | "settings">(
     "projects"
@@ -318,14 +321,28 @@ export function AdminDashboard({
           Manage projects, services, enquiries, and contact settings.
         </p>
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Admin password"
-            className={inputClass}
-          />
+          <div className="relative">
+            <input
+              type={showPassword ? "text" : "password"}
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Admin password"
+              className={`${inputClass} pr-11`}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#5B5B55] hover:text-[#0C0C0C]"
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
           {authError && (
             <div className="text-[0.86rem] text-rose-600">{authError}</div>
           )}
@@ -440,6 +457,71 @@ export function AdminDashboard({
       {/* PROJECTS TAB */}
       {tab === "projects" && (
         <div className="mt-8 space-y-8">
+          {settings && projects.length > 0 && (
+            <div className="rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="font-display text-[1.15rem] font-bold text-[#0C0C0C]">
+                    Hero Floating Projects
+                  </h2>
+                  <p className="text-[0.84rem] text-[#5B5B55]">
+                    Choose which two projects appear as floating cards in the
+                    homepage hero section.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await fetch("/api/settings", {
+                      method: "PUT",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify(settings),
+                    });
+                    if (res.ok) {
+                      showSuccess("Hero floating projects updated.");
+                    } else {
+                      showError("Failed to save hero projects.");
+                    }
+                  }}
+                  className="cursor-pointer rounded-full bg-[#0C0C0C] px-5 py-2 text-[0.84rem] font-semibold text-[#C8F03C] hover:bg-[#1E1E1E]"
+                >
+                  Save Hero Selection
+                </button>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {[0, 1].map((slotIdx) => {
+                  const currentIds = settings.heroProjectIds ?? [
+                    projects[0]?.id ?? "",
+                    projects[1]?.id ?? projects[0]?.id ?? "",
+                  ];
+                  return (
+                    <div key={slotIdx}>
+                      <label className="mb-1 block text-[0.78rem] font-semibold text-[#5B5B55]">
+                        Hero Floating Card {slotIdx + 1}
+                      </label>
+                      <select
+                        value={currentIds[slotIdx] ?? ""}
+                        onChange={(e) => {
+                          const next = [...currentIds];
+                          next[slotIdx] = e.target.value;
+                          setSettings({ ...settings, heroProjectIds: next });
+                        }}
+                        className={inputClass}
+                      >
+                        <option value="">Auto (Latest Published)</option>
+                        {projects.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.title} ({p.status})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <form
             onSubmit={createProject}
             className="grid grid-cols-1 gap-4 rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-6 md:grid-cols-2"

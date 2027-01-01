@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/backend/lib/auth";
+import { sendTicketMessageNotification } from "@/backend/lib/mailer";
 import {
   addTicketMessage,
   getEnquiryByTicketNumber,
+  getSettings,
 } from "@/backend/services/store";
 import { TicketMessage } from "@/types";
 
@@ -71,6 +73,31 @@ export async function POST(
   const updated = await addTicketMessage(ticketNumber, message);
   if (!updated) {
     return NextResponse.json({ error: "Ticket not found." }, { status: 404 });
+  }
+
+  const resolvedTicketNumber = existing.ticketNumber || existing.id;
+  if (isAdminMessage) {
+    await sendTicketMessageNotification({
+      to: existing.email,
+      recipientName: existing.fullName,
+      senderLabel: "Gentrix Team",
+      ticketNumber: resolvedTicketNumber,
+      serviceInterestedIn: existing.serviceInterestedIn,
+      messageText: text,
+    });
+  } else {
+    const settings = await getSettings();
+    const adminEmail =
+      settings.company.email?.trim() || "amardiparyan.786@gmail.com";
+    await sendTicketMessageNotification({
+      to: adminEmail,
+      replyTo: existing.email,
+      recipientName: "Gentrix Team",
+      senderLabel: `${message.senderName} (Client)`,
+      ticketNumber: resolvedTicketNumber,
+      serviceInterestedIn: existing.serviceInterestedIn,
+      messageText: text,
+    });
   }
 
   return NextResponse.json({

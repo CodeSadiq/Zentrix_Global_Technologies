@@ -86,7 +86,10 @@ export default async function TicketDetailPage({
         <h1 className="mt-5 font-display text-[clamp(1.8rem,3.6vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#0C0C0C]">
           {ticket.serviceInterestedIn}
         </h1>
-        <p className="mt-2 text-[0.95rem] font-medium text-[#5B5B55]">
+        <p
+          suppressHydrationWarning
+          className="mt-2 text-[0.95rem] font-medium text-[#5B5B55]"
+        >
           Submitted by <strong className="text-[#0C0C0C]">{ticket.fullName}</strong>
           {ticket.companyName ? ` (${ticket.companyName})` : ""} ·{" "}
           {new Date(ticket.createdAt).toLocaleDateString()}

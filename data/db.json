@@ -49,7 +49,8 @@
       ],
       "industries": [
         "manufacturing",
-        "retail"
+        "retail",
+        "enterprise"
       ],
       "thumbnailUrl": "/images/project-bmnp.jpg",
       "liveUrl": "https://bmnpin.vercel.app/",
@@ -180,19 +181,7 @@
     }
   ],
   "reviews": [],
-  "enquiries": [
-    {
-      "id": "enq-1798815958916",
-      "fullName": "SAIDQUE",
-      "email": "sadiq.imam404@gmail.com",
-      "phone": "8951214641",
-      "companyName": "sadique",
-      "serviceInterestedIn": "Smart Home & IoT — IoT Systems",
-      "projectDescription": "hi hi  hi hi sadiq",
-      "createdAt": "2027-01-01T15:05:58.916Z",
-      "status": "contacted"
-    }
-  ],
+  "enquiries": [],
   "settings": {
     "stats": {
       "projectsDelivered": "120+",

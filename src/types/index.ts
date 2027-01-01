@@ -78,6 +78,7 @@ export interface EnquiryItem {
 }
 
 export interface SiteSettings {
+  heroProjectIds?: string[];
   stats: {
     projectsDelivered: string;
     industriesServed: string;

@@ -123,7 +123,10 @@ export function TicketChatClient({
                   </div>
                   <p className="whitespace-pre-wrap">{msg.text}</p>
                 </div>
-                <span className="mt-1 px-1 text-[0.7rem] text-[#5B5B55]">
+                <span
+                  suppressHydrationWarning
+                  className="mt-1 px-1 text-[0.7rem] text-[#5B5B55]"
+                >
                   {new Date(msg.createdAt).toLocaleString()}
                 </span>
               </div>

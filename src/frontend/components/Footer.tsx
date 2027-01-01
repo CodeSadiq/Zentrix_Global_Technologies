@@ -90,7 +90,7 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
               <li className="pt-1">
                 <Link
                   href="/admin"
-                  className="group inline-flex items-center gap-1 font-semibold text-[#C8F03C] hover:underline"
+                  className="group inline-flex items-center gap-1 font-semibold text-[#C8F03C] no-underline transition-opacity hover:opacity-85"
                 >
                   <span>Admin Portal</span>
                   <span className="inline-block transition-transform duration-200 group-hover:-rotate-45">

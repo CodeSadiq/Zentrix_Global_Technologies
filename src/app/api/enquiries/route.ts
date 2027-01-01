@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/backend/lib/auth";
-import { sendTicketConfirmationEmail } from "@/backend/lib/mailer";
+import {
+  sendAdminEnquiryNotification,
+  sendTicketConfirmationEmail,
+} from "@/backend/lib/mailer";
 import {
   deleteEnquiry,
   getEnquiries,
+  getSettings,
   saveEnquiry,
   updateEnquiryStatus,
 } from "@/backend/services/store";
@@ -82,12 +86,30 @@ export async function POST(req: Request) {
 
   try {
     await saveEnquiry(enquiry);
-    const emailResult = await sendTicketConfirmationEmail({
-      to: email,
-      fullName,
-      ticketNumber,
-      serviceInterestedIn,
-    });
+    const settings = await getSettings();
+    const adminEmail =
+      settings.company.email?.trim() || "amardiparyan.786@gmail.com";
+
+    const [emailResult] = await Promise.all([
+      sendTicketConfirmationEmail({
+        to: email,
+        fullName,
+        ticketNumber,
+        serviceInterestedIn,
+        projectDescription,
+      }),
+      sendAdminEnquiryNotification({
+        to: adminEmail,
+        ticketNumber,
+        fullName,
+        clientEmail: email,
+        phone,
+        companyName: companyName || undefined,
+        serviceInterestedIn,
+        projectDescription,
+      }),
+    ]);
+
     return NextResponse.json(
       {
         ok: true,
