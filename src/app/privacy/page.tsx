@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <PageHeader eyebrow="Legal" title="Privacy Policy" />
         <div className="mt-8 space-y-4 border-t border-[var(--line)] pt-8 font-medium leading-relaxed text-[var(--mute)]">
           <p>
-            Zentrix Global Technologies collects only the contact and project
+            Gentrix Global Technologies collects only the contact and project
             enquiry information you voluntarily submit through our forms in
             order to respond to your consultation requests.
           </p>

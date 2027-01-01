@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Zentrix Global Technologies, our mission, vision, values, and integrated technology approach.",
+    "Learn about Gentrix Global Technologies, our mission, vision, values, and integrated technology approach.",
 };
 
 export default async function AboutPage() {
@@ -32,7 +32,7 @@ export default async function AboutPage() {
     <div className="mx-auto w-full max-w-[1120px] px-5 py-12 sm:px-6 lg:py-16">
       <div className="max-w-2xl">
         <PageHeader
-          eyebrow="About Zentrix"
+          eyebrow="About Gentrix"
           title={
             <>
               A Technology Company for the{" "}

@@ -3,9 +3,14 @@
 import React, { useState } from "react";
 import { SERVICES } from "@/frontend/data";
 import { ServiceItem } from "@/types";
-import { HoverArrow } from "./HoverArrow";
 
-export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] }) {
+export function ContactForm({
+  services = SERVICES,
+  variant = "dark",
+}: {
+  services?: ServiceItem[];
+  variant?: "cream" | "dark";
+}) {
   const serviceOptions = services.length > 0 ? services : SERVICES;
   const [form, setForm] = useState({
     fullName: "",
@@ -16,7 +21,9 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
     projectDescription: "",
     website: "", // honeypot
   });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
+    "idle"
+  );
   const [message, setMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,11 +40,15 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
       const data = await res.json();
       if (!res.ok) {
         setStatus("error");
-        setMessage(data.error || "Unable to submit enquiry. Please check your inputs.");
+        setMessage(
+          data.error || "Unable to submit enquiry. Please check your inputs."
+        );
         return;
       }
       setStatus("success");
-      setMessage("Thank you! Your enquiry has been received by Zentrix Global Technologies.");
+      setMessage(
+        "Thank you! Your enquiry has been received by Gentrix Global Technologies."
+      );
       setForm({
         fullName: "",
         email: "",
@@ -49,16 +60,26 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
       });
     } catch {
       setStatus("error");
-      setMessage("Network error while submitting your enquiry. Please try again.");
+      setMessage(
+        "Network error while submitting your enquiry. Please try again."
+      );
     }
   };
+
+  const isCream = variant === "cream";
+  const labelClass = isCream
+    ? "mb-1.5 block text-[0.8rem] font-bold text-[#0C0C0C]"
+    : "mb-1.5 block text-[0.8rem] font-bold text-white";
+  const fieldClass = isCream
+    ? "w-full rounded-[16px] border border-[#CFCAB9] bg-white px-4 py-3.5 text-[1rem] text-[#0C0C0C] outline-none focus:outline-2 focus:outline-[#0C0C0C]"
+    : "w-full rounded-[16px] border border-[#2B2B2B] bg-[#161616] px-4 py-3.5 text-[1rem] text-white outline-none focus:border-[#C8F03C]";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="glass-surface space-y-4 rounded-[20px] border p-6 sm:p-8"
+      className="mt-9 grid grid-cols-1 gap-3.5 text-left sm:grid-cols-2"
     >
-      {/* Honeypot for spam protection */}
+      {/* Honeypot */}
       <input
         type="text"
         name="website"
@@ -70,75 +91,61 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
         aria-hidden="true"
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-            Full Name *
-          </label>
-          <input
-            type="text"
-            required
-            value={form.fullName}
-            onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-            placeholder="Your full name"
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-            Email Address *
-          </label>
-          <input
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="you@company.com"
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-            Phone Number *
-          </label>
-          <input
-            type="tel"
-            required
-            value={form.phone}
-            onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="+91 98765 43210"
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
-          />
-        </div>
-
-        <div>
-          <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-            Company Name (optional)
-          </label>
-          <input
-            type="text"
-            value={form.companyName}
-            onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-            placeholder="Your organization"
-            className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
-          />
-        </div>
+      <div>
+        <label className={labelClass}>Full name *</label>
+        <input
+          type="text"
+          required
+          value={form.fullName}
+          onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+          placeholder="Your full name"
+          className={fieldClass}
+        />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-          Service Interested In *
-        </label>
+        <label className={labelClass}>Email address *</label>
+        <input
+          type="email"
+          required
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          placeholder="you@company.com"
+          className={fieldClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>Phone number *</label>
+        <input
+          type="tel"
+          required
+          value={form.phone}
+          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+          placeholder="+91 98765 43210"
+          className={fieldClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>Company (optional)</label>
+        <input
+          type="text"
+          value={form.companyName}
+          onChange={(e) => setForm({ ...form, companyName: e.target.value })}
+          placeholder="Your organization"
+          className={fieldClass}
+        />
+      </div>
+
+      <div className="sm:col-span-2">
+        <label className={labelClass}>Service interested in *</label>
         <select
           value={form.serviceInterestedIn}
           onChange={(e) =>
             setForm({ ...form, serviceInterestedIn: e.target.value })
           }
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
+          className={fieldClass}
         >
           {serviceOptions.map((s) => (
             <optgroup key={s.slug} label={s.name}>
@@ -153,15 +160,15 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
           <optgroup label="General & Custom">
             <option value="General Consultation">General Consultation</option>
             <option value="Multiple Services">Multiple Services</option>
-            <option value="Other / Custom Requirement">Other / Custom Requirement</option>
+            <option value="Other / Custom Requirement">
+              Other / Custom Requirement
+            </option>
           </optgroup>
         </select>
       </div>
 
-      <div>
-        <label className="mb-1.5 block text-[0.85rem] font-semibold text-[var(--text)]">
-          Project Description *
-        </label>
+      <div className="sm:col-span-2">
+        <label className={labelClass}>Project description *</label>
         <textarea
           required
           rows={4}
@@ -170,35 +177,35 @@ export function ContactForm({ services = SERVICES }: { services?: ServiceItem[] 
             setForm({ ...form, projectDescription: e.target.value })
           }
           placeholder="Tell us about your goals, timeline, and requirements..."
-          className="w-full rounded-xl border border-[var(--line)] bg-[var(--bg2)] px-4 py-3 text-[0.92rem] text-[var(--text)] outline-none focus:border-[var(--cyan)]"
+          className={fieldClass}
         />
       </div>
 
-      {status === "success" && (
-        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-[0.9rem] text-emerald-400">
-          {message}
-        </div>
-      )}
+      <div className="sm:col-span-2 pt-2 text-center">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className={`btn ${isCream ? "k" : ""} disabled:opacity-60`}
+        >
+          <span>{status === "submitting" ? "Sending..." : "Start a Project"}</span>
+          <i>→</i>
+        </button>
+      </div>
 
-      {status === "error" && (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-[0.9rem] text-rose-400">
+      {message && (
+        <p
+          role="status"
+          className={`sm:col-span-2 text-center text-[0.9rem] font-medium ${
+            status === "success"
+              ? isCream
+                ? "text-emerald-800"
+                : "text-[#C8F03C]"
+              : "text-rose-500"
+          }`}
+        >
           {message}
-        </div>
+        </p>
       )}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="btn-primary group inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl py-3.5 text-[0.95rem] font-semibold disabled:opacity-60"
-      >
-        {status === "submitting" ? (
-          "Submitting..."
-        ) : (
-          <>
-            Send Enquiry <HoverArrow />
-          </>
-        )}
-      </button>
     </form>
   );
 }

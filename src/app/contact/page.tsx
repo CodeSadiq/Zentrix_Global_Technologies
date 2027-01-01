@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a consultation or submit a project enquiry to Zentrix Global Technologies.",
+    "Book a consultation or submit a project enquiry to Gentrix Global Technologies.",
 };
 
 export default async function ContactPage() {

@@ -50,6 +50,19 @@ export default async function ProjectDetailPage({
             description={project.overview}
           />
 
+          {project.liveUrl && (
+            <div className="mt-6">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                Visit Live Website <i>↗</i>
+              </a>
+            </div>
+          )}
+
           <div className="mt-10 border-t border-[var(--line)] pt-8">
             <h2 className="text-[1.15rem] font-extrabold text-[var(--text)]">
               Services Used

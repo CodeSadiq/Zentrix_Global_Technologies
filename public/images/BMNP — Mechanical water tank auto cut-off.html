@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMNP — Mechanical water tank auto cut-off</title>
+<meta name="claude:search" content="Website for BMNP, a mechanical float-based water tank auto cut-off in development for Indian homes. Visitors can run a tank diagram to watch the float stop the motor, and read about the problem, the testing plan and the mission.">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500;75..125,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6f7;--ink:#0b2a4a;--mut:#47617a;--water:#1583c7;--deep:#0b2a4a;--on:#fff;--leaf:#1f7a4d;--line:#c5d2da;--tank:#dfe8ed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#081a2c;--ink:#e8f1f7;--mut:#9fb6c9;--water:#35a7e8;--deep:#10314f;--leaf:#55c48a;--line:#24425e;--tank:#0f2740}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#081a2c;--ink:#e8f1f7;--mut:#9fb6c9;--water:#35a7e8;--deep:#10314f;--leaf:#55c48a;--line:#24425e;--tank:#0f2740}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Anybody,"Arial Narrow",sans-serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:800;font-stretch:80%}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:800;font-stretch:85%;margin-bottom:20px}
+h3{font-size:1.3rem;margin-bottom:6px}
+p{max-width:62ch}
+a{color:inherit}
+.w{max-width:1080px;margin:auto;padding:0 22px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{font-size:1.7rem;font-weight:800;margin-right:auto;text-decoration:none}
+nav a{text-underline-offset:5px}
+nav a:not(.logo){text-decoration:none;font-size:.95rem}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:30px;padding-bottom:70px}
+.hero p{font-size:1.2rem;color:var(--mut);margin:20px 0}
+svg{width:100%;height:auto;display:block;max-width:440px;margin:auto}
+button{font:600 1rem "Instrument Sans",system-ui,sans-serif;background:var(--water);color:#04192b;border:0;padding:14px 24px;border-radius:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+#status{margin-top:12px;font-weight:600;min-height:3.2em}
+section{padding:70px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:30px}
+dl div{padding:16px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{color:var(--mut)}
+.band{background:var(--deep);color:var(--on);border:0}
+ol{list-style:none;padding:0;border-left:6px solid var(--water)}
+ol li{padding:0 0 30px 24px}
+ul{padding-left:20px;columns:2 260px;column-gap:40px}
+ul li{margin-bottom:8px;break-inside:avoid}
+footer{padding:50px 0;border-top:6px solid var(--water)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="w" aria-label="Main">
+<a class="logo" href="#top">BMNP</a>
+<a href="#problem">Problem</a><a href="#how">How it works</a><a href="#product">Product</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<main id="top">
+<div class="w hero">
+<div>
+<h1>Tank full.<br>Motor off.</h1>
+<p>BMNP is developing a mechanical float system that switches off your water motor before the overhead tank overflows. No electronic sensors in the tank.</p>
+<button id="go">Start the motor</button>
+<div id="status" aria-live="polite">The tank is low. Start the motor and watch the float.</div>
+</div>
+<svg viewBox="0 0 360 360" role="img" aria-label="Diagram of a tank where a rising float pushes a rod that turns off the motor switch">
+<path d="M10 46H90V84" fill="none" stroke="var(--mut)" stroke-width="14"/>
+<rect id="stream" x="85" y="84" width="10" height="232" fill="var(--water)" opacity="0"/>
+<rect x="40" y="80" width="260" height="250" rx="22" fill="var(--tank)" opacity=".55"/>
+<rect id="water" x="44" y="270" width="252" height="56" rx="14" fill="var(--water)" opacity=".85"/>
+<rect x="40" y="80" width="260" height="250" rx="22" fill="none" stroke="var(--ink)" stroke-width="6"/>
+<line id="rod" x1="220" x2="220" y1="150" y2="260" stroke="var(--ink)" stroke-width="5"/>
+<ellipse id="float" cx="220" cy="270" rx="34" ry="24" fill="var(--leaf)" stroke="var(--ink)" stroke-width="3"/>
+<rect x="190" y="28" width="90" height="44" rx="6" fill="var(--deep)"/>
+<line id="lever" x1="220" y1="50" x2="248" y2="34" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<circle id="lamp" cx="265" cy="50" r="7" fill="#7b8b99"/>
+<text x="235" y="18" text-anchor="middle" fill="var(--ink)" font-size="14">Motor switch</text>
+</svg>
+</div>
+
+<section id="problem"><div class="w two">
+<h2>Someone always has to remember the motor</h2>
+<dl>
+<div><dt>Water goes down the drain</dt><dd>A running motor keeps pumping after the tank is full.</dd></div>
+<div><dt>Electricity is spent for nothing</dt><dd>Extra running hours add to the bill and can add wear to the motor.</dd></div>
+<div><dt>The house has to keep watch</dt><dd>People check levels, listen for overflow, or leave home with the motor on.</dd></div>
+</dl></div></section>
+
+<section id="how" class="band"><div class="w two">
+<h2>How it works</h2>
+<ol>
+<li><h3>Water starts filling</h3><p>You switch on the motor. The float rests low in the tank.</p></li>
+<li><h3>The float rises</h3><p>It climbs with the water and moves a connected mechanical linkage.</p></li>
+<li><h3>The motor cuts off</h3><p>At the set full level, the linkage trips the switching arrangement and pumping stops.</p></li>
+</ol></div></section>
+
+<section id="product"><div class="w">
+<h2>Simple where it meets the water</h2>
+<p>The level is detected mechanically, so detection needs no electricity. The motor itself is still electric, and its switching arrangement has to be designed and tested for electrical safety.</p>
+<p style="margin:18px 0">BMNP is still in development. Before launch we plan to test:</p>
+<ul><li>Repeated full and low water cycles</li><li>Mechanical durability</li><li>Different tank designs</li><li>Different water pressures</li><li>Cut-off reliability and failure conditions</li><li>Manual override</li><li>Electrical safety of the switch</li><li>Installation and maintenance</li></ul>
+</div></section>
+
+<section><div class="w two">
+<h2>Where it could be used</h2>
+<p>We are starting with individual homes, where checking the tank is a familiar chore. The same idea could later serve apartments, housing societies, schools, hospitals, commercial buildings and small industries.</p>
+</div></section>
+
+<section id="about"><div class="w two">
+<h2>Smart water. Sustainable future.</h2>
+<div><h3>Our mission</h3><p>To develop simple, effective mechanical solutions that help households stop wasting water and make daily water management easier.</p>
+<h3 style="margin-top:24px">Our vision</h3><p>To become a trusted Indian name in water conservation, with practical technology that homes and institutions can reach.</p></div>
+</div></section>
+</main>
+<footer id="contact"><div class="w">
+<h2>Talk to us</h2>
+<p>Interested in testing, dealing or partnering? Our email, Instagram and LinkedIn will be listed here soon.</p>
+<p style="margin-top:30px;color:var(--mut)">BMNP, India. The diagram above illustrates the concept and is not the final product design.</p>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+let level=0,run=false,last=0;
+function draw(){
+const top=270-level*130;
+$('water').setAttribute('y',top);$('water').setAttribute('height',326-top);
+$('float').setAttribute('cy',top);
+$('rod').setAttribute('y1',top-120);$('rod').setAttribute('y2',top);
+const full=level>=1;
+$('lever').setAttribute('y2',full?66:34);
+$('lamp').setAttribute('fill',run?'#55c48a':'#7b8b99');
+$('stream').setAttribute('opacity',run?.7:0);
+$('stream').setAttribute('height',Math.max(0,top-84));
+}
+function step(t){
+if(!run)return;
+level=Math.min(1,level+Math.min(t-last,50)/5000);last=t;
+if(level>=1){run=false;$('status').textContent='Full. The float tripped the switch and the motor is off.';$('go').textContent='Drain and try again';}
+draw();if(run)requestAnimationFrame(step);
+}
+$('go').onclick=()=>{
+if(run)return;
+level=0;run=true;last=performance.now();
+$('status').textContent='Motor on. The water and float are rising.';
+$('go').textContent='Filling the tank';
+requestAnimationFrame(step);
+};
+draw();
+</script>
+</body>
+</html>

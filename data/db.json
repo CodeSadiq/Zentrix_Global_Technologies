@@ -1,6 +1,41 @@
 {
   "projects": [
     {
+      "id": "proj-bmnp",
+      "slug": "bmnp-water-tank-cutoff",
+      "title": "BMNP — Smart Water-Tank Cut-Off",
+      "shortDescription": "Mechanical float cut-off product showcase and e-commerce web platform for Bihar Multinational Product.",
+      "overview": "Complete web platform and product showcase for BMNP (Bihar Multinational Product), presenting their purely mechanical overhead water-tank cut-off system with interactive how-it-works visuals and online ordering.",
+      "servicesUsed": [
+        "Software Development",
+        "Smart Home & IoT"
+      ],
+      "thumbnailUrl": "/images/project-bmnp.jpg",
+      "liveUrl": "https://bmnpin.vercel.app/",
+      "images": [],
+      "status": "Completed",
+      "expectedCompletionDate": "2026-12-20T12:00:00.000Z",
+      "timeline": [
+        {
+          "phase": "Phase 01",
+          "label": "Product Storytelling & UI Design",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 02",
+          "label": "Interactive Diagrams & Storefront",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 03",
+          "label": "Production Deployment",
+          "status": "Completed"
+        }
+      ],
+      "published": true,
+      "createdAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
       "id": "proj-1",
       "slug": "enterprise-operations-portal",
       "title": "Enterprise Operations Portal",

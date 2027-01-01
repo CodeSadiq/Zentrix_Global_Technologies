@@ -6,7 +6,7 @@ import { HoverArrow } from "@/frontend/components/HoverArrow";
 export const metadata: Metadata = {
   title: "AI Solutions",
   description:
-    "AI assistants, chatbots, intelligent automation, and business workflow automation by Zentrix Global Technologies.",
+    "AI assistants, chatbots, intelligent automation, and business workflow automation by Gentrix Global Technologies.",
 };
 
 export default function AiSolutionsPage() {

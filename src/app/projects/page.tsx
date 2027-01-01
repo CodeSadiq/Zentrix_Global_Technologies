@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Explore ongoing and completed technology projects by Zentrix Global Technologies with live delivery countdowns.",
+    "Explore ongoing and completed technology projects by Gentrix Global Technologies with live delivery countdowns.",
 };
 
 export default async function ProjectsPage() {

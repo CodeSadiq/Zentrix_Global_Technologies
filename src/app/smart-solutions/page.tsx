@@ -6,7 +6,7 @@ import { HoverArrow } from "@/frontend/components/HoverArrow";
 export const metadata: Metadata = {
   title: "Smart Solutions",
   description:
-    "Smart home automation, smart lighting, smart security, and connected IoT ecosystems by Zentrix Global Technologies.",
+    "Smart home automation, smart lighting, smart security, and connected IoT ecosystems by Gentrix Global Technologies.",
 };
 
 export default function SmartSolutionsPage() {

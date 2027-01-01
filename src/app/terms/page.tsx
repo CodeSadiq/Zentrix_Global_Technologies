@@ -13,7 +13,7 @@ export default function TermsPage() {
         <div className="mt-8 space-y-4 border-t border-[var(--line)] pt-8 font-medium leading-relaxed text-[var(--mute)]">
           <p>
             All project timelines, estimates, and deliverables are governed by
-            written service agreements between Zentrix Global Technologies and
+            written service agreements between Gentrix Global Technologies and
             its clients.
           </p>
           <p>

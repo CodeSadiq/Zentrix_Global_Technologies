@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Zentrix Global Technologies' six service divisions: Software Development, AI & Automation, Smart Home & IoT, Cloud Solutions, Digital Marketing, and IT Infrastructure.",
+    "Explore Gentrix Global Technologies' six service divisions: Software Development, AI & Automation, Smart Home & IoT, Cloud Solutions, Digital Marketing, and IT Infrastructure.",
 };
 
 export default async function ServicesPage() {

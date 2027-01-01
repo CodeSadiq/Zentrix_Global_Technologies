@@ -33,6 +33,7 @@ export interface ProjectItem {
   overview: string;
   servicesUsed: string[];
   thumbnailUrl?: string;
+  liveUrl?: string;
   images: string[];
   status: ProjectStatus;
   expectedCompletionDate: string; // ISO string
