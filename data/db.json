@@ -181,7 +181,36 @@
     }
   ],
   "reviews": [],
-  "enquiries": [],
+  "enquiries": [
+    {
+      "id": "enq-1798818099797",
+      "ticketNumber": "GTX-475907",
+      "fullName": "Sadiq Imam",
+      "email": "sadiq.imam404@gmail.com",
+      "phone": "8951214641",
+      "companyName": "Sadiq's Organization",
+      "serviceInterestedIn": "Smart Home & IoT — IoT Systems",
+      "projectDescription": "Hi",
+      "createdAt": "2027-01-01T15:41:39.797Z",
+      "status": "contacted",
+      "messages": [
+        {
+          "id": "msg-1798818099797",
+          "sender": "client",
+          "senderName": "Sadiq Imam",
+          "text": "Hi",
+          "createdAt": "2027-01-01T15:41:39.797Z"
+        },
+        {
+          "id": "msg-1798818136798",
+          "sender": "admin",
+          "senderName": "Gentrix Team",
+          "text": "hi",
+          "createdAt": "2027-01-01T15:42:16.798Z"
+        }
+      ]
+    }
+  ],
   "settings": {
     "stats": {
       "projectsDelivered": "120+",

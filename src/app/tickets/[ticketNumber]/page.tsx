@@ -103,9 +103,16 @@ export default async function TicketDetailPage({
             <p className="mt-3 whitespace-pre-wrap text-[0.94rem] leading-relaxed text-[#3F3F3A]">
               {ticket.projectDescription}
             </p>
-            <div className="mt-6 border-t border-[#CFCAB9] pt-4 text-[0.82rem] text-[#5B5B55]">
-              Ticket ID:{" "}
-              <strong className="text-[#0C0C0C]">{displayTicketNumber}</strong>
+            <div className="mt-6 space-y-1.5 border-t border-[#CFCAB9] pt-4 text-[0.82rem] text-[#5B5B55]">
+              <div>
+                Ticket ID:{" "}
+                <strong className="text-[#0C0C0C]">{displayTicketNumber}</strong>
+              </div>
+              {ticket.email && (
+                <div>
+                  Email: <strong className="text-[#0C0C0C]">{ticket.email}</strong>
+                </div>
+              )}
             </div>
           </div>
 
