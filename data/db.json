@@ -1,6 +1,40 @@
 {
   "projects": [
     {
+      "id": "proj-kamgaar",
+      "slug": "kamgaar-worker-discovery",
+      "title": "Kamgaar — Local Worker Discovery",
+      "shortDescription": "Android mobile app connecting customers directly with nearby workers, technicians, and vehicle operators.",
+      "overview": "Location-based Android application published on Google Play that helps users discover nearby skilled workers—such as plumbers, electricians, masons, painters, helpers, and tractor or JCB operators—and call them directly without any middleman or commission.",
+      "servicesUsed": [
+        "Software Development"
+      ],
+      "thumbnailUrl": "/images/project-kamgaar.jpg",
+      "liveUrl": "https://play.google.com/store/apps/details?id=com.codesadiq.kamgaar&hl=en_IN",
+      "images": [],
+      "status": "Completed",
+      "expectedCompletionDate": "2027-01-01T12:00:00.000Z",
+      "timeline": [
+        {
+          "phase": "Phase 01",
+          "label": "Location & Map Discovery",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 02",
+          "label": "Direct Call & Worker Onboarding",
+          "status": "Completed"
+        },
+        {
+          "phase": "Phase 03",
+          "label": "Google Play Store Release",
+          "status": "Completed"
+        }
+      ],
+      "published": true,
+      "createdAt": "2027-01-01T12:00:00.000Z"
+    },
+    {
       "id": "proj-bmnp",
       "slug": "bmnp-water-tank-cutoff",
       "title": "BMNP — Smart Water-Tank Cut-Off",

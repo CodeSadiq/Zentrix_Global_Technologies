@@ -13,7 +13,6 @@ import { LiveBuildingGrid } from "@/frontend/components/LiveBuildingGrid";
 import { INDUSTRIES } from "@/frontend/data";
 import {
   getProjects,
-  getReviews,
   getServices,
   getSettings,
 } from "@/backend/services/store";
@@ -34,10 +33,9 @@ const SERVICE_ICONS: Record<
 };
 
 export default async function HomePage() {
-  const [projects, services, reviews, settings] = await Promise.all([
+  const [projects, services, settings] = await Promise.all([
     getProjects(true),
     getServices(),
-    getReviews(true),
     getSettings(),
   ]);
 
@@ -272,34 +270,6 @@ export default async function HomePage() {
               ))}
             </div>
           )}
-
-          <div className="mt-8 rounded-[20px] border border-dashed border-[#BDB8A6] p-6 text-center">
-            <h3 className="font-display text-[1.2rem] font-semibold text-[#0C0C0C]">
-              Customer reviews
-            </h3>
-            {reviews.length === 0 ? (
-              <p className="mt-1 text-[#5B5B55]">
-                Approved reviews from real clients will appear here, linked to
-                their projects.
-              </p>
-            ) : (
-              <div className="mt-4 grid grid-cols-1 gap-4 text-left md:grid-cols-3">
-                {reviews.slice(0, 3).map((rev) => (
-                  <div
-                    key={rev.id}
-                    className="rounded-2xl border border-[#CFCAB9] bg-white p-4"
-                  >
-                    <p className="text-[0.9rem] font-medium text-[#0C0C0C]">
-                      &ldquo;{rev.reviewText}&rdquo;
-                    </p>
-                    <div className="mt-2 text-[0.78rem] font-bold text-[#5B5B55]">
-                      {rev.customerName} · {rev.projectName}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
       </section>
 
@@ -334,12 +304,12 @@ export default async function HomePage() {
                 Industries
               </span>
               <h2 className="mt-4 font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#0C0C0C]">
-                Technology across industries
+                Industries we serve
               </h2>
             </div>
             <p className="max-w-md text-[0.95rem] text-[#5B5B55]">
-              Every sector runs on different constraints. Here is how we adapt
-              our engineering to fit.
+              Practical websites, internal tools, and software systems tailored
+              to how each business operates.
             </p>
           </div>
 
@@ -372,19 +342,12 @@ export default async function HomePage() {
                   </h3>
 
                   <div>
-                    <p className="text-[0.95rem] leading-relaxed text-[#5B5B55]">
+                    <p className="text-[0.96rem] leading-relaxed text-[#3F3F3A]">
                       {ind.summary}
                     </p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      {ind.solutions.map((sol) => (
-                        <span
-                          key={sol}
-                          className="rounded-full border border-[#CFCAB9] bg-[#F2EFE7] px-3 py-1 text-[0.75rem] font-semibold text-[#0C0C0C]"
-                        >
-                          {sol}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="mt-2 text-[0.82rem] font-semibold tracking-[0.01em] text-[#0C0C0C]/75">
+                      {ind.solutions.join("  ·  ")}
+                    </p>
                   </div>
 
                   <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-[#0C0C0C] text-[1rem] text-[#C8F03C] transition-transform duration-200 group-hover:-rotate-45 group-hover:bg-[#F28A2E] group-hover:text-[#0C0C0C] md:grid">

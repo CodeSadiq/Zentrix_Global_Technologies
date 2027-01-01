@@ -26,10 +26,10 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
             <ul className="space-y-1.5">
               {[
                 { label: "Home", href: "/#home" },
-                { label: "About Us", href: "/#about" },
                 { label: "Services", href: "/#services" },
                 { label: "Projects", href: "/#work" },
                 { label: "Industries", href: "/#industries" },
+                { label: "About Us", href: "/#about" },
                 { label: "Contact", href: "/#contact" },
               ].map((l) => (
                 <li key={l.href}>

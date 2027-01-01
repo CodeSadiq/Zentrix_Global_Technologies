@@ -128,66 +128,72 @@ export const INDUSTRIES: IndustryItem[] = [
     slug: "education",
     name: "Education",
     iconName: "GraduationCap",
-    summary: "Digital learning portals, campus networking, and administrative automation.",
+    summary:
+      "Schools, colleges, and coaching institutes replacing paper registers and scattered spreadsheets.",
     solutions: [
-      "Learning management & student portals",
-      "Campus-wide Wi-Fi & IT infrastructure",
-      "Automated admissions & enquiry assistants",
+      "Admission & fee portals",
+      "Attendance & result dashboards",
+      "Institutional websites",
     ],
   },
   {
     slug: "healthcare",
     name: "Healthcare",
     iconName: "HeartPulse",
-    summary: "Secure patient scheduling, clinical workflows, and compliant cloud systems.",
+    summary:
+      "Clinics, diagnostic labs, and pharmacies that need reliable booking and fast record access.",
     solutions: [
-      "Patient booking & appointment portals",
-      "Encrypted cloud storage & backups",
-      "AI-assisted triage & enquiry routing",
+      "Appointment scheduling",
+      "Patient & lab report portals",
+      "Clinic management tools",
     ],
   },
   {
     slug: "real-estate",
     name: "Real Estate",
     iconName: "Building2",
-    summary: "Smart-home ready properties, listing platforms, and lead automation.",
+    summary:
+      "Builders, property dealers, and agencies showcasing projects and tracking buyer enquiries.",
     solutions: [
-      "Smart home & IoT pre-wiring integration",
-      "Interactive property & client portals",
-      "24/7 AI lead qualification chatbots",
+      "Project showcase websites",
+      "Unit availability trackers",
+      "Lead & follow-up CRM",
     ],
   },
   {
     slug: "retail",
-    name: "Retail",
+    name: "Retail & Commerce",
     iconName: "ShoppingBag",
-    summary: "E-commerce platforms, inventory sync, and omnichannel digital marketing.",
+    summary:
+      "Local stores, wholesalers, and D2C brands selling online and keeping stock in sync.",
     solutions: [
-      "Custom e-commerce & POS integrations",
-      "Performance marketing & local SEO",
-      "Automated customer support workflows",
+      "Online storefronts",
+      "Billing & inventory sync",
+      "Order tracking portals",
     ],
   },
   {
     slug: "manufacturing",
     name: "Manufacturing",
     iconName: "Factory",
-    summary: "IoT monitoring, ERP workflow automation, and resilient plant IT.",
+    summary:
+      "Factories, workshops, and hardware makers managing dealers, stock, and production.",
     solutions: [
-      "Sensor telemetry & equipment alerts",
-      "Custom operations & inventory software",
-      "Industrial network security & uptime",
+      "Dealer & distributor portals",
+      "Production & stock tracking",
+      "Product websites",
     ],
   },
   {
     slug: "enterprise",
-    name: "Enterprise",
+    name: "Startups & SMEs",
     iconName: "Briefcase",
-    summary: "Unified cloud infrastructure, custom software, and managed cybersecurity.",
+    summary:
+      "Growing teams replacing manual WhatsApp and Excel workflows with custom internal software.",
     solutions: [
-      "Multi-department custom web platforms",
-      "Cloud migration & DevOps automation",
-      "Enterprise cybersecurity & IT support",
+      "Custom admin panels",
+      "Booking & queue systems",
+      "Reporting dashboards",
     ],
   },
 ];

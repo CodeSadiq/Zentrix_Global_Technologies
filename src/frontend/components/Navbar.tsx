@@ -8,10 +8,10 @@ import { BrandLogo } from "./BrandLogo";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home", sectionId: "home" },
-  { label: "About", href: "/#about", sectionId: "about" },
   { label: "Services", href: "/#services", sectionId: "services" },
   { label: "Projects", href: "/#work", sectionId: "work" },
   { label: "Industries", href: "/#industries", sectionId: "industries" },
+  { label: "About", href: "/#about", sectionId: "about" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
