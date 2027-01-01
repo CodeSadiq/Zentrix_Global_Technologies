@@ -1,7 +1,14 @@
 import { promises as fs } from "fs";
 import path from "path";
 import { Db } from "mongodb";
-import { EnquiryItem, ProjectItem, ReviewItem, ServiceItem, SiteSettings } from "@/types";
+import {
+  EnquiryItem,
+  ProjectItem,
+  ReviewItem,
+  ServiceItem,
+  SiteSettings,
+  TicketMessage,
+} from "@/types";
 import { getMongoDb, isMongoConfigured } from "@/backend/db/mongodb";
 import { createInitialData, DatabaseSchema } from "@/backend/db/seed";
 import { SERVICES } from "@/frontend/data";
@@ -293,6 +300,69 @@ export async function deleteEnquiry(id: string): Promise<void> {
       const db = await ensureLocalDb();
       db.enquiries = (db.enquiries ?? []).filter((e) => e.id !== id);
       await writeLocalDb(db);
+    }
+  );
+}
+
+export async function getEnquiryByTicketNumber(
+  ticketNumber: string
+): Promise<EnquiryItem | null> {
+  const normalized = ticketNumber.trim().toUpperCase();
+  if (!normalized) return null;
+
+  return withMongoOrLocal(
+    async (db) => {
+      const found = await db
+        .collection<EnquiryItem>("enquiries")
+        .findOne(
+          { $or: [{ ticketNumber: normalized }, { id: ticketNumber.trim() }] },
+          { projection: { _id: 0 } }
+        );
+      return found ?? null;
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      return (
+        (db.enquiries ?? []).find(
+          (e) =>
+            e.ticketNumber?.toUpperCase() === normalized ||
+            e.id === ticketNumber.trim()
+        ) ?? null
+      );
+    }
+  );
+}
+
+export async function addTicketMessage(
+  ticketNumber: string,
+  message: TicketMessage
+): Promise<EnquiryItem | null> {
+  const normalized = ticketNumber.trim().toUpperCase();
+  if (!normalized) return null;
+
+  return withMongoOrLocal(
+    async (db) => {
+      const col = db.collection<EnquiryItem>("enquiries");
+      const existing = await col.findOne(
+        { $or: [{ ticketNumber: normalized }, { id: ticketNumber.trim() }] },
+        { projection: { _id: 0 } }
+      );
+      if (!existing) return null;
+      const messages = [...(existing.messages ?? []), message];
+      await col.updateOne({ id: existing.id }, { $set: { messages } });
+      return { ...existing, messages };
+    },
+    async () => {
+      const db = await ensureLocalDb();
+      const target = (db.enquiries ?? []).find(
+        (e) =>
+          e.ticketNumber?.toUpperCase() === normalized ||
+          e.id === ticketNumber.trim()
+      );
+      if (!target) return null;
+      target.messages = [...(target.messages ?? []), message];
+      await writeLocalDb(db);
+      return target;
     }
   );
 }

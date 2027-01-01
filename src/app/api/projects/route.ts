@@ -42,6 +42,9 @@ export async function POST(req: Request) {
       servicesUsed: Array.isArray(body.servicesUsed)
         ? body.servicesUsed.map(String)
         : ["Software Development"],
+      industries: Array.isArray(body.industries)
+        ? body.industries.map(String)
+        : [],
       thumbnailUrl: body.thumbnailUrl ? String(body.thumbnailUrl).trim() : undefined,
       liveUrl: body.liveUrl ? String(body.liveUrl).trim() : undefined,
       images: Array.isArray(body.images) ? body.images.map(String) : [],

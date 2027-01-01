@@ -33,7 +33,7 @@ export default function SmartSolutionsPage() {
     <div className="mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
       <div className="max-w-3xl">
         <PageHeader
-          backHref="/services"
+          backHref="/#services"
           backLabel="All Services"
           eyebrow="Smart Home & IoT"
           title="Connected Spaces, Engineered for Reliability."

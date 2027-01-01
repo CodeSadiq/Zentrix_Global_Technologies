@@ -110,10 +110,10 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/#contact"
-              className="hidden items-center gap-2.5 text-[0.85rem] font-semibold text-white lg:inline-flex"
+              className="group hidden items-center gap-2.5 text-[0.85rem] font-semibold text-white lg:inline-flex"
             >
               <span>Book a Consultation</span>
-              <span className="ci">↗</span>
+              <span className="ci">→</span>
             </Link>
             <button
               type="button"
@@ -152,10 +152,10 @@ export function Navbar() {
               <Link
                 href="/#contact"
                 onClick={() => setMobileOpen(false)}
-                className="my-3 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#0C0C0C] py-2.5 pl-5 pr-2 text-[0.92rem] font-semibold text-white transition-colors hover:bg-[#1E1E1E]"
+                className="group my-3 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#0C0C0C] py-2.5 pl-5 pr-2 text-[0.92rem] font-semibold text-white transition-colors hover:bg-[#1E1E1E]"
               >
                 <span>Book a Consultation</span>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#C8F03C] text-[0.95rem] text-[#0C0C0C]">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#C8F03C] text-[0.95rem] text-[#0C0C0C] transition-transform duration-200 group-hover:-rotate-45">
                   →
                 </span>
               </Link>

@@ -196,6 +196,11 @@ h3,
   border: 0;
   cursor: pointer;
   font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.group:hover .ci {
+  transform: rotate(-45deg);
 }
 
 /* Hero animations & floating cards */
@@ -338,7 +343,7 @@ h3,
 
 .wk {
   position: relative;
-  min-height: 540px;
+  min-height: 460px;
   margin-top: 40px;
 }
 

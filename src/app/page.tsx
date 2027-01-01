@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { ContactForm } from "@/frontend/components/ContactForm";
 import { LiveBuildingGrid } from "@/frontend/components/LiveBuildingGrid";
+import { TicketLookupBox } from "@/frontend/components/TicketLookupBox";
 import { INDUSTRIES } from "@/frontend/data";
 import {
   getProjects,
@@ -32,6 +33,15 @@ const SERVICE_ICONS: Record<
   ShieldCheck,
 };
 
+function pickRandom<T>(items: T[], count: number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, count);
+}
+
 export default async function HomePage() {
   const [projects, services, settings] = await Promise.all([
     getProjects(true),
@@ -42,8 +52,16 @@ export default async function HomePage() {
   const completedProjects = projects.filter((p) => p.status === "Completed");
   const activeProjects = projects.filter((p) => p.status !== "Completed");
   const heroCards = projects.slice(0, 2);
-  const workCards =
-    completedProjects.length > 0 ? completedProjects : projects.slice(0, 5);
+  const homeServices = pickRandom(services, 3);
+  const homeIndustries = pickRandom(INDUSTRIES, 3);
+  const workCards = pickRandom(
+    completedProjects.length > 0 ? completedProjects : projects,
+    3
+  );
+  const buildingCards = pickRandom(
+    activeProjects.length > 0 ? activeProjects : projects,
+    3
+  );
 
   const mission =
     settings.company.mission && !settings.company.mission.startsWith("[Editable")
@@ -191,7 +209,7 @@ export default async function HomePage() {
           </p>
 
           <div className="mt-14 grid grid-cols-1 gap-5 text-left md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, idx) => {
+            {homeServices.map((service, idx) => {
               const Icon = SERVICE_ICONS[service.iconName] ?? MonitorCog;
               return (
                 <Link
@@ -225,6 +243,13 @@ export default async function HomePage() {
               );
             })}
           </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link href="/services" className="btn">
+              <span>View All Services</span>
+              <i>→</i>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -241,7 +266,7 @@ export default async function HomePage() {
 
           {workCards.length > 0 && (
             <div className="wk text-left">
-              {workCards.slice(0, 5).map((project) => (
+              {workCards.map((project) => (
                 <Link
                   key={project.id}
                   href={`/projects/${project.slug}`}
@@ -270,6 +295,13 @@ export default async function HomePage() {
               ))}
             </div>
           )}
+
+          <div className="mt-10 flex justify-center">
+            <Link href="/projects" className="btn k">
+              <span>View All Projects</span>
+              <i>→</i>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -281,14 +313,19 @@ export default async function HomePage() {
             Currently building
           </h2>
 
-          <LiveBuildingGrid
-            projects={activeProjects.length > 0 ? activeProjects : projects}
-          />
+          <LiveBuildingGrid projects={buildingCards} />
 
           <p className="mt-5 text-center text-[0.8rem] text-[#9B9B96]">
             Titles, statuses, and delivery deadlines sync live from the Gentrix
             Admin Database.
           </p>
+
+          <div className="mt-7 flex justify-center">
+            <Link href="/projects" className="btn">
+              <span>View All Projects</span>
+              <i>→</i>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -298,23 +335,21 @@ export default async function HomePage() {
         className="mx-4 rounded-[40px] bg-[#E6E2D7] py-20 text-[#0C0C0C]"
       >
         <div className="mx-auto w-[min(1200px,calc(100%-40px))]">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="inline-block rounded-full bg-[#0C0C0C] px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-[0.04em] text-[#C8F03C]">
-                Industries
-              </span>
-              <h2 className="mt-4 font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#0C0C0C]">
-                Industries we serve
-              </h2>
-            </div>
-            <p className="max-w-md text-[0.95rem] text-[#5B5B55]">
+          <div>
+            <span className="inline-block rounded-full bg-[#0C0C0C] px-3.5 py-1.5 text-[0.78rem] font-semibold tracking-[0.04em] text-[#C8F03C]">
+              Industries
+            </span>
+            <h2 className="mt-4 font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#0C0C0C]">
+              Industries we serve
+            </h2>
+            <p className="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-[#5B5B55]">
               Practical websites, internal tools, and software systems tailored
               to how each business operates.
             </p>
           </div>
 
           <div className="mt-12 border-t border-[#CFCAB9]">
-            {INDUSTRIES.map((ind, idx) => {
+            {homeIndustries.map((ind, idx) => {
               const rowAccents = [
                 "bg-[#C8F03C] text-[#0C0C0C]",
                 "bg-[#F28A2E] text-[#0C0C0C]",
@@ -328,7 +363,7 @@ export default async function HomePage() {
               return (
                 <Link
                   key={ind.slug}
-                  href="/#contact"
+                  href={`/industries/${ind.slug}`}
                   className="group grid grid-cols-1 items-center gap-4 border-b border-[#CFCAB9] py-7 transition-colors hover:border-[#0C0C0C]/40 md:grid-cols-[72px_1.1fr_1.4fr_auto] md:gap-6"
                 >
                   <span
@@ -357,42 +392,85 @@ export default async function HomePage() {
               );
             })}
           </div>
+
+          <div className="mt-10 flex justify-center">
+            <Link href="/industries" className="btn k">
+              <span>View All Industries</span>
+              <i>→</i>
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* SECTION 06 — ABOUT GENTRIX */}
       <section id="about" className="py-24">
         <div className="mx-auto w-[min(1200px,calc(100%-40px))]">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
-            {/* Left: Company Overview, Mission/Vision, Why Choose Gentrix */}
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+            {/* Left: Editorial Overview, Mission/Vision, Dynamic Stats */}
             <div>
               <span className="tag">About Gentrix</span>
-              <h2 className="mt-4 font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-white">
-                A technology company for the digital era
+              <h2 className="mt-4 font-display text-[clamp(1.9rem,4.2vw,3.2rem)] font-bold uppercase leading-[1.04] tracking-[-0.025em] text-white">
+                Practical technology for growing businesses
               </h2>
-              <p className="mt-4 max-w-[34em] text-[#9B9B96]">
-                Gentrix Global Technologies delivers software, AI, data
-                analytics, smart automation, and IT services as a single
-                connected partner.
+              <p className="mt-4 max-w-[36em] text-[0.98rem] leading-relaxed text-[#9B9B96]">
+                Based in Mumbai, Gentrix Global Technologies builds web
+                platforms, mobile apps, and internal dashboards for businesses
+                and founders who want dependable engineering without agency
+                bloat.
               </p>
 
-              <div className="my-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-[22px] border border-[#2B2B2B] bg-[#161616] p-5">
-                  <span className="font-display text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#C8F03C]">
-                    Mission
-                  </span>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-[#E6E2D7]">
+              <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#2B2B2B] pt-6 sm:grid-cols-2">
+                <div>
+                  <div className="flex items-center gap-2 font-display text-[0.74rem] font-bold uppercase tracking-[0.14em] text-[#C8F03C]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C8F03C]" />
+                    <span>Mission</span>
+                  </div>
+                  <p className="mt-2 text-[0.92rem] leading-relaxed text-[#E6E2D7]">
                     {mission}
                   </p>
                 </div>
-                <div className="rounded-[22px] border border-[#2B2B2B] bg-[#161616] p-5">
-                  <span className="font-display text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#F28A2E]">
-                    Vision
-                  </span>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-[#E6E2D7]">
+                <div>
+                  <div className="flex items-center gap-2 font-display text-[0.74rem] font-bold uppercase tracking-[0.14em] text-[#F28A2E]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F28A2E]" />
+                    <span>Vision</span>
+                  </div>
+                  <p className="mt-2 text-[0.92rem] leading-relaxed text-[#E6E2D7]">
                     {vision}
                   </p>
                 </div>
+              </div>
+
+              <div className="my-8 grid grid-cols-2 divide-y divide-[#2B2B2B] border-y border-[#2B2B2B] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                {[
+                  {
+                    value: settings.stats.projectsDelivered,
+                    label: "Projects Done",
+                  },
+                  {
+                    value: settings.stats.industriesServed,
+                    label: "Industries",
+                  },
+                  {
+                    value: settings.stats.clientSatisfaction,
+                    label: "Satisfaction",
+                  },
+                  {
+                    value: settings.stats.yearsOfExperience,
+                    label: "Years Exp.",
+                  },
+                ].map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className={`py-4 ${idx > 0 ? "sm:pl-5" : ""} ${idx < 3 ? "sm:pr-4" : ""}`}
+                  >
+                    <div className="font-display text-[1.85rem] font-bold leading-none text-white tabular-nums">
+                      {stat.value}
+                    </div>
+                    <div className="mt-1.5 text-[0.76rem] font-medium text-[#9B9B96]">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <Link href="/about" className="btn">
@@ -400,9 +478,9 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Right: Founder & Leadership Card */}
-            <aside className="rounded-[32px] border border-[#2B2B2B] bg-[#161616] p-6 sm:p-7">
-              <div className="overflow-hidden rounded-[22px] bg-[#0C0C0C]">
+            {/* Right: Founder & Leadership */}
+            <aside className="overflow-hidden rounded-[28px] border border-[#2B2B2B] bg-[#141414] p-5 sm:p-6">
+              <div className="overflow-hidden rounded-[20px] bg-[#0C0C0C]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/founder-amardip.jpg"
@@ -411,16 +489,18 @@ export default async function HomePage() {
                 />
               </div>
 
-              <div className="mt-5">
-                <span className="inline-block rounded-full bg-[#C8F03C] px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#0C0C0C]">
-                  Founder &amp; Lead Engineer
-                </span>
-                <h3 className="mt-2.5 font-display text-[1.45rem] font-bold uppercase tracking-[-0.015em] text-white">
-                  Amardip Kumar
-                </h3>
-                <p className="mt-0.5 text-[0.86rem] font-medium text-[#9B9B96]">
-                  Data Science, AI &amp; Software · Mumbai
-                </p>
+              <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#2B2B2B] pt-4">
+                <div>
+                  <div className="font-display text-[0.7rem] font-bold uppercase tracking-[0.14em] text-[#C8F03C]">
+                    Founder &amp; Lead Engineer
+                  </div>
+                  <h3 className="mt-1 font-display text-[1.4rem] font-bold uppercase tracking-[-0.015em] text-white">
+                    Amardip Kumar
+                  </h3>
+                  <p className="mt-0.5 text-[0.84rem] text-[#9B9B96]">
+                    Data Science, AI &amp; Software · Mumbai
+                  </p>
+                </div>
               </div>
             </aside>
           </div>
@@ -429,14 +509,19 @@ export default async function HomePage() {
 
       {/* SECTION 08 — CONTACT (CREAM) */}
       <section id="contact" className="cr-section py-20">
-        <div className="mx-auto w-[min(1200px,calc(100%-40px))] text-center">
-          <span className="tag">Contact</span>
-          <h2 className="mx-auto mt-4 max-w-[14em] font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#0C0C0C]">
-            Let&apos;s build something great
-          </h2>
-          <p className="mt-3 text-[#5B5B55]">
-            Turn your ideas into real solutions.
-          </p>
+        <div className="mx-auto w-[min(1200px,calc(100%-40px))]">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row md:items-start">
+            <div className="text-center md:text-left">
+              <span className="tag">Contact</span>
+              <h2 className="mt-4 max-w-[14em] font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-[#0C0C0C]">
+                Let&apos;s build something great
+              </h2>
+              <p className="mt-3 text-[#5B5B55]">
+                Turn your ideas into real solutions.
+              </p>
+            </div>
+            <TicketLookupBox compact />
+          </div>
           <ContactForm services={services} variant="cream" />
         </div>
       </section>

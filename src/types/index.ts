@@ -32,6 +32,7 @@ export interface ProjectItem {
   shortDescription: string;
   overview: string;
   servicesUsed: string[];
+  industries?: string[];
   thumbnailUrl?: string;
   liveUrl?: string;
   images: string[];
@@ -54,8 +55,17 @@ export interface ReviewItem {
   status: "pending" | "approved" | "rejected";
 }
 
+export interface TicketMessage {
+  id: string;
+  sender: "client" | "admin";
+  senderName: string;
+  text: string;
+  createdAt: string;
+}
+
 export interface EnquiryItem {
   id: string;
+  ticketNumber?: string;
   fullName: string;
   email: string;
   phone: string;
@@ -64,6 +74,7 @@ export interface EnquiryItem {
   projectDescription: string;
   createdAt: string;
   status: "new" | "reviewed" | "contacted";
+  messages?: TicketMessage[];
 }
 
 export interface SiteSettings {

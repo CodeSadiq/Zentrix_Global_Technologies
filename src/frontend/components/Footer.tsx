@@ -88,8 +88,14 @@ export function Footer({ settings }: { settings?: SiteSettings }) {
               {phone && <li>{phone}</li>}
               {address && <li>{address}</li>}
               <li className="pt-1">
-                <Link href="/admin" className="font-semibold text-[#C8F03C] hover:underline">
-                  Admin Portal →
+                <Link
+                  href="/admin"
+                  className="group inline-flex items-center gap-1 font-semibold text-[#C8F03C] hover:underline"
+                >
+                  <span>Admin Portal</span>
+                  <span className="inline-block transition-transform duration-200 group-hover:-rotate-45">
+                    →
+                  </span>
                 </Link>
               </li>
             </ul>

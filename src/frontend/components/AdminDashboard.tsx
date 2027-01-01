@@ -17,6 +17,7 @@ import {
   ServiceItem,
   SiteSettings,
 } from "@/types";
+import { INDUSTRIES } from "@/frontend/data";
 
 const STATUS_OPTIONS: ProjectStatus[] = [
   "Upcoming",
@@ -60,6 +61,8 @@ export function AdminDashboard({
   );
   const [refreshing, setRefreshing] = useState(false);
   const [editingProject, setEditingProject] = useState<ProjectItem | null>(null);
+  const [openTicketEnqId, setOpenTicketEnqId] = useState<string | null>(null);
+  const [adminReplyText, setAdminReplyText] = useState("");
   const [notice, setNotice] = useState<{
     type: "success" | "error";
     text: string;
@@ -71,10 +74,14 @@ export function AdminDashboard({
     shortDescription: "",
     thumbnailUrl: "",
     liveUrl: "",
+    industries: [] as string[],
     status: "In Progress" as ProjectStatus,
     expectedCompletionDate: getDefaultDueDate(),
     published: true,
   }));
+
+  const toggleIndustry = (list: string[], slug: string) =>
+    list.includes(slug) ? list.filter((item) => item !== slug) : [...list, slug];
 
   const [newService, setNewService] = useState({
     name: "",
@@ -205,6 +212,7 @@ export function AdminDashboard({
         shortDescription: "",
         thumbnailUrl: "",
         liveUrl: "",
+        industries: [],
         status: "In Progress",
         expectedCompletionDate: getDefaultDueDate(),
         published: true,
@@ -298,15 +306,15 @@ export function AdminDashboard({
   };
 
   const inputClass =
-    "w-full rounded-2xl border border-[#2B2B2B] bg-[#0C0C0C] px-4 py-2.5 text-[0.9rem] text-white placeholder:text-[#9B9B96]/70 outline-none focus:border-[#C8F03C]";
+    "w-full rounded-2xl border border-[#CFCAB9] bg-[#F2EFE6] px-4 py-2.5 text-[0.9rem] text-[#0C0C0C] placeholder:text-[#5B5B55]/70 outline-none focus:border-[#0C0C0C]";
 
   if (!authed) {
     return (
-      <div className="mx-auto max-w-md rounded-[28px] border border-[#2B2B2B] bg-[#161616] p-8">
-        <h1 className="font-display text-[1.6rem] font-bold text-white">
+      <div className="mx-auto max-w-md rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-8">
+        <h1 className="font-display text-[1.6rem] font-bold text-[#0C0C0C]">
           Admin Sign In
         </h1>
-        <p className="mt-1.5 text-[0.9rem] text-[#9B9B96]">
+        <p className="mt-1.5 text-[0.9rem] text-[#5B5B55]">
           Manage projects, services, enquiries, and contact settings.
         </p>
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
@@ -319,11 +327,11 @@ export function AdminDashboard({
             className={inputClass}
           />
           {authError && (
-            <div className="text-[0.86rem] text-rose-400">{authError}</div>
+            <div className="text-[0.86rem] text-rose-600">{authError}</div>
           )}
           <button
             type="submit"
-            className="w-full cursor-pointer rounded-full bg-[#C8F03C] py-3 font-semibold text-[#0C0C0C] transition-colors hover:bg-[#D9F766]"
+            className="w-full cursor-pointer rounded-full bg-[#0C0C0C] py-3 font-semibold text-[#C8F03C] transition-colors hover:bg-[#1E1E1E]"
           >
             Sign In
           </button>
@@ -336,10 +344,10 @@ export function AdminDashboard({
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-[1.9rem] font-bold text-white">
+          <h1 className="font-display text-[1.9rem] font-bold text-[#0C0C0C]">
             Gentrix Admin
           </h1>
-          <p className="text-[0.9rem] text-[#9B9B96]">
+          <p className="text-[0.9rem] text-[#5B5B55]">
             Feed and manage projects, services, enquiries, and site details.
           </p>
         </div>
@@ -347,8 +355,8 @@ export function AdminDashboard({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[0.76rem] font-semibold ${
               dbMode === "mongodb"
-                ? "border-[#C8F03C]/40 bg-[#161616] text-[#C8F03C]"
-                : "border-[#2B2B2B] bg-[#161616] text-[#9B9B96]"
+                ? "border-emerald-700/30 bg-[#E6E2D7] text-emerald-800"
+                : "border-[#CFCAB9] bg-[#E6E2D7] text-[#5B5B55]"
             }`}
           >
             <Database className="h-3.5 w-3.5" />
@@ -362,7 +370,7 @@ export function AdminDashboard({
             type="button"
             onClick={loadAll}
             disabled={refreshing}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#2B2B2B] px-3.5 py-2 text-[0.82rem] font-semibold text-white hover:border-[#C8F03C]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#CFCAB9] px-3.5 py-2 text-[0.82rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -370,7 +378,7 @@ export function AdminDashboard({
           <button
             type="button"
             onClick={handleLogout}
-            className="cursor-pointer rounded-full border border-[#2B2B2B] px-4 py-2 text-[0.86rem] font-semibold text-white hover:border-[#C8F03C]"
+            className="cursor-pointer rounded-full border border-[#CFCAB9] px-4 py-2 text-[0.86rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]"
           >
             Sign Out
           </button>
@@ -383,8 +391,8 @@ export function AdminDashboard({
           aria-live="polite"
           className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-2xl border px-4 py-3 text-[0.9rem] font-semibold shadow-lg ${
             notice.type === "success"
-              ? "border-[#C8F03C]/50 bg-[#161616] text-[#C8F03C]"
-              : "border-rose-500/50 bg-[#161616] text-rose-300"
+              ? "border-emerald-700/40 bg-[#E6E2D7] text-emerald-800"
+              : "border-rose-500/50 bg-[#E6E2D7] text-rose-700"
           }`}
         >
           {notice.type === "success" ? (
@@ -405,7 +413,7 @@ export function AdminDashboard({
       )}
 
       {/* Simple Tabs with Live Counts */}
-      <div className="mt-7 flex flex-wrap gap-2 border-b border-[#2B2B2B] pb-3">
+      <div className="mt-7 flex flex-wrap gap-2 border-b border-[#CFCAB9] pb-3">
         {(
           [
             { key: "projects", label: `Projects (${projects.length})` },
@@ -420,8 +428,8 @@ export function AdminDashboard({
             onClick={() => setTab(t.key)}
             className={`cursor-pointer rounded-full px-5 py-2 text-[0.86rem] font-semibold transition-colors ${
               tab === t.key
-                ? "bg-[#C8F03C] text-[#0C0C0C]"
-                : "border border-[#2B2B2B] bg-[#161616] text-[#9B9B96] hover:text-white"
+                ? "bg-[#0C0C0C] text-[#C8F03C]"
+                : "border border-[#CFCAB9] bg-[#E6E2D7] text-[#5B5B55] hover:text-[#0C0C0C]"
             }`}
           >
             {t.label}
@@ -434,9 +442,9 @@ export function AdminDashboard({
         <div className="mt-8 space-y-8">
           <form
             onSubmit={createProject}
-            className="grid grid-cols-1 gap-4 rounded-[28px] border border-[#2B2B2B] bg-[#161616] p-6 md:grid-cols-2"
+            className="grid grid-cols-1 gap-4 rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-6 md:grid-cols-2"
           >
-            <h2 className="font-display text-[1.15rem] font-bold text-white md:col-span-2">
+            <h2 className="font-display text-[1.15rem] font-bold text-[#0C0C0C] md:col-span-2">
               Add Project
             </h2>
             <input
@@ -476,7 +484,7 @@ export function AdminDashboard({
                 }
                 className={inputClass}
               />
-              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-4 py-2.5 text-[0.84rem] font-semibold text-white hover:border-[#C8F03C]">
+              <label className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-4 py-2.5 text-[0.84rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]">
                 {uploadingThumb ? "Uploading..." : "Upload Image"}
                 <input
                   type="file"
@@ -502,7 +510,7 @@ export function AdminDashboard({
                     status: e.target.value as ProjectStatus,
                   })
                 }
-                className="rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-4 py-2 text-[0.88rem] text-white"
+                className="rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-4 py-2 text-[0.88rem] text-[#0C0C0C]"
               >
                 {STATUS_OPTIONS.map((s) => (
                   <option key={s} value={s}>
@@ -520,9 +528,9 @@ export function AdminDashboard({
                     expectedCompletionDate: e.target.value,
                   })
                 }
-                className="rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-4 py-2 text-[0.85rem] text-white"
+                className="rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-4 py-2 text-[0.85rem] text-[#0C0C0C]"
               />
-              <label className="flex items-center gap-2 text-[0.86rem] text-white">
+              <label className="flex items-center gap-2 text-[0.86rem] text-[#0C0C0C]">
                 <input
                   type="checkbox"
                   checked={newProj.published}
@@ -533,9 +541,38 @@ export function AdminDashboard({
                 Published
               </label>
             </div>
+            <div className="md:col-span-2">
+              <div className="mb-2 text-[0.78rem] font-semibold text-[#5B5B55]">
+                Related Industries
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {INDUSTRIES.map((ind) => {
+                  const active = newProj.industries.includes(ind.slug);
+                  return (
+                    <button
+                      key={ind.slug}
+                      type="button"
+                      onClick={() =>
+                        setNewProj((prev) => ({
+                          ...prev,
+                          industries: toggleIndustry(prev.industries, ind.slug),
+                        }))
+                      }
+                      className={`cursor-pointer rounded-full border px-3 py-1 text-[0.78rem] font-semibold transition-colors ${
+                        active
+                          ? "border-[#0C0C0C] bg-[#0C0C0C] text-[#C8F03C]"
+                          : "border-[#CFCAB9] bg-[#F2EFE6] text-[#5B5B55] hover:text-[#0C0C0C]"
+                      }`}
+                    >
+                      {ind.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-[#C8F03C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#0C0C0C] hover:bg-[#D9F766] md:justify-self-end"
+              className="cursor-pointer rounded-full bg-[#0C0C0C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#C8F03C] hover:bg-[#1E1E1E] md:justify-self-end"
             >
               + Add Project
             </button>
@@ -545,7 +582,7 @@ export function AdminDashboard({
             {projects.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#2B2B2B] bg-[#161616] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#CFCAB9] bg-[#E6E2D7] p-4"
               >
                 <div className="flex min-w-[240px] flex-1 items-center gap-3.5">
                   {p.thumbnailUrl ? (
@@ -553,15 +590,15 @@ export function AdminDashboard({
                     <img
                       src={p.thumbnailUrl}
                       alt={p.title}
-                      className="h-12 w-16 shrink-0 rounded-xl border border-[#2B2B2B] object-cover"
+                      className="h-12 w-16 shrink-0 rounded-xl border border-[#CFCAB9] object-cover"
                     />
                   ) : (
-                    <div className="grid h-12 w-16 shrink-0 place-items-center rounded-xl border border-dashed border-[#2B2B2B] text-[0.65rem] text-[#9B9B96]">
+                    <div className="grid h-12 w-16 shrink-0 place-items-center rounded-xl border border-dashed border-[#CFCAB9] text-[0.65rem] text-[#5B5B55]">
                       No img
                     </div>
                   )}
                   <div className="min-w-0">
-                    <div className="truncate font-semibold text-white">
+                    <div className="truncate font-semibold text-[#0C0C0C]">
                       {p.title}
                     </div>
                     {p.liveUrl && (
@@ -569,11 +606,26 @@ export function AdminDashboard({
                         href={p.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[0.78rem] text-[#C8F03C] hover:underline"
+                        className="inline-flex items-center gap-1 text-[0.78rem] font-semibold text-[#0C0C0C] hover:underline"
                       >
                         <span>{p.liveUrl}</span>
                         <ExternalLink className="h-3 w-3" />
                       </a>
+                    )}
+                    {p.industries && p.industries.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {p.industries.map((slug) => {
+                          const match = INDUSTRIES.find((i) => i.slug === slug);
+                          return (
+                            <span
+                              key={slug}
+                              className="rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#5B5B55]"
+                            >
+                              {match ? match.name : slug}
+                            </span>
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -586,7 +638,7 @@ export function AdminDashboard({
                         status: e.target.value as ProjectStatus,
                       })
                     }
-                    className="rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-3 py-1.5 text-[0.82rem] text-white"
+                    className="rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.82rem] text-[#0C0C0C]"
                   >
                     {STATUS_OPTIONS.map((s) => (
                       <option key={s} value={s}>
@@ -599,7 +651,7 @@ export function AdminDashboard({
                     onClick={() =>
                       updateProject({ ...p, published: !p.published })
                     }
-                    className="cursor-pointer rounded-full border border-[#2B2B2B] px-3 py-1.5 text-[0.8rem] font-semibold text-white"
+                    className="cursor-pointer rounded-full border border-[#CFCAB9] px-3 py-1.5 text-[0.8rem] font-semibold text-[#0C0C0C]"
                   >
                     {p.published ? "Published" : "Draft"}
                   </button>
@@ -608,7 +660,7 @@ export function AdminDashboard({
                     onClick={() =>
                       setEditingProject(editingProject?.id === p.id ? null : { ...p })
                     }
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#2B2B2B] px-3 py-1.5 text-[0.8rem] font-semibold text-white hover:border-[#C8F03C]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#CFCAB9] px-3 py-1.5 text-[0.8rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]"
                   >
                     <Pencil className="h-3 w-3" />
                     <span>{editingProject?.id === p.id ? "Close" : "Edit"}</span>
@@ -616,7 +668,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => removeProject(p.id)}
-                    className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-400"
+                    className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-600"
                   >
                     Delete
                   </button>
@@ -629,7 +681,7 @@ export function AdminDashboard({
                       await updateProject(editingProject);
                       setEditingProject(null);
                     }}
-                    className="mt-3 grid w-full grid-cols-1 gap-3 border-t border-[#2B2B2B] pt-4 md:grid-cols-2"
+                    className="mt-3 grid w-full grid-cols-1 gap-3 border-t border-[#CFCAB9] pt-4 md:grid-cols-2"
                   >
                     <input
                       type="text"
@@ -691,17 +743,47 @@ export function AdminDashboard({
                       }
                       className={inputClass}
                     />
+                    <div className="md:col-span-2">
+                      <div className="mb-2 text-[0.78rem] font-semibold text-[#5B5B55]">
+                        Related Industries
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {INDUSTRIES.map((ind) => {
+                          const current = editingProject.industries ?? [];
+                          const active = current.includes(ind.slug);
+                          return (
+                            <button
+                              key={ind.slug}
+                              type="button"
+                              onClick={() =>
+                                setEditingProject({
+                                  ...editingProject,
+                                  industries: toggleIndustry(current, ind.slug),
+                                })
+                              }
+                              className={`cursor-pointer rounded-full border px-3 py-1 text-[0.78rem] font-semibold transition-colors ${
+                                active
+                                  ? "border-[#0C0C0C] bg-[#0C0C0C] text-[#C8F03C]"
+                                  : "border-[#CFCAB9] bg-[#F2EFE6] text-[#5B5B55] hover:text-[#0C0C0C]"
+                              }`}
+                            >
+                              {ind.name}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                     <div className="flex justify-end gap-2 md:col-span-2">
                       <button
                         type="button"
                         onClick={() => setEditingProject(null)}
-                        className="cursor-pointer rounded-full border border-[#2B2B2B] px-4 py-2 text-[0.82rem] font-semibold text-[#9B9B96]"
+                        className="cursor-pointer rounded-full border border-[#CFCAB9] px-4 py-2 text-[0.82rem] font-semibold text-[#5B5B55]"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
-                        className="cursor-pointer rounded-full bg-[#C8F03C] px-5 py-2 text-[0.82rem] font-semibold text-[#0C0C0C]"
+                        className="cursor-pointer rounded-full bg-[#0C0C0C] px-5 py-2 text-[0.82rem] font-semibold text-[#5B5B55]"
                       >
                         Save Changes
                       </button>
@@ -719,9 +801,9 @@ export function AdminDashboard({
         <div className="mt-8 space-y-6">
           <form
             onSubmit={createService}
-            className="grid grid-cols-1 gap-4 rounded-[28px] border border-[#2B2B2B] bg-[#161616] p-6 md:grid-cols-2"
+            className="grid grid-cols-1 gap-4 rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-6 md:grid-cols-2"
           >
-            <h2 className="font-display text-[1.15rem] font-bold text-white md:col-span-2">
+            <h2 className="font-display text-[1.15rem] font-bold text-[#0C0C0C] md:col-span-2">
               Add Service
             </h2>
             <input
@@ -775,7 +857,7 @@ export function AdminDashboard({
             <div className="flex justify-end md:col-span-2">
               <button
                 type="submit"
-                className="cursor-pointer rounded-full bg-[#C8F03C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#0C0C0C] hover:bg-[#D9F766]"
+                className="cursor-pointer rounded-full bg-[#0C0C0C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#C8F03C] hover:bg-[#1E1E1E]"
               >
                 + Add Service
               </button>
@@ -786,18 +868,18 @@ export function AdminDashboard({
             {services.map((svc) => (
               <div
                 key={svc.slug}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#2B2B2B] bg-[#161616] p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#CFCAB9] bg-[#E6E2D7] p-4"
               >
                 <div>
-                  <div className="font-semibold text-white">{svc.name}</div>
-                  <div className="text-[0.84rem] text-[#9B9B96]">
+                  <div className="font-semibold text-[#0C0C0C]">{svc.name}</div>
+                  <div className="text-[0.84rem] text-[#5B5B55]">
                     {svc.shortDesc}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeService(svc.slug)}
-                  className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-400"
+                  className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-600"
                 >
                   Delete
                 </button>
@@ -811,75 +893,182 @@ export function AdminDashboard({
       {tab === "enquiries" && (
         <div className="mt-8 space-y-3">
           {enquiries.length === 0 ? (
-            <p className="text-[#9B9B96]">No contact enquiries yet.</p>
+            <p className="text-[#5B5B55]">No contact enquiries yet.</p>
           ) : (
-            enquiries.map((enq) => (
-              <div
-                key={enq.id}
-                className="rounded-[24px] border border-[#2B2B2B] bg-[#161616] p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="font-bold text-white">
-                      {enq.fullName}{" "}
-                      {enq.companyName ? `(${enq.companyName})` : ""}
+            enquiries.map((enq) => {
+              const ticketKey = enq.ticketNumber || enq.id;
+              const isChatOpen = openTicketEnqId === enq.id;
+              const messages = enq.messages ?? [];
+              return (
+                <div
+                  key={enq.id}
+                  className="rounded-[24px] border border-[#CFCAB9] bg-[#E6E2D7] p-5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[#0C0C0C] px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#C8F03C]">
+                          {ticketKey}
+                        </span>
+                        <span className="font-bold text-[#0C0C0C]">
+                          {enq.fullName}{" "}
+                          {enq.companyName ? `(${enq.companyName})` : ""}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-[0.82rem] font-semibold text-[#5B5B55]">
+                        {enq.serviceInterestedIn}
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-[0.82rem] font-semibold text-[#C8F03C]">
-                      {enq.serviceInterestedIn}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenTicketEnqId(isChatOpen ? null : enq.id);
+                          setAdminReplyText("");
+                        }}
+                        className="cursor-pointer rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.8rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]"
+                      >
+                        {isChatOpen
+                          ? "Close Chat"
+                          : `Chat (${messages.length})`}
+                      </button>
+                      <a
+                        href={`/tickets/${encodeURIComponent(ticketKey)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.8rem] font-semibold text-[#0C0C0C] hover:border-[#0C0C0C]"
+                      >
+                        <span>Open Page</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                      <select
+                        value={enq.status}
+                        onChange={async (e) => {
+                          const nextStatus = e.target.value as EnquiryItem["status"];
+                          const res = await fetch("/api/enquiries", {
+                            method: "PATCH",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ id: enq.id, status: nextStatus }),
+                          });
+                          if (res.ok) {
+                            showSuccess(`Enquiry marked ${nextStatus}.`);
+                            loadAll();
+                          } else {
+                            showError("Failed to update enquiry status.");
+                          }
+                        }}
+                        className="rounded-full border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.8rem] capitalize text-[#0C0C0C]"
+                      >
+                        <option value="new">New</option>
+                        <option value="reviewed">Reviewed</option>
+                        <option value="contacted">Contacted</option>
+                      </select>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await fetch(
+                            `/api/enquiries?id=${encodeURIComponent(enq.id)}`,
+                            { method: "DELETE" }
+                          );
+                          if (res.ok) {
+                            showSuccess("Enquiry deleted.");
+                            loadAll();
+                          } else {
+                            showError("Failed to delete enquiry.");
+                          }
+                        }}
+                        className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-600"
+                      >
+                        Delete
+                      </button>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <select
-                      value={enq.status}
-                      onChange={async (e) => {
-                        const nextStatus = e.target.value as EnquiryItem["status"];
-                        const res = await fetch("/api/enquiries", {
-                          method: "PATCH",
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({ id: enq.id, status: nextStatus }),
-                        });
-                        if (res.ok) {
-                          showSuccess(`Enquiry marked ${nextStatus}.`);
-                          loadAll();
-                        } else {
-                          showError("Failed to update enquiry status.");
-                        }
-                      }}
-                      className="rounded-full border border-[#2B2B2B] bg-[#0C0C0C] px-3 py-1.5 text-[0.8rem] capitalize text-white"
-                    >
-                      <option value="new">New</option>
-                      <option value="reviewed">Reviewed</option>
-                      <option value="contacted">Contacted</option>
-                    </select>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        const res = await fetch(
-                          `/api/enquiries?id=${encodeURIComponent(enq.id)}`,
-                          { method: "DELETE" }
-                        );
-                        if (res.ok) {
-                          showSuccess("Enquiry deleted.");
-                          loadAll();
-                        } else {
-                          showError("Failed to delete enquiry.");
-                        }
-                      }}
-                      className="cursor-pointer rounded-full border border-rose-500/40 px-3 py-1.5 text-[0.8rem] font-semibold text-rose-400"
-                    >
-                      Delete
-                    </button>
+                  <div className="mt-2 text-[0.84rem] text-[#5B5B55]">
+                    {enq.email} · {enq.phone} ·{" "}
+                    {new Date(enq.createdAt).toLocaleString()}
                   </div>
+                  <p className="mt-2.5 text-[0.92rem] text-[#0C0C0C]">
+                    {enq.projectDescription}
+                  </p>
+
+                  {isChatOpen && (
+                    <div className="mt-4 rounded-2xl border border-[#CFCAB9] bg-[#F2EFE6] p-4">
+                      <div className="max-h-60 space-y-2.5 overflow-y-auto">
+                        {messages.length === 0 ? (
+                          <p className="text-[0.84rem] text-[#5B5B55]">
+                            No chat messages yet.
+                          </p>
+                        ) : (
+                          messages.map((m) => (
+                            <div
+                              key={m.id}
+                              className={`rounded-xl px-3 py-2 text-[0.86rem] ${
+                                m.sender === "admin"
+                                  ? "bg-[#0C0C0C] text-white"
+                                  : "border border-[#CFCAB9] bg-[#E6E2D7] text-[#0C0C0C]"
+                              }`}
+                            >
+                              <div
+                                className={`text-[0.7rem] font-bold uppercase ${
+                                  m.sender === "admin"
+                                    ? "text-[#C8F03C]"
+                                    : "text-[#5B5B55]"
+                                }`}
+                              >
+                                {m.senderName} ·{" "}
+                                {new Date(m.createdAt).toLocaleTimeString()}
+                              </div>
+                              <p className="mt-0.5 whitespace-pre-wrap">{m.text}</p>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                      <form
+                        onSubmit={async (e) => {
+                          e.preventDefault();
+                          const trimmed = adminReplyText.trim();
+                          if (!trimmed) return;
+                          const res = await fetch(
+                            `/api/tickets/${encodeURIComponent(ticketKey)}`,
+                            {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({
+                                text: trimmed,
+                                asAdmin: true,
+                              }),
+                            }
+                          );
+                          if (res.ok) {
+                            setAdminReplyText("");
+                            showSuccess("Reply sent to client.");
+                            loadAll();
+                          } else {
+                            showError("Failed to send reply.");
+                          }
+                        }}
+                        className="mt-3 flex gap-2"
+                      >
+                        <input
+                          type="text"
+                          required
+                          value={adminReplyText}
+                          onChange={(e) => setAdminReplyText(e.target.value)}
+                          placeholder="Reply to client..."
+                          className={inputClass}
+                        />
+                        <button
+                          type="submit"
+                          className="shrink-0 cursor-pointer rounded-2xl bg-[#0C0C0C] px-4 py-2 text-[0.84rem] font-semibold text-[#C8F03C] hover:bg-[#1E1E1E]"
+                        >
+                          Send
+                        </button>
+                      </form>
+                    </div>
+                  )}
                 </div>
-                <div className="mt-2 text-[0.84rem] text-[#9B9B96]">
-                  {enq.email} · {enq.phone} ·{" "}
-                  {new Date(enq.createdAt).toLocaleString()}
-                </div>
-                <p className="mt-2.5 text-[0.92rem] text-white">
-                  {enq.projectDescription}
-                </p>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       )}
@@ -888,9 +1077,39 @@ export function AdminDashboard({
       {tab === "settings" && settings && (
         <form
           onSubmit={saveSettings}
-          className="mt-8 grid grid-cols-1 gap-4 rounded-[28px] border border-[#2B2B2B] bg-[#161616] p-6 md:grid-cols-2"
+          className="mt-8 grid grid-cols-1 gap-4 rounded-[28px] border border-[#CFCAB9] bg-[#E6E2D7] p-6 md:grid-cols-2"
         >
-          <h2 className="font-display text-[1.15rem] font-bold text-white md:col-span-2">
+          <h2 className="font-display text-[1.15rem] font-bold text-[#0C0C0C] md:col-span-2">
+            Company Stats &amp; Metrics
+          </h2>
+          {(
+            [
+              ["Projects Delivered", "projectsDelivered", "e.g. 120+"],
+              ["Industries Served", "industriesServed", "e.g. 12+"],
+              ["Client Satisfaction", "clientSatisfaction", "e.g. 98%"],
+              ["Years of Experience", "yearsOfExperience", "e.g. 6+"],
+            ] as const
+          ).map(([label, key, placeholder]) => (
+            <div key={key}>
+              <label className="mb-1 block text-[0.8rem] font-semibold text-[#5B5B55]">
+                {label}
+              </label>
+              <input
+                type="text"
+                placeholder={placeholder}
+                value={settings.stats[key]}
+                onChange={(e) =>
+                  setSettings({
+                    ...settings,
+                    stats: { ...settings.stats, [key]: e.target.value },
+                  })
+                }
+                className={inputClass}
+              />
+            </div>
+          ))}
+
+          <h2 className="mt-4 border-t border-[#CFCAB9] pt-5 font-display text-[1.15rem] font-bold text-[#0C0C0C] md:col-span-2">
             Company Details
           </h2>
           {(
@@ -903,7 +1122,7 @@ export function AdminDashboard({
             ] as const
           ).map(([label, key, placeholder]) => (
             <div key={key} className={key === "address" ? "md:col-span-2" : ""}>
-              <label className="mb-1 block text-[0.8rem] font-semibold text-[#9B9B96]">
+              <label className="mb-1 block text-[0.8rem] font-semibold text-[#5B5B55]">
                 {label}
               </label>
               <input
@@ -923,7 +1142,7 @@ export function AdminDashboard({
           <div className="md:col-span-2">
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-[#C8F03C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#0C0C0C] hover:bg-[#D9F766]"
+              className="cursor-pointer rounded-full bg-[#0C0C0C] px-6 py-2.5 text-[0.9rem] font-semibold text-[#C8F03C] hover:bg-[#1E1E1E]"
             >
               Save Settings
             </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { SERVICES } from "@/frontend/data";
 import { ServiceItem } from "@/types";
 
@@ -17,25 +18,42 @@ export function ContactForm({
     email: "",
     phone: "",
     companyName: "",
-    serviceInterestedIn: serviceOptions[0].name,
+    serviceInterestedIn:
+      serviceOptions[0]?.subServices?.[0]
+        ? `${serviceOptions[0].name} — ${serviceOptions[0].subServices[0]}`
+        : serviceOptions[0]?.name ?? "Software Development",
     projectDescription: "",
     website: "", // honeypot
   });
+  const [customService, setCustomService] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle"
   );
   const [message, setMessage] = useState("");
+  const [createdTicket, setCreatedTicket] = useState<{
+    ticketNumber: string;
+    emailSent: boolean;
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("submitting");
     setMessage("");
+    setCreatedTicket(null);
+
+    const resolvedService =
+      form.serviceInterestedIn === "Other"
+        ? customService.trim()
+        : form.serviceInterestedIn;
 
     try {
       const res = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          serviceInterestedIn: resolvedService,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -47,17 +65,27 @@ export function ContactForm({
       }
       setStatus("success");
       setMessage(
-        "Thank you! Your enquiry has been received by Gentrix Global Technologies."
+        "Thank you! Your project enquiry has been received."
       );
+      if (data.ticketNumber) {
+        setCreatedTicket({
+          ticketNumber: String(data.ticketNumber),
+          emailSent: Boolean(data.emailSent),
+        });
+      }
       setForm({
         fullName: "",
         email: "",
         phone: "",
         companyName: "",
-        serviceInterestedIn: serviceOptions[0].name,
+        serviceInterestedIn:
+          serviceOptions[0]?.subServices?.[0]
+            ? `${serviceOptions[0].name} — ${serviceOptions[0].subServices[0]}`
+            : serviceOptions[0]?.name ?? "Software Development",
         projectDescription: "",
         website: "",
       });
+      setCustomService("");
     } catch {
       setStatus("error");
       setMessage(
@@ -142,30 +170,45 @@ export function ContactForm({
         <label className={labelClass}>Service interested in *</label>
         <select
           value={form.serviceInterestedIn}
-          onChange={(e) =>
-            setForm({ ...form, serviceInterestedIn: e.target.value })
-          }
+          onChange={(e) => {
+            const val = e.target.value;
+            setForm({ ...form, serviceInterestedIn: val });
+            if (val !== "Other") {
+              setCustomService("");
+            }
+          }}
           className={fieldClass}
         >
           {serviceOptions.map((s) => (
             <optgroup key={s.slug} label={s.name}>
-              <option value={s.name}>{s.name} (Full Suite)</option>
-              {s.subServices.map((sub) => (
-                <option key={`${s.slug}-${sub}`} value={`${s.name} — ${sub}`}>
-                  {sub}
-                </option>
-              ))}
+              {s.subServices.length > 0 ? (
+                s.subServices.map((sub) => (
+                  <option key={`${s.slug}-${sub}`} value={`${s.name} — ${sub}`}>
+                    {sub}
+                  </option>
+                ))
+              ) : (
+                <option value={s.name}>{s.name}</option>
+              )}
             </optgroup>
           ))}
-          <optgroup label="General & Custom">
-            <option value="General Consultation">General Consultation</option>
-            <option value="Multiple Services">Multiple Services</option>
-            <option value="Other / Custom Requirement">
-              Other / Custom Requirement
-            </option>
-          </optgroup>
+          <option value="Other">Other (Write your own)</option>
         </select>
       </div>
+
+      {form.serviceInterestedIn === "Other" && (
+        <div className="sm:col-span-2">
+          <label className={labelClass}>What do you need? *</label>
+          <input
+            type="text"
+            required
+            value={customService}
+            onChange={(e) => setCustomService(e.target.value)}
+            placeholder="Write the service or solution you are looking for..."
+            className={fieldClass}
+          />
+        </div>
+      )}
 
       <div className="sm:col-span-2">
         <label className={labelClass}>Project description *</label>
@@ -193,18 +236,40 @@ export function ContactForm({
       </div>
 
       {message && (
-        <p
+        <div
           role="status"
-          className={`sm:col-span-2 text-center text-[0.9rem] font-medium ${
+          className={`sm:col-span-2 rounded-2xl border p-4 text-center ${
             status === "success"
               ? isCream
-                ? "text-emerald-800"
-                : "text-[#C8F03C]"
-              : "text-rose-500"
+                ? "border-[#CFCAB9] bg-[#E6E2D7] text-[#0C0C0C]"
+                : "border-[#2B2B2B] bg-[#161616] text-white"
+              : "border-rose-500/40 bg-rose-500/10 text-rose-500"
           }`}
         >
-          {message}
-        </p>
+          <p className="text-[0.92rem] font-semibold">{message}</p>
+          {status === "success" && createdTicket && (
+            <div className="mt-3 flex flex-col items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#0C0C0C] px-4 py-1.5 text-[0.86rem] font-bold text-[#C8F03C]">
+                <span>Ticket Number:</span>
+                <span>{createdTicket.ticketNumber}</span>
+              </div>
+              <p className="text-[0.8rem] text-[#5B5B55]">
+                {createdTicket.emailSent
+                  ? "A copy of this ticket number has been sent to your email."
+                  : "Save this ticket number to view updates and chat with our team."}
+              </p>
+              <Link
+                href={`/tickets/${encodeURIComponent(createdTicket.ticketNumber)}`}
+                className="group mt-1 inline-flex items-center gap-1.5 text-[0.86rem] font-bold underline"
+              >
+                <span>Open Project Ticket &amp; Chat</span>
+                <span className="inline-block transition-transform duration-200 group-hover:-rotate-45">
+                  →
+                </span>
+              </Link>
+            </div>
+          )}
+        </div>
       )}
     </form>
   );

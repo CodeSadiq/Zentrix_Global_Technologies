@@ -33,7 +33,7 @@ export default function AiSolutionsPage() {
     <div className="mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-6 lg:py-20">
       <div className="max-w-3xl">
         <PageHeader
-          backHref="/services"
+          backHref="/#services"
           backLabel="All Services"
           eyebrow="AI & Automation"
           title="Practical AI That Works for Your Business."

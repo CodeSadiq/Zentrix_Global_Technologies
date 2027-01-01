@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/backend/lib/auth";
+import { sendTicketConfirmationEmail } from "@/backend/lib/mailer";
 import {
   deleteEnquiry,
   getEnquiries,
@@ -54,21 +55,48 @@ export async function POST(req: Request) {
     );
   }
 
+  const now = new Date().toISOString();
+  const ticketNumber = `GTX-${Math.floor(100000 + Math.random() * 900000)}`;
+
   const enquiry: EnquiryItem = {
     id: `enq-${Date.now()}`,
+    ticketNumber,
     fullName,
     email,
     phone,
     companyName: companyName || undefined,
     serviceInterestedIn,
     projectDescription,
-    createdAt: new Date().toISOString(),
+    createdAt: now,
     status: "new",
+    messages: [
+      {
+        id: `msg-${Date.now()}`,
+        sender: "client",
+        senderName: fullName,
+        text: projectDescription,
+        createdAt: now,
+      },
+    ],
   };
 
   try {
     await saveEnquiry(enquiry);
-    return NextResponse.json({ ok: true, id: enquiry.id }, { status: 201 });
+    const emailResult = await sendTicketConfirmationEmail({
+      to: email,
+      fullName,
+      ticketNumber,
+      serviceInterestedIn,
+    });
+    return NextResponse.json(
+      {
+        ok: true,
+        id: enquiry.id,
+        ticketNumber,
+        emailSent: emailResult.sent,
+      },
+      { status: 201 }
+    );
   } catch (error) {
     console.error("[Enquiries] Failed to save enquiry:", error);
     return NextResponse.json(
