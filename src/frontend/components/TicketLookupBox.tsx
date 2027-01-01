@@ -22,11 +22,11 @@ export function TicketLookupBox({ compact = false }: { compact?: boolean }) {
     return (
       <form
         onSubmit={handleOpen}
-        className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#CFCAB9] bg-[#E6E2D7] p-2 sm:flex-nowrap"
+        className="flex w-full items-center gap-2 rounded-2xl border border-[#CFCAB9] bg-[#E6E2D7] p-2 sm:w-auto"
       >
-        <div className="flex items-center gap-1.5 pl-2 text-[0.76rem] font-bold uppercase tracking-[0.08em] text-[#5B5B55]">
+        <div className="flex shrink-0 items-center gap-1.5 pl-1.5 text-[0.74rem] font-bold uppercase tracking-[0.06em] text-[#5B5B55] sm:pl-2 sm:text-[0.76rem]">
           <Ticket className="h-3.5 w-3.5 text-[#0C0C0C]" />
-          <span>View Ticket</span>
+          <span className="hidden xs:inline sm:inline">View Ticket</span>
         </div>
         <input
           type="text"
@@ -34,11 +34,11 @@ export function TicketLookupBox({ compact = false }: { compact?: boolean }) {
           onChange={(e) => setTicketInput(e.target.value)}
           placeholder="GTX-000000"
           aria-label="Ticket number"
-          className="w-32 rounded-xl border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.82rem] font-semibold uppercase text-[#0C0C0C] placeholder:text-[#5B5B55]/60 outline-none focus:border-[#0C0C0C]"
+          className="min-w-0 flex-1 rounded-xl border border-[#CFCAB9] bg-[#F2EFE6] px-3 py-1.5 text-[0.82rem] font-semibold uppercase text-[#0C0C0C] placeholder:text-[#5B5B55]/60 outline-none focus:border-[#0C0C0C] sm:w-32 sm:flex-none"
         />
         <button
           type="submit"
-          className="group inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0C0C0C] px-3.5 py-1.5 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[#1E1E1E]"
+          className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl bg-[#0C0C0C] px-3.5 py-1.5 text-[0.8rem] font-semibold text-white transition-colors hover:bg-[#1E1E1E]"
         >
           <span>Open</span>
           <span className="inline-block text-[#C8F03C] transition-transform duration-200 group-hover:-rotate-45">
